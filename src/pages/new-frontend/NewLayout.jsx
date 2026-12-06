@@ -10,25 +10,20 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { TOURNAMENTS_ENABLED } from '@/lib/featureFlags';
 import LanguageFlag from './LanguageFlag';
+import { LANGUAGES } from './newContent';
+import { NewLanguageProvider, useNewLanguage } from './newLanguage';
 import './new-shell.css';
 
 const NAV = [
-  { to: '/new', label: 'Home', end: true },
-  { to: '/new/kids', label: 'Kids' },
-  { to: '/new/adults', label: 'Adults' },
-  { to: '/new/trips', label: 'Trips' },
-  { to: '/new/tournaments', label: 'Tournaments' },
-  { to: '/new/contact', label: 'Contact' },
-];
-
-const LANGUAGES = [
-  { code: 'EN', name: 'English' },
-  { code: 'ES', name: 'Español' },
-  { code: 'DE', name: 'Deutsch' },
-  { code: 'FR', name: 'Français' },
-  { code: 'IT', name: 'Italiano' },
-];
+  { to: '/new', key: 'home', end: true },
+  { to: '/new/kids', key: 'kids' },
+  { to: '/new/adults', key: 'adults' },
+  { to: '/new/trips', key: 'trips' },
+  { to: '/new/tournaments', key: 'tournaments' },
+  { to: '/new/contact', key: 'contact' },
+].filter((item) => TOURNAMENTS_ENABLED || item.key !== 'tournaments');
 
 const placeOverlayThumb = (thumb, setShown) => {
   const scroller = document.scrollingElement || document.documentElement;
@@ -112,29 +107,31 @@ const OverlayScrollbar = () => {
 
 const AccountLinks = ({ onNavigate, className }) => {
   const { user, profile, role, signOut } = useAuth();
+  const { t } = useNewLanguage();
   if (!user) {
-    return <Link to="/new/login" className={className} onClick={onNavigate}>Login</Link>;
+    return <Link to="/new/login" className={className} onClick={onNavigate}>{t.nav.login}</Link>;
   }
-  const first = profile?.full_name?.split(' ')[0] || 'there';
+  const first = profile?.full_name?.split(' ')[0];
   return (
     <>
-      <p className="nf-account-hello">Hello, {first}</p>
-      <Link to="/new/profile" className={className} onClick={onNavigate}>My Profile</Link>
-      <Link to="/new/children" className={className} onClick={onNavigate}>My Children</Link>
-      <Link to="/new/payments" className={className} onClick={onNavigate}>My Payments</Link>
-      {role === 'coach' && <Link to="/new/coach/roster" className={className} onClick={onNavigate}>Session roster</Link>}
-      {role === 'admin' && <Link to="/new/admin" className={className} onClick={onNavigate}>Admin</Link>}
-      <button type="button" className="nf-text-btn" onClick={() => { onNavigate?.(); signOut(); }}>Sign Out</button>
+      <p className="nf-account-hello">{first ? `${t.nav.hello}, ${first}` : t.nav.hello}</p>
+      <Link to="/new/profile" className={className} onClick={onNavigate}>{t.nav.profile}</Link>
+      <Link to="/new/children" className={className} onClick={onNavigate}>{t.nav.children}</Link>
+      <Link to="/new/payments" className={className} onClick={onNavigate}>{t.nav.payments}</Link>
+      {role === 'coach' && <Link to="/new/coach/roster" className={className} onClick={onNavigate}>{t.nav.roster}</Link>}
+      {role === 'admin' && <Link to="/new/admin" className={className} onClick={onNavigate}>{t.nav.admin}</Link>}
+      <button type="button" className="nf-text-btn" onClick={() => { onNavigate?.(); signOut(); }}>{t.nav.signOut}</button>
     </>
   );
 };
 
-const NewLayout = () => {
+const NewLayoutShell = () => {
   const { pathname } = useLocation();
   const { user, loading } = useAuth();
+  const { code, setCode, t } = useNewLanguage();
   const isHome = pathname === '/new';
   const [themeIcon, setThemeIcon] = useState('sun');
-  const [language, setLanguage] = useState(LANGUAGES[0]);
+  const language = LANGUAGES.find((lang) => lang.code === code) || LANGUAGES[0];
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
 
@@ -159,7 +156,7 @@ const NewLayout = () => {
               end={item.end}
               className={({ isActive }) => (isActive ? 'is-active' : undefined)}
             >
-              {item.label}
+              {t.nav[item.key]}
             </NavLink>
           ))}
         </div>
@@ -170,7 +167,7 @@ const NewLayout = () => {
                 variant="ghost"
                 size="icon"
                 className="nf-icon-btn group h-10 w-10 hover:bg-white/10"
-                aria-label={`Language ${language.name}`}
+                aria-label={`${t.nav.language}: ${language.name}`}
               >
                 <span className="inline-flex origin-center transition-transform duration-200 group-hover:scale-110 group-active:scale-95">
                   <LanguageFlag code={language.code} />
@@ -181,11 +178,12 @@ const NewLayout = () => {
               {LANGUAGES.map((lang) => (
                 <DropdownMenuItem
                   key={lang.code}
-                  onClick={() => setLanguage(lang)}
+                  onClick={() => setCode(lang.code)}
                   className="gap-2"
                 >
                   <LanguageFlag code={lang.code} />
                   <span>{lang.code}</span>
+                  <span className="sr-only">{lang.name}</span>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
@@ -224,7 +222,7 @@ const NewLayout = () => {
               )}
             </div>
           ) : (
-            <Link to="/new/login" className="nf-cta">Login</Link>
+            <Link to="/new/login" className="nf-cta">{t.nav.login}</Link>
           )}
           <button type="button" className="nf-icon-btn nf-hamb" aria-label="Open menu" onClick={() => setOpen((v) => !v)}>
             <Menu className="h-4 w-4" />
@@ -235,7 +233,7 @@ const NewLayout = () => {
         <div className="nf-mobile">
           {NAV.map((item) => (
             <Link key={item.to} to={item.to} onClick={() => setOpen(false)}>
-              {item.label}
+              {t.nav[item.key]}
             </Link>
           ))}
           <AccountLinks className={undefined} onNavigate={() => setOpen(false)} />
@@ -248,29 +246,35 @@ const NewLayout = () => {
         <div className="nf-foot-grid">
           <div>
             <h3>AGC Padel Academy</h3>
-            <p>Durisolstrasse 3, 5612 Villmergen, Switzerland</p>
+            <p>Durisolstrasse 3, 5612 Villmergen, {t.footer.country}</p>
             <p>+41 76 611 40 61</p>
             <p>agcpadelacademy@gmail.com</p>
           </div>
           <div>
-            <p><Link to="/new">Home</Link></p>
-            <p><Link to="/new/kids">Kids Academy</Link></p>
-            <p><Link to="/new/adults">Adult Training</Link></p>
-            <p><Link to="/new/trips">Trips</Link></p>
-            <p><Link to="/new/tournaments">Tournaments</Link></p>
+            <p><Link to="/new">{t.nav.home}</Link></p>
+            <p><Link to="/new/kids">{t.footer.kids}</Link></p>
+            <p><Link to="/new/adults">{t.footer.adults}</Link></p>
+            <p><Link to="/new/trips">{t.footer.trips}</Link></p>
+            {TOURNAMENTS_ENABLED && <p><Link to="/new/tournaments">{t.footer.tournaments}</Link></p>}
           </div>
           <div>
-            <p><Link to="/new/contact">Contact</Link></p>
-            <p><Link to="/new/terms">Terms</Link></p>
-            <p><Link to="/new/login">Login</Link></p>
+            <p><Link to="/new/contact">{t.footer.contact}</Link></p>
+            <p><Link to="/new/terms">{t.footer.terms}</Link></p>
+            <p><Link to="/new/login">{t.footer.login}</Link></p>
             <p><a href="https://www.instagram.com/agc.padelacademy/" target="_blank" rel="noopener noreferrer">Instagram</a></p>
           </div>
         </div>
-        <div className="nf-legal">© {new Date().getFullYear()} AGC Padel Academy. All rights reserved.</div>
+        <div className="nf-legal">© {new Date().getFullYear()} AGC Padel Academy. {t.footer.rights}</div>
       </footer>
       <OverlayScrollbar />
     </div>
   );
 };
+
+const NewLayout = () => (
+  <NewLanguageProvider>
+    <NewLayoutShell />
+  </NewLanguageProvider>
+);
 
 export default NewLayout;

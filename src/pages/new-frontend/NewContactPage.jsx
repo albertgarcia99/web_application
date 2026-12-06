@@ -3,11 +3,13 @@ import { Helmet } from 'react-helmet-async';
 import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/lib/customSupabaseClient';
 import NewMasthead from './NewMasthead';
+import { useNewLanguage } from './newLanguage';
 
 const EMPTY = { name: '', email: '', phone: '', subject: '', message: '' };
 
 const NewContactPage = () => {
   const { toast } = useToast();
+  const { t } = useNewLanguage();
   const [formData, setFormData] = useState(EMPTY);
   const [sending, setSending] = useState(false);
 
@@ -37,8 +39,8 @@ const NewContactPage = () => {
         <title>AGC Padel Academy — Contact</title>
       </Helmet>
       <NewMasthead
-        title="Contact"
-        lead="Send a message to the academy. Name, email, phone, subject, and message are required."
+        title={t.contact.title}
+        lead={t.contact.lead}
       />
       <section className="nf-page">
         <div className="nf-grid nf-grid-2">
@@ -55,9 +57,16 @@ const NewContactPage = () => {
             <textarea id="nf-message" name="message" required value={formData.message} onChange={onChange} />
             <button type="submit" className="nf-pill border-0" disabled={sending}>{sending ? 'Sending…' : 'Send message'}</button>
           </form>
-          <article className="nf-card">
-            <h3>Visit</h3>
-            <p>Durisolstrasse 3, 5612 Villmergen</p>
+          <article className="nf-card nf-info nf-contact-lines">
+            <h3>{t.contact.whereTitle}</h3>
+            <p>{t.contact.address}</p>
+            <p>{t.contact.amenities}</p>
+            <h3>{t.contact.hoursTitle}</h3>
+            {t.contact.hours.map((line) => <p key={line}>{line}</p>)}
+            <h3>{t.contact.coachesTitle}</h3>
+            {t.contact.coaches.map((line) => <p key={line}>{line}</p>)}
+            <p>{t.contact.languages}</p>
+            <h3>{t.nav.contact}</h3>
             <p>+41 76 611 40 61</p>
             <p>agcpadelacademy@gmail.com</p>
             <p>

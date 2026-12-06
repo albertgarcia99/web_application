@@ -76,7 +76,10 @@ function App() {
               <Route path="kids/:slug" element={<NewCampDetailPage />} />
               <Route path="adults" element={<NewAdultsPage />} />
               <Route path="trips" element={<NewTripsPage />} />
-              <Route path="tournaments" element={<NewTournamentsPage />} />
+              <Route
+                path="tournaments"
+                element={TOURNAMENTS_ENABLED ? <NewTournamentsPage /> : <Navigate to="/new" replace />}
+              />
               <Route path="contact" element={<NewContactPage />} />
               <Route path="lessons" element={<Navigate to="/new/adults" replace />} />
               <Route path="camps" element={<Navigate to="/new/kids" replace />} />

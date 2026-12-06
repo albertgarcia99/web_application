@@ -11,8 +11,11 @@ import NewMasthead from './NewMasthead';
 import NewDialog from './NewDialog';
 import NewInvoiceDialog from './NewInvoiceDialog';
 import NewProfileDialog from './NewProfileDialog';
+import NewInfoSection from './NewInfoSection';
+import { useNewLanguage } from './newLanguage';
 
 const NewAdultsPage = () => {
+  const { t } = useNewLanguage();
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -123,27 +126,30 @@ const NewAdultsPage = () => {
       <Helmet>
         <title>AGC Padel Academy — Adult Training</title>
       </Helmet>
-      <NewMasthead
-        title="Adult Training"
-        lead="Choose a lesson. The academy assigns your class. Payment is by invoice."
-      />
+      <NewMasthead title={t.adults.title} lead={t.adults.lead} />
       <div className="nf-page">
         {loading && <p className="nf-lead">Loading lessons…</p>}
         {!loading && memberships.length > 0 && (
           <section className="nf-block" aria-labelledby="adult-memberships">
-            <p className="nf-kicker">Weekly group</p>
-            <h2 id="adult-memberships">Memberships</h2>
+            <p className="nf-kicker">{t.adults.membershipsKicker}</p>
+            <h2 id="adult-memberships">{t.adults.membershipsTitle}</h2>
             {cards(memberships, 'Book now')}
           </section>
         )}
         {!loading && sessions.length > 0 && (
           <section className="nf-block" aria-labelledby="adult-private">
-            <p className="nf-kicker">One to one</p>
-            <h2 id="adult-private">Private sessions</h2>
+            <p className="nf-kicker">{t.adults.privateKicker}</p>
+            <h2 id="adult-private">{t.adults.privateTitle}</h2>
+            <p className="nf-lead">{t.adults.privateText}</p>
             {cards(sessions, 'Book now')}
           </section>
         )}
         {!loading && lessons.length === 0 && <p className="nf-lead">No lessons are published right now.</p>}
+        <div className="nf-info-grid">
+          {t.adults.sections.map((section) => (
+            <NewInfoSection key={section.title} section={section} />
+          ))}
+        </div>
       </div>
 
       <NewDialog open={Boolean(selected) && Boolean(profile)} title="Confirm booking" onClose={() => !booking && setSelected(null)}>

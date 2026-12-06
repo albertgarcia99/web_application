@@ -13,6 +13,8 @@ import {
   trackCampFunnelEvent,
 } from '@/lib/camps';
 import NewMasthead from './NewMasthead';
+import NewInfoSection from './NewInfoSection';
+import { useNewLanguage } from './newLanguage';
 
 const statusCopy = (camp, status) => {
   if (status === 'full') return CAMP_FULL_LABEL;
@@ -56,6 +58,7 @@ const CampPhoto = ({ camp }) => {
 };
 
 const NewKidsPage = () => {
+  const { t } = useNewLanguage();
   const [camps, setCamps] = useState([]);
   const [error, setError] = useState('');
   const [typeFilter, setTypeFilter] = useState(null);
@@ -78,11 +81,19 @@ const NewKidsPage = () => {
       <Helmet>
         <title>AGC Padel Academy — Kids Academy</title>
       </Helmet>
-      <NewMasthead
-        title="Kids Academy"
-        lead="Holiday camps for children. Choose a camp, register a saved child, and pay by bank transfer after the invoice is issued."
-      />
+      <NewMasthead title={t.kids.title} lead={t.kids.lead} />
       <div className="nf-page">
+        <div className="nf-info-grid">
+          {t.kids.sections.map((section) => (
+            <NewInfoSection key={section.title} section={section} />
+          ))}
+        </div>
+
+        <section className="nf-block" aria-labelledby="kids-camps">
+          <p className="nf-kicker">{t.kids.campsKicker}</p>
+          <h2 id="kids-camps">{t.kids.campsTitle}</h2>
+          <p className="nf-lead">{t.kids.campsText}</p>
+        </section>
         {types.length > 0 && (
           <div className="nf-filters" role="group" aria-label="Filter camps by type">
             <button type="button" className={!typeFilter ? 'is-on' : undefined} onClick={() => setTypeFilter(null)}>

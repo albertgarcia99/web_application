@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import NewMasthead from './NewMasthead';
+import { useNewLanguage } from './newLanguage';
 
 const PHOTOS = [
   { src: 'https://horizons-cdn.hostinger.com/31db3b70-3837-4417-85cd-c2228d2043cf/delta-hIX8c.jpg', alt: 'Ebro Delta' },
@@ -8,59 +9,39 @@ const PHOTOS = [
   { src: 'https://horizons-cdn.hostinger.com/31db3b70-3837-4417-85cd-c2228d2043cf/foto-grup-la-rapita-xiquetys-camp-LKCMQ.jpeg', alt: 'Players and coaches on the trip' },
 ];
 
-const FACTS = [
-  { label: 'Training', value: 'Mornings on court' },
-  { label: 'Stay', value: 'Hotel in La Ràpita' },
-  { label: 'Afternoons', value: 'River and lagoon' },
-  { label: 'Transfer', value: 'Included' },
-];
+const NewTripsPage = () => {
+  const { t } = useNewLanguage();
+  return (
+    <>
+      <Helmet>
+        <title>AGC Padel Academy — Trips</title>
+      </Helmet>
+      <NewMasthead title={t.trips.title} lead={t.trips.lead} />
+      <section className="nf-page">
+        <div className="nf-trip-photos">
+          {PHOTOS.map((photo) => (
+            <img key={photo.alt} alt={photo.alt} src={photo.src} />
+          ))}
+        </div>
 
-const DAYS = [
-  { when: 'Day 1', title: 'Arrive', copy: 'Transfer, check in, welcome dinner.' },
-  { when: 'Days 2–6', title: 'Train, then the Delta', copy: 'Padel in the morning. Outdoors after lunch.' },
-  { when: 'Day 7', title: 'Play and leave', copy: 'A short tournament, then the closing night.' },
-];
+        <div className="nf-facts">
+          {t.trips.facts.map((fact) => (
+            <article key={fact.label} className="nf-fact">
+              <p className="nf-kicker">{fact.label}</p>
+              <b>{fact.value}</b>
+            </article>
+          ))}
+        </div>
 
-const NewTripsPage = () => (
-  <>
-    <Helmet>
-      <title>AGC Padel Academy — Trips</title>
-    </Helmet>
-    <NewMasthead
-      title="Trips"
-      lead="One week in the Ebro Delta. Court in the morning, the Delta in the afternoon, hotel and transfer included."
-    />
-    <section className="nf-page">
-      <div className="nf-trip-photos">
-        {PHOTOS.map((photo) => (
-          <img key={photo.alt} alt={photo.alt} src={photo.src} />
-        ))}
-      </div>
+        <article className="nf-card nf-info nf-trip-included">
+          <h3>{t.trips.includedTitle}</h3>
+          <p>{t.trips.included}</p>
+        </article>
 
-      <div className="nf-facts">
-        {FACTS.map((fact) => (
-          <article key={fact.label} className="nf-fact">
-            <p className="nf-kicker">{fact.label}</p>
-            <b>{fact.value}</b>
-          </article>
-        ))}
-      </div>
-
-      <div className="nf-days">
-        {DAYS.map((day) => (
-          <article key={day.when} className="nf-card nf-day">
-            <em>{day.when}</em>
-            <div>
-              <h3>{day.title}</h3>
-              <p>{day.copy}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <Link to="/new/contact" className="nf-pill">Ask about the next trip</Link>
-    </section>
-  </>
-);
+        <Link to="/new/contact" className="nf-pill">{t.trips.cta}</Link>
+      </section>
+    </>
+  );
+};
 
 export default NewTripsPage;
