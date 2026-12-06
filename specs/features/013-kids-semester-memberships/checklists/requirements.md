@@ -25,7 +25,7 @@
 ## Feature Readiness
 
 - [x] All functional requirements have clear acceptance criteria
-- [x] User scenarios cover primary flows (buy, assign, invoice/pay, profile, un-enrol, prepare semester)
+- [x] User scenarios cover primary flows (registration form → purchase, assign, invoice/pay, profile, not continuing next semester, prepare semester)
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
