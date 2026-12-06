@@ -29,6 +29,7 @@ The product owner decided on 2026-12-06 to close that gap. The purchase creates 
 - Q: Who decides to automate? → A: Product owner, 2026-12-06: "Sí, prepáralo", after being told that today the Admin must create and activate each Membership by hand.
 - Q: Which Group does a purchase-created Membership get? → A: Option B. It is created without a Group, and the Admin assigns one afterwards (FR-003).
 - Q: Which month does the first invoice pay? → A: Option A. The month of purchase; monthly invoices start on the 1st after activation, and a late payment adds an invoice for the month already started (FR-008).
+- Q: What happens to clients who bought before this feature? → A: Option A. The Admin gets a list of past membership purchases with a one-click "create Membership" on each (FR-012).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -105,11 +106,13 @@ Clients who bought an Adult Membership product before this feature existed have 
 
 **Why this priority**: The January 2027 invoices depend on every current member being Active.
 
-**Independent Test**: Follows the decision in FR-012.
+**Independent Test**: With past membership purchases in the database, the Admin sees them listed, creates a Membership for one with one click, and it then appears as Pending Payment without a Group. The others stay untouched.
 
 **Acceptance Scenarios**:
 
-1. **Given** past Adult Membership purchases with no Membership, **When** this feature ships, **Then** they are handled as decided in FR-012.
+1. **Given** past Adult Membership purchases with no Membership, **When** the Admin opens Memberships, **Then** they see the list of those purchases (client, product, date, first invoice status), each with a "create Membership" action.
+2. **Given** the Admin uses "create Membership" on one, **When** it completes, **Then** a Pending Payment Membership without a Group exists for that client, linked to that purchase, and the purchase leaves the list.
+3. **Given** the Admin does nothing, **When** the 1st arrives, **Then** no Membership is created for those past purchases.
 
 ---
 
@@ -137,7 +140,7 @@ Clients who bought an Adult Membership product before this feature existed have 
 - **FR-009**: Every automatic creation and activation MUST appear in the existing Membership audit history, with the system as actor and the purchase or invoice as reason.
 - **FR-010**: Admins MUST keep every F1.09 manual action: create, activate, pause, resume, cancel and expire. A manual action MUST take precedence over a later automatic activation.
 - **FR-011**: The Admin Memberships view MUST show which Memberships came from a purchase and their first invoice status. It MUST also show a "needs attention" list: purchases without a Membership, Memberships without a Group if FR-003 allows that, duplicate purchases, cancelled first invoices, and paid first invoices of inactive clients.
-- **FR-012**: Past Adult Membership purchases made before this feature MUST be handled as decided here: [NEEDS CLARIFICATION: Should (A) the Admin get a list of past membership purchases with a one-click "create Membership" for each, (B) the system create Pending Payment Memberships for all of them automatically, or (C) nothing change, with the Admin creating them by hand as today?]
+- **FR-012**: Past Adult Membership purchases made before this feature, which have no Membership, MUST be listed for the Admin with a one-click "create Membership" action on each. The Admin decides one by one, so people who have stopped coming are not enrolled. The action creates a Pending Payment Membership without a Group, the same as a new purchase (FR-003). Nothing is created for past purchases without the Admin.
 - **FR-013**: Clients MUST see their purchase-created Membership and its state in their own area, as F1.09 already allows for Memberships. Clients MUST NOT be able to activate it themselves.
 - **FR-014**: No card or Stripe payment. Payment stays by bank transfer against the Bexio invoice.
 - **FR-015**: Writes MUST stay server-side with least privilege. Clients still cannot create or activate Memberships directly; only the purchase flow and the payment check can, on the client's behalf.

@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain — 3 open: FR-003 (Group), FR-008 (first month), FR-012 (past purchases)
+- [x] No [NEEDS CLARIFICATION] markers remain (resolved 2026-12-06: 1B, 2A, 3A)
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -32,4 +32,4 @@
 ## Notes
 
 - Mentions of Bexio, `/lessons` and "Book Now" name existing product surfaces the product owner knows, not implementation choices.
-- Waiting on the product owner for the three clarifications before `/speckit-plan`.
+- All clarifications answered by the product owner on 2026-12-06. Ready for `/speckit-plan`.
