@@ -9,13 +9,18 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import FlyerLightbox from '@/components/modals/FlyerLightbox';
 import { validateImageFile } from '@/lib/imageValidation';
 import {
+  campAdminGroup,
+  campDateTimeLocalValue,
+  campDateTimeToIso,
   campFlyerSignedUrl,
   convertWaitlistEntry,
   exportCampRegistrations,
+  campRegistrationMessage,
   listAdminCamps,
   listCampRegistrations,
   listCampWaitlist,
   mapCampError,
+  removeCamp,
   removeCampExtra,
   removeCampFlyer,
   serializeRegistrationsCsv,
@@ -54,6 +59,8 @@ const CampManagementPanel = () => {
   const [camps, setCamps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [listGroup, setListGroup] = useState('published');
   const [selectedId, setSelectedId] = useState(null);
   const [form, setForm] = useState(emptyCamp);
   const [extraForm, setExtraForm] = useState(emptyExtra);
@@ -85,6 +92,11 @@ const CampManagementPanel = () => {
     () => camps.find((camp) => camp.id === selectedId) || null,
     [camps, selectedId],
   );
+  const visibleCamps = useMemo(
+    () => camps.filter((camp) => campAdminGroup(camp) === listGroup),
+    [camps, listGroup],
+  );
+  const groupCount = (group) => camps.filter((camp) => campAdminGroup(camp) === group).length;
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -115,8 +127,8 @@ const CampManagementPanel = () => {
       camp_type: camp.camp_type ?? '',
       daily_start_time: camp.daily_start_time ?? '',
       daily_end_time: camp.daily_end_time ?? '',
-      registration_opens_at: camp.registration_opens_at ? String(camp.registration_opens_at).slice(0, 16) : '',
-      registration_deadline_at: camp.registration_deadline_at ? String(camp.registration_deadline_at).slice(0, 16) : '',
+      registration_opens_at: campDateTimeLocalValue(camp.registration_opens_at),
+      registration_deadline_at: campDateTimeLocalValue(camp.registration_deadline_at),
     });
     setFlyerFile(null);
     setLocalFlyerPreview(null);
@@ -175,8 +187,8 @@ const CampManagementPanel = () => {
         member_price_amount: form.member_price_amount === '' ? null : Number(form.member_price_amount),
         camp_type: (form.camp_type || '').trim() === '' ? null : form.camp_type.trim(),
         max_capacity: Number(form.max_capacity),
-        registration_opens_at: form.registration_opens_at || null,
-        registration_deadline_at: form.registration_deadline_at || null,
+        registration_opens_at: campDateTimeToIso(form.registration_opens_at),
+        registration_deadline_at: campDateTimeToIso(form.registration_deadline_at),
       };
       const result = await upsertCamp(payload);
       const campId = selectedId || result?.camp?.id;
@@ -188,6 +200,7 @@ const CampManagementPanel = () => {
         }
       }
       setFlyerFile(null);
+      if (result?.camp) setListGroup(campAdminGroup(result.camp));
       toast({ title: 'Camp saved' });
       await load();
     } catch (error) {
@@ -260,6 +273,23 @@ const CampManagementPanel = () => {
     }
   };
 
+  const deleteCamp = async () => {
+    if (!selectedId || deleting) return;
+    const name = form.name || 'this camp';
+    if (!window.confirm(`Delete “${name}”? Camps with registrations are kept so their invoices stay.`)) return;
+    setDeleting(true);
+    try {
+      await removeCamp(selectedId);
+      toast({ title: 'Camp deleted' });
+      resetForm();
+      await load();
+    } catch (error) {
+      toast({ title: 'Delete failed', description: mapCampError(error.message), variant: 'destructive' });
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   const field = (name, label, type = 'text') => (
     <div className="space-y-1">
       <Label htmlFor={name}>{label}</Label>
@@ -288,7 +318,29 @@ const CampManagementPanel = () => {
           >
             <Plus className="w-4 h-4 mr-2" /> New camp
           </Button>
-          {loading ? <Loader2 className="w-5 h-5 animate-spin text-green-500" /> : camps.map((camp) => (
+          <div className="grid grid-cols-3 gap-1">
+            {[
+              ['published', 'Published'],
+              ['draft', 'Drafts'],
+              ['ended', 'Ended'],
+            ].map(([group, label]) => (
+              <button
+                key={group}
+                type="button"
+                onClick={() => setListGroup(group)}
+                className={`rounded-md px-1 py-1.5 text-xs font-medium ${listGroup === group ? 'bg-green-500 text-black' : 'bg-gray-950 text-gray-300 border border-gray-800'}`}
+              >
+                {label} ({groupCount(group)})
+              </button>
+            ))}
+          </div>
+          {loading ? <Loader2 className="w-5 h-5 animate-spin text-green-500" /> : visibleCamps.length === 0 ? (
+            <p className="text-sm text-gray-500">
+              {listGroup === 'published' && 'No published camps.'}
+              {listGroup === 'draft' && 'No drafts. Drafts are unpublished camps whose end date is still today or later.'}
+              {listGroup === 'ended' && 'No ended camps. These are unpublished because the end date has passed.'}
+            </p>
+          ) : visibleCamps.map((camp) => (
             <button
               key={camp.id}
               type="button"
@@ -296,7 +348,7 @@ const CampManagementPanel = () => {
               className={`w-full text-left rounded-lg border px-3 py-2 ${selectedId === camp.id ? 'border-green-500 bg-green-500/10' : 'border-gray-800'}`}
             >
               <p className="font-medium text-white">{camp.name}</p>
-              <p className="text-xs text-gray-400">{camp.start_date} → {camp.end_date} {camp.is_published ? '· published' : '· draft'}</p>
+              <p className="text-xs text-gray-400">{camp.start_date} → {camp.end_date} · {campAdminGroup(camp)}</p>
             </button>
           ))}
         </CardContent>
@@ -311,8 +363,19 @@ const CampManagementPanel = () => {
 
         <TabsContent value="edit">
           <Card className="bg-gray-900 border-gray-800">
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between gap-3">
               <CardTitle>{selected ? 'Edit camp' : 'Create camp'}</CardTitle>
+              {selectedId && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={deleting}
+                  onClick={deleteCamp}
+                  className="border-red-900 text-red-300 hover:bg-red-950"
+                >
+                  {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Delete'}
+                </Button>
+              )}
             </CardHeader>
             <CardContent>
               <form onSubmit={saveCamp} className="grid gap-4 md:grid-cols-2">
@@ -328,8 +391,8 @@ const CampManagementPanel = () => {
                 {field('price_amount', 'Usual price (CHF)', 'number')}
                 {field('member_price_amount', 'Academy member price (CHF, optional)', 'number')}
                 {field('max_capacity', 'Capacity', 'number')}
-                {field('registration_opens_at', 'Registration opens', 'datetime-local')}
-                {field('registration_deadline_at', 'Registration deadline', 'datetime-local')}
+                {field('registration_opens_at', 'Registration opens (your local time)', 'datetime-local')}
+                {field('registration_deadline_at', 'Registration deadline (your local time)', 'datetime-local')}
                 <div className="md:col-span-2 space-y-2">
                   <Label htmlFor="flyer">Camp flyer (optional)</Label>
                   <div className="flex items-start gap-4">
@@ -391,6 +454,31 @@ const CampManagementPanel = () => {
                   <input type="checkbox" checked={form.is_published} onChange={(e) => setForm((c) => ({ ...c, is_published: e.target.checked }))} />
                   Published
                 </label>
+                <div className="md:col-span-2 text-sm text-gray-400 space-y-2">
+                  <p>
+                    {form.is_published
+                      ? `${campRegistrationMessage({
+                        is_full: false,
+                        registration_opens_at: campDateTimeToIso(form.registration_opens_at),
+                        registration_deadline_at: campDateTimeToIso(form.registration_deadline_at),
+                      })}. Leave the open time empty to allow registration as soon as the camp is published.`
+                      : 'The camp stays hidden until it is published. Publishing does not open registration while a future open time is set.'}
+                  </p>
+                  <p>The day after the end date, publication turns off on its own. The end date itself stays published.</p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="border-gray-700"
+                    onClick={() => setForm((current) => ({
+                      ...current,
+                      is_published: true,
+                      registration_opens_at: '',
+                    }))}
+                  >
+                    Open registration now
+                  </Button>
+                  <p>Open registration now publishes the camp and clears a future open time. Save the camp to apply it.</p>
+                </div>
                 <label className="flex items-center gap-2 text-sm">
                   <input type="checkbox" checked={form.waitlist_enabled} onChange={(e) => setForm((c) => ({ ...c, waitlist_enabled: e.target.checked }))} />
                   Waitlist enabled
