@@ -200,6 +200,22 @@ async function sendCampConfirmation(registrationId: string): Promise<void> {
   }
 }
 
+/** Feature 012: the first paid invoice of a membership purchase activates its Membership. */
+async function activateMembershipFromBooking(bookingId: string, now: Date): Promise<void> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/activate_membership_from_booking`, {
+    method: "POST",
+    headers: {
+      apikey: SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_booking_id: bookingId, p_now: now.toISOString() }),
+  });
+  if (!res.ok) throw new Error(`activate_membership_from_booking ${res.status}`);
+  // The result holds only activated/reason flags, no personal data.
+  log({ event: "booking_paid_activation", bookingId, result: await res.json() });
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
@@ -224,6 +240,7 @@ Deno.serve(async (req: Request) => {
       billingRepo: createPostgrestRepo(SUPABASE_URL, SERVICE_ROLE_KEY),
       config,
       onCampConfirmed: sendCampConfirmation,
+      onBookingPaid: activateMembershipFromBooking,
       loadMembershipIntent,
       applyMembershipDecision: (input) => applyMembershipDecision({
         ...input,
