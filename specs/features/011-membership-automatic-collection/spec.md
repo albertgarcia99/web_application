@@ -30,6 +30,14 @@ The product owner set the billing calendar on F1.09. This feature consumes it.
 - Q: Which calendar does collection use? → A: F1.09 creates one chargeable calendar month on the 1st. F1.26 issues one invoice for that period. This feature does not choose calendar month versus academy term.
 - Q: What does F1.26 do with the non-payment fee? → A: When F1.09 creates a cancel-fee intent of 10% of that month’s membership price, F1.26 issues one invoice for that fee through the same path. F1.26 does not set the percentage, the 1st, the 20th cutoff, or whether the place ends.
 
+### Session 2026-12-06
+
+The product owner added a reminder before the fee. The invoice day (1st) and the fee (10% on the next 1st) stay as F1.09 set them.
+
+- Q: Does the client get a warning before the 10% fee? → A: Yes. On the 20th of the month, if that month’s membership invoice (issued on the 1st) is still unpaid, the client receives one reminder email. It says that if the invoice is still unpaid on the 1st of the next month, a fee of 10% is added and the next month is not opened.
+- Q: Does the academy get a view of who has not paid before the end of the month? → A: Yes. On the same 20th, every Admin receives one email listing the clients whose membership invoice for that month is still unpaid. Reason: the academy pays coaches between the 25th and the 27th and needs to know the open amount before then.
+- Q: Does the reminder change the invoice day or the fee? → A: No. The invoice is still issued on the 1st and the fee is still created on the next 1st. The reminder is a notice only; it creates no charge, invoice, or Membership change.
+
 ---
 
 ## Gap analysis (current → target)
@@ -41,6 +49,7 @@ Inspected: GitHub issue #54, F1.09 issue #14, constitution, project context, dom
 | Client opts into automatic Membership collection from AGC | Payment is per-invoice Swiss QR / bank transfer. F1.03 007 Session 2026-08-25 noted future Membership “QR each month or domiciliation” and left it out of 007. F1.09 defers automatic activation from confirmed payment as Phase 2. | **Add** an in-app collection-method choice on a Membership. Declining auto-pay keeps QR / invoice payment. The product MUST NOT claim that AGC can switch on the bank’s Automatic transaction / standing approval. |
 | Issuer-initiated Direct Debit mandate | No mandate, no collection rail. AGC does not connect to SIX. Bexio has no customer Direct Debit API (007). | **Add** a Direct Debit **authorization proposal** through the contracted issuer channel (network partner or bank eBill Web — channel chosen in planning). Persist a provider-neutral mandate mapping. One bank-side mandate approval is required by the Swiss eBill Direct Debit scheme; it is not per-invoice bank setup and is not Automatic transaction. |
 | Recurring collection of a Membership period | Lesson invoices use `booking_id`. Camp invoices use `camp_registration_id` (F1.25). 007 FR-013 reserved memberships as a future financial source. Unused `memberships` table has `next_charge_date` but 0 rows and no collection. | **Consume** the calendar-month intent F1.09 creates on the 1st, and the 10% cancel-fee intent F1.09 creates on the next 1st when that month is unpaid. Issue each through F1.03 (idempotent, correlated to that intent — not as if it were a lesson `booking_id`). Submit one Direct Debit collection against a membership-month claim when the mandate is active. Confirmed payment emits a **payment-confirmed** signal for F1.09. |
+| Reminder before the fee, and unpaid list for the academy | No membership reminder exists. Branch `cursor/f126-membership-collection-impl-8626` issues the month invoice and the fee invoice by email, with no notice in between. The only membership-month view for Admins is the Collections panel; nothing is sent to Admins. | **Add** one client reminder email on the 20th for a still-unpaid month invoice, and one Admin email on the 20th listing every still-unpaid month invoice. Notices only: no charge, no invoice, no Membership change. |
 | Paid = confirmed collection / reconciliation | Lesson and Camp paid state comes from accounting reconciliation, not a screenshot. | **Same authority.** Opt-in ≠ paid. Mandate active ≠ paid. Invoice issued ≠ paid. Only confirmed collection/reconciliation marks the period paid. |
 | Fallback when auto-pay is unavailable | QR / bank transfer is the only live path. | **Keep** QR / invoice as fallback when the client did not opt in, the payer bank does not support Direct Debit, the mandate is missing/rejected/revoked, or the issuer channel is not configured. Show an honest status. |
 | Membership lifecycle / Group fixed-place | Unused `memberships` table (`plan_id`, `active` boolean) does **not** match F1.09. F1.09: Membership = one Client + one Group, fixed place, states Pending Payment / Active / Paused / Cancelled / Expired, **manual Admin activation**. Domain-model §2.9 still describes a plan/subscription leftover. | **Do not** implement F1.09. Do not treat the unused table as the Membership product. Do not invent a credit wallet. This feature owns collection method, mandate, collection, and the payment-confirmed signal only. |
@@ -148,8 +157,38 @@ A failed or rejected collection does not silently activate or extend a Membershi
 
 ---
 
+### User Story 6 - Reminder on the 20th and unpaid list for the academy (Priority: P1)
+
+On the 20th of each month, a client whose membership invoice for that month is still unpaid receives one reminder email: pay before the 1st, otherwise a 10% fee is added and the next month is not opened. The same day, every Admin receives one email with the list of clients who have not paid that month’s membership invoice, so the academy knows the open amount before paying coaches (25th–27th). Nobody who already paid is reminded. The reminder never creates a charge or changes the Membership.
+
+**Why this priority**: Without a warning, the first thing a late client hears is the fee. Without the list, the academy has to check Bexio by hand every month. This is what the product owner needs before January.
+
+**Independent Test**: Issue the month invoice on the 1st for three clients. Mark one paid on the 10th. On the 20th run: the two unpaid clients each get one reminder, the paid client gets none, and each Admin gets one email listing the two unpaid clients with their amounts. Run the 20th job again: no second reminder and no second Admin email. On the next 1st, the fee is created only for the clients still unpaid, exactly as before.
+
+**Acceptance Scenarios**:
+
+1. **Given** an Active Membership whose month invoice was issued on the 1st and is still unpaid, **When** the 20th arrives, **Then** the client receives exactly one reminder email for that invoice. It names the month and amount, says the payment is still open, says that a 10% fee (stated in CHF) is added if it is still unpaid on the 1st of the next month, and says the next month is not opened in that case.
+2. **Given** a month invoice that was fully paid before the 20th, **When** the 20th arrives, **Then** that client receives no reminder.
+3. **Given** the 20th job runs more than once in the same month, **When** it runs again, **Then** no client receives a second reminder for the same invoice and no Admin receives a second list for that month.
+4. **Given** month invoices are still unpaid on the 20th, **When** the job runs, **Then** every Admin receives one email listing each still-unpaid month invoice: client name, client email, month, amount, and invoice number. The email also shows the total open amount.
+5. **Given** every month invoice is paid by the 20th, **When** the job runs, **Then** each Admin receives one short email saying that all membership invoices for the month are paid.
+6. **Given** a reminder was sent, **When** the client pays before the 1st, **Then** no fee is created on the 1st (unchanged F1.09 rule).
+7. **Given** any reminder or Admin list, **When** it is sent, **Then** no charge, invoice, fee, or Membership state change results from it.
+
+---
+
 ### Edge Cases
 
+- Month invoice partly paid on the 20th: it counts as unpaid (paid means fully paid). The reminder states the full invoice amount as issued.
+- Direct Debit collection submitted and not yet confirmed on the 20th: the client gets no reminder (the money is already on its way). The Admin list shows that invoice in a separate group, "collection in progress".
+- Membership cancelled during the month: the month invoice is still owed, so the reminder is still sent if it is unpaid.
+- Deactivated client with an unpaid month invoice: the reminder is still sent (the invoice is still owed). The Admin list marks that client as deactivated.
+- Cancel-fee invoice: no reminder in this version. Only the month invoice gets the 20th reminder.
+- 20th job did not run on the 20th (outage): it runs at the next opportunity in the same month and sends the same reminders and list once. It never sends a month’s reminder on or after the 1st of the next month.
+- Reminder email fails to send: retried. An invoice whose reminder could not be sent appears in the Admin list as "reminder not delivered".
+- Client pays on the 20th itself, before the job runs: no reminder. Payment recorded after the job ran: the reminder may already be sent; that is accepted.
+- Month invoice issued late (after the 20th) because of an outage: no reminder that month; the fee rule on the 1st is unchanged.
+- The 20th is also the F1.09 cancellation cutoff: the reminder does not mention cancellation and does not change that cutoff.
 - Opt-in while a proposal is already in flight: retry correlates; no second proposal.
 - Opt-in after rejection or revocation: the client or an Admin may explicitly request one new authorization proposal. It is a new attempt. The rejected or revoked mandate is never treated as active. Repeating the request while that new attempt is in flight correlates to it.
 - Channel not configured: auto-pay is not offered; QR remains.
@@ -217,12 +256,22 @@ F1.03 invoicing/reconciliation, F1.02 authorization, F1.04 client identity, and 
 - **FR-027**: Stopping auto-pay in AGC MUST stop collection submissions for later periods. A collection already submitted MUST be allowed to finish, and if it confirms, that period is paid. Detected bank-side mandate revocation MUST also stop later collections. Effect on an already-Active Membership is owned by F1.09; this feature MUST NOT invent a second cancellation or pause policy.
 - **FR-028**: No card payments, Stripe, TWINT PSP checkout, or generic credit-wallet model. Membership remains a Group fixed-place (F1.09); Recovery remains a domain entitlement (F1.13).
 
+#### Reminder on the 20th and Admin unpaid list
+
+- **FR-032**: On the 20th of each calendar month (academy timezone), for each membership-month invoice of that month that is not fully paid, the system MUST send the client exactly one reminder email. A month invoice with a Direct Debit collection submitted and not yet confirmed MUST NOT get a reminder.
+- **FR-033**: The reminder MUST name the month, the invoice amount in CHF, and the invoice number. It MUST say that if the invoice is still unpaid on the 1st of the next month, a fee of 10% of the month price (stated in CHF, computed from that month’s amount) is added and the next month is not opened. It MUST include the same payment details or invoice PDF the client already receives with the invoice, so the client can pay from the email.
+- **FR-034**: On the same 20th, every Admin MUST receive exactly one email for that month. It lists every month invoice that is not fully paid, with client name, client email, month, amount, invoice number, and whether the client is deactivated, and it shows the total open amount. Invoices with a Direct Debit collection in progress MUST be listed in a separate group. Invoices whose reminder could not be delivered MUST be marked. When nothing is open, the email MUST say that all membership invoices of the month are paid.
+- **FR-035**: The reminder and the Admin list MUST be idempotent: at most one reminder per month invoice and at most one Admin email per Admin per month, including after retries, reruns, and restarts. Each sent reminder and Admin email MUST be recorded with its time, so Admins can see that it was sent.
+- **FR-036**: If the 20th run does not happen, the run MUST catch up later in the same month. It MUST NOT send a month’s reminder or Admin list on or after the 1st of the next month.
+- **FR-037**: Reminders and the Admin list are notices only. They MUST NOT create a charge, invoice, fee, collection, or Membership state change, and MUST NOT change the F1.09 calendar (invoice on the 1st, 10% fee on the next 1st, 20th cancellation cutoff). This is a product-owner decision (Session 2026-12-06) and does not conflict with FR-013, which forbids a second **charging** calendar.
+- **FR-038**: Cancel-fee invoices, lesson invoices, and Camp invoices MUST NOT receive this reminder. Clients MUST NOT see the Admin list or another client’s reminder.
+
 #### Authorization, reuse, tests
 
 - **FR-029**: Clients MUST see only their own mandate and collection status. Admins MAY see academy-wide operational status. Non-Admins MUST NOT perform Admin collection operations. Backend authorization is authoritative (F1.02).
 - **FR-029a**: When a client is deactivated, AGC MUST NOT submit a new Direct Debit collection and MUST refuse a new automatic-collection opt-in. A collection already submitted MAY finish, and a confirmed result marks that period paid. Mandate and invoice history MUST stay readable.
 - **FR-030**: The mandate/collection mapping SHOULD be reusable later by Kids-semester or other chargeable types without copying mandate logic into those domains. Kids (F1.18 / F1.20) and Camps (F1.25) are **not** V1 of this feature.
-- **FR-031**: Mandate uniqueness, duplicate-collection prevention, fallback-to-QR, reversal visibility, authorization isolation, and payment-confirmed → F1.09 signal paths MUST be covered by this feature’s tests and belong in F1.24 integration/regression coverage.
+- **FR-031**: Mandate uniqueness, duplicate-collection prevention, fallback-to-QR, reversal visibility, authorization isolation, payment-confirmed → F1.09 signal paths, and the 20th reminder and Admin list (once only, never for a paid invoice, no charge created) MUST be covered by this feature’s tests and belong in F1.24 integration/regression coverage.
 
 ---
 
@@ -235,6 +284,8 @@ F1.03 invoicing/reconciliation, F1.02 authorization, F1.04 client identity, and 
 - **Period invoice**: F1.03 financial document for that period (same invoice/PDF/reconciliation mechanisms as lessons and Camps, correlated to the period rather than a lesson booking).
 - **Collection request**: one Direct Debit collection against a period claim, idempotent, auditable.
 - **Payment-confirmed signal**: notice to F1.09 that a period is paid via canonical reconciliation/collection. Not a Membership state machine.
+- **Payment reminder**: the one reminder sent on the 20th for one unpaid month invoice: which invoice, when it was sent, and whether delivery failed. Not a charge.
+- **Admin unpaid list**: the one email per Admin per month on the 20th, with the unpaid month invoices of that month and the total open amount. Not a charge.
 - **Existing entities reused, not redefined**: **Profile** (F1.04 client), **Membership** (F1.09 — Group fixed-place; not the unused `memberships` leftover), **Billing document / operation / event** (F1.03), **Booking** (F1.11 — not reserved by this feature).
 
 ---
@@ -255,6 +306,9 @@ F1.03 invoicing/reconciliation, F1.02 authorization, F1.04 client identity, and 
 - **SC-009**: Lesson invoices remain payable and reconcilable exactly as today; 0 lesson invoices are submitted as Direct Debit collections by this feature.
 - **SC-010**: After stop-auto-pay in AGC or detected bank revocation, 0 further Direct Debit collections are submitted for later periods of that Membership. A collection already submitted before the stop is allowed to finish, and a confirmed result still marks that period paid.
 - **SC-011**: After a client is deactivated, 0 new Direct Debit collections are submitted and 0 new automatic-collection opt-ins succeed. A collection already submitted may finish. Mandate and invoice history remains readable.
+- **SC-013**: On each 20th, 100% of month invoices not fully paid (and without a collection in progress) get exactly one reminder, and 0 paid month invoices get one, including after reruns.
+- **SC-014**: On each 20th, every Admin receives exactly one email whose list and total match the month invoices still open at that moment, with 0 paid invoices listed.
+- **SC-015**: 0 reminders or Admin lists create a charge, invoice, fee, or Membership change, and 0 reminders for a month are sent on or after the 1st of the next month.
 
 ---
 
@@ -275,6 +329,10 @@ F1.03 invoicing/reconciliation, F1.02 authorization, F1.04 client identity, and 
 > **Assumption:** Manual issuer prerequisites (Biller ID, contract, ability to send proposals and collections) sit outside this issue’s application work. Spec/plan may proceed with QR fallback; live-bank collection cannot be verified until that channel exists.
 >
 > **Assumption:** Invoice VAT/tax follows live F1.03 configuration. No card path. English UI (`XR-006`).
+>
+> **Assumption:** The 20th reminder and the Admin list go out in the morning (academy timezone), use the same sender and language as the existing invoice emails (English UI, `XR-006`), and go to every profile with the Admin role.
+>
+> **Assumption:** The live Terms page states that a 10% fee is added when a month is unpaid on the 1st of the next month, and when the invoice is due. Under Swiss law a flat or percentage late fee is only enforceable if the client agreed to it beforehand. Updating the Terms copy (it still shows the old cancellation notice) is a product-owner task outside this feature’s code and SHOULD be done before the first fee is charged.
 >
 > **Assumption:** F1.24 will later collect academy-wide regression suites; this feature still owns tests for its critical paths (FR-031).
 
@@ -325,6 +383,6 @@ F1.03 invoicing/reconciliation, F1.02 authorization, F1.04 client identity, and 
 
 ## Open questions
 
-None blocking. The 2026-10-07 clarification session resolved in-flight QR pay, stop-auto-pay, a new mandate attempt after rejection or revocation, and collection after client deactivation. These remain documented assumptions, not blockers: (1) any payer bank the channel reports as supporting eBill Direct Debit, with QR fallback otherwise; (2) this feature signals payment-confirmed and does not itself flip Membership to Active; (3) both the client and an Admin may opt in.
+None blocking. The 2026-10-07 clarification session resolved in-flight QR pay, stop-auto-pay, a new mandate attempt after rejection or revocation, and collection after client deactivation. These remain documented assumptions, not blockers: (1) any payer bank the channel reports as supporting eBill Direct Debit, with QR fallback otherwise; (2) this feature signals payment-confirmed and does not itself flip Membership to Active; (3) both the client and an Admin may opt in. The 2026-12-06 session added the 20th reminder and the Admin unpaid list (User Story 6, FR-032–FR-038) without changing the invoice day or the fee.
 
 Issuer channel (AKB eBill Web vs network partner) remains a **planning** decision after AKB confirmation, not a specification blocker.
