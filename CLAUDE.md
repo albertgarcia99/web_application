@@ -30,7 +30,7 @@ Stack fijo: React 18, Vite 7, Tailwind 3, Radix, React Router 6, JavaScript (JSX
 
 Pagos por transferencia y Bexio. Admin según `profiles.role`. RLS de mínimo privilegio. Secretos solo en variables de entorno. En el cliente, solo `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`.
 
-Las migraciones se pueden aplicar desde este ordenador al Supabase de producción con la CLI de Supabase, con la sesión que la persona inicia en el navegador, y siempre con su permiso explícito para cada migración (ver «Cambios de base de datos»). Las Edge Functions se quedan escritas en el repo y las despliega quien administra Supabase. Decisión de la persona, 2026-12-06. Los tests de integración apuntan a un proyecto Supabase de test, nunca a producción, y aquí se saltan solos.
+Las migraciones se pueden aplicar desde este ordenador al Supabase de producción con la CLI de Supabase, con la sesión que la persona inicia en el navegador, y siempre con su permiso explícito para cada migración (ver «Cambios de base de datos»). Las Edge Functions también se pueden desplegar desde aquí con la CLI, con el mismo permiso explícito para cada despliegue. Ya no hay un IT aparte: la persona administra Supabase y Vercel con Claude. Decisión de la persona, 2026-12-06. Los tests de integración apuntan a un proyecto Supabase de test, nunca a producción, y aquí se saltan solos.
 
 ## Cómo se construye una feature
 
@@ -72,7 +72,7 @@ El secreto de los tests de integración se llama `SUPABASE_TEST_SERVICE_ROLE_KEY
 
 Cada cambio de esquema va en una migración numerada nueva, hacia delante. No rellenes los huecos `0006`, `0007` ni `0025`: `0025` está reservado al plan de F1.26. El dinero se guarda como `numeric`. No arregles deuda de esquema dentro de una feature que no es la dueña de esa deuda.
 
-Puedes aplicar migraciones al Supabase de producción solo así: antes de cada una, explica en español llano qué cambia, si se puede deshacer y qué pasa si falla, y espera un sí explícito para esa migración. Un permiso no vale para la siguiente. Comprueba antes con `supabase migration list` qué hay aplicado: no apliques en bloque migraciones antiguas que producción ya tenga por otra vía. Aplica de una en una, en orden, y corre después sus aserciones de `tests/sql/`. No borres datos ni ejecutes SQL fuera de las migraciones del repo. Nunca pidas ni pegues claves o contraseñas en el chat: la persona las escribe en el terminal o en el navegador. Avisa a la persona de que se lo comunique a IT. No despliegues Edge Functions.
+Puedes aplicar migraciones al Supabase de producción solo así: antes de cada una, explica en español llano qué cambia, si se puede deshacer y qué pasa si falla, y espera un sí explícito para esa migración. Un permiso no vale para la siguiente. Comprueba antes con `supabase migration list` qué hay aplicado: no apliques en bloque migraciones antiguas que producción ya tenga por otra vía. Aplica de una en una, en orden, y corre después sus aserciones de `tests/sql/`. No borres datos ni ejecutes SQL fuera de las migraciones del repo. Nunca pidas ni pegues claves o contraseñas en el chat: la persona las escribe en el terminal o en el navegador. Puedes desplegar Edge Functions de producción solo así: despliega desde `main` (o desde la rama que la persona indique), explica antes qué cambia para los clientes, sobre todo si empiezan a salir correos, cobros o facturas, y espera un sí explícito para ese despliegue. Corre antes sus tests Deno. No cambies secretos sin su permiso explícito, y nunca leas ni muestres sus valores.
 
 ## Qué dejas como está
 
