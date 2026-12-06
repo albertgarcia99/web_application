@@ -473,7 +473,7 @@ BEGIN
   -- past purchase enrolled from the backlog never charges an earlier month or
   -- the month it is enrolled in (that month was paid the old way).
   SELECT ms.id, ms.status, ms.group_id, ms.origin, ms.monthly_price_amount,
-         greatest(b.created_at, ms.created_at) AS created_at
+         greatest(b.created_at, coalesce(ms.start_date::timestamptz, b.created_at)) AS created_at
     INTO m
     FROM public.memberships AS ms
     JOIN public.bookings AS b ON b.id = ms.source_booking_id
@@ -599,17 +599,19 @@ SELECT 'past_purchase'::text AS kind, bl.booking_id, NULL::uuid AS membership_id
        bl.client_name, bl.lesson_code, bl.created_at, bl.invoice_status
 FROM public.membership_purchase_backlog AS bl
 UNION ALL
-SELECT 'no_group', m.source_booking_id, m.id, p.full_name, m.source_lesson_code, m.created_at, d.status
+SELECT 'no_group', m.source_booking_id, m.id, p.full_name, m.source_lesson_code, coalesce(b.created_at, m.start_date::timestamptz), d.status
 FROM public.memberships AS m
+LEFT JOIN public.bookings AS b ON b.id = m.source_booking_id
 LEFT JOIN public.profiles AS p ON p.id = m.user_id
 LEFT JOIN public.billing_documents AS d ON d.booking_id = m.source_booking_id
 WHERE public.is_admin()
   AND m.origin = 'purchase' AND m.group_id IS NULL
   AND m.status IN ('pending_payment', 'active', 'paused')
 UNION ALL
-SELECT 'first_invoice_cancelled', m.source_booking_id, m.id, p.full_name, m.source_lesson_code, m.created_at, d.status
+SELECT 'first_invoice_cancelled', m.source_booking_id, m.id, p.full_name, m.source_lesson_code, coalesce(b.created_at, m.start_date::timestamptz), d.status
 FROM public.memberships AS m
 JOIN public.billing_documents AS d ON d.booking_id = m.source_booking_id AND d.status = 'cancelled'
+LEFT JOIN public.bookings AS b ON b.id = m.source_booking_id
 LEFT JOIN public.profiles AS p ON p.id = m.user_id
 WHERE public.is_admin()
   AND m.origin = 'purchase' AND m.status = 'pending_payment'

@@ -78,3 +78,7 @@ Feature 012. Spec: [spec.md](spec.md). Decisions taken on 2026-12-06 from the co
   - Migration `0028_f109p2_membership_auto_enrolment.sql`, applied to production from a scratch workdir as a single timestamped migration, after a dry run. Production history uses timestamped names; never run a plain `db push`.
   - Redeploy `bexio-reconcile` after its tests pass.
   - Each step needs the product owner's explicit yes (CLAUDE.md).
+
+## Note found while applying 0028 (2026-12-06)
+
+`public.memberships` has no `created_at` column. Its creation moment is `start_date` (default `now()` since `0024`). `0028` uses `start_date` for the enrolment date and the booking `created_at` for the needs-attention date. The first attempt to apply `0028` failed on this and was rolled back with no change to production.
