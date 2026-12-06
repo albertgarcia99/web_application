@@ -172,6 +172,37 @@
 
 ---
 
+## Phase 9: User Story 6 - Invoice email, reminder on the 20th, Admin unpaid list (Priority: P1) — added 2026-12-06
+
+**Goal**: Each membership invoice (month and fee) reaches the client by email once. On the 20th, unpaid month invoices get one reminder and every Admin gets one unpaid list. No notice changes money or Membership rows (plan "Update 2026-12-06", FR-015, FR-032–FR-038).
+
+**Independent Test**: With fakes, two hourly runs send one invoice email per new claim; on the 20th after 08:00 Zurich only unpaid month claims get one reminder and each Admin gets one list; on the next 1st nothing is sent for the previous month; no write reaches `membership_period_intents`, `membership_charge_intents` or `collection_requests` from a notice step (quickstart Scenarios 9–12).
+
+**Depends on**: Phases 1–8 (already done). Lives on branch `sdd/011-membership-automatic-collection`.
+
+### Foundation for User Story 6
+
+- [ ] T045 [US6] Create `supabase/migrations/0027_f126_membership_notices.sql` with `membership_notice_settings` (single row, `notices_from = now()`), `membership_invoice_notices` (`UNIQUE (intent_id, kind)`, kind `invoice_email`/`reminder`, status `sent`/`failed`, `attempts`, `last_error`, `sent_at`) and `membership_unpaid_digests` (`UNIQUE (period_key, admin_id)`, `open_count`, `open_total numeric(10,2)`), RLS Admin SELECT only, grants to `service_role`; header states it is applied by whoever administers Supabase after `0025` (data-model.md "Update 2026-12-06")
+- [ ] T046 [P] [US6] Write `tests/sql/0027_f126_membership_notices.test.sql`: unique keys reject a second row, a student cannot SELECT, an Admin can, an authenticated insert is refused
+
+### Tests for User Story 6 (write first, must fail)
+
+- [ ] T047 [P] [US6] Write `supabase/functions/_shared/billing/membership-notices.test.ts`: `reminderPeriod` for 19th 23:59, 20th 07:59, 20th 08:00, last day of month and next 1st (Zurich, including a DST date); `classifyForReminder` for every status and for `cancel_fee`; fee rounding to 0.05 CHF; `buildDigest` totals, in-progress group, deactivated and failed-reminder flags, all-paid case; HTML builders contain month, amount, invoice number and no recipient address in logs
+- [ ] T048 [P] [US6] Extend `supabase/functions/membership-collection-run/index.test.ts` with fakes: invoice email sent once across two runs and only for claims created after `notices_from`; failed send recorded and retried next run; reminder only inside the window and once; digest once per Admin after reminders; a throwing step does not stop the others; notice steps make no calls to intent, charge-intent or collection writers
+
+### Implementation for User Story 6
+
+- [ ] T049 [US6] Implement `supabase/functions/_shared/billing/membership-notices.ts` (pure): `zurichNow`, `reminderPeriod`, `classifyForReminder`, `buildDigest`, `feePreview`, `invoiceEmailHtml`, `reminderEmailHtml`, `digestEmailHtml` in English, AGC branding and CAG Padel Academy GmbH as legal sender text, matching the style of the `billing-issue-invoice` email (research.md R-11–R-14)
+- [ ] T050 [US6] Add notice store functions to `supabase/functions/_shared/billing/membership-store.ts`: read `notices_from`, list issued claims with document, client email, name and `is_active`, list notices and digests for a period, upsert a notice or digest row (`attempts + 1`, `last_error` without addresses), list Admin profiles with email
+- [ ] T051 [US6] Add the three notice steps to `handleCollectionRun` in `supabase/functions/membership-collection-run/index.ts` after issuing and submitting — invoice email, reminder, Admin list — each isolated, with `invoiceEmails`, `reminders`, `digests` and `noticeFailures` in the response (contracts/edge-functions.md "notice steps")
+- [ ] T052 [US6] Wire the new dependencies in `supabase/functions/membership-collection-run/serve.ts`: Bexio PDF via `BexioAdapter.getInvoicePdf`, `sendTransactionalEmail` from `supabase/functions/_shared/billing/mailer.ts`, the store functions from T050, and `new Date()` as the clock
+- [ ] T053 [P] [US6] Show "invoice emailed" and "reminder sent" times per claim in `src/components/admin/MembershipCollectionsPanel.jsx`, reading `membership_invoice_notices` through a helper in `src/lib/membershipCollection.js` with a Vitest case in `src/lib/membershipCollection.test.js`
+- [ ] T054 [US6] Run `npm run lint`, `npm test`, and `deno test --allow-env --allow-net=none` in `supabase/functions/` (installing Deno if missing); tick quickstart Scenarios 9–12 only after whoever administers Supabase has applied `0027` and deployed the run; until then leave them for the user (quickstart.md "Update 2026-12-06")
+
+**Checkpoint**: Invoice email, reminder and Admin list work with fakes; lint, Vitest and Deno green; migration `0027` written but not applied.
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
@@ -254,3 +285,5 @@ After Phase 2:
 - Do not add a Membership Active/Paused/Cancelled column or a refund UI.
 - Apply `supabase/migrations/0025_f126_membership_automatic_collection.sql` only after an explicit user request and after F1.09 `0024`. Confirm the number is still free before applying.
 - Do not recompute the 10% fee and do not choose the 1st or the 20th cutoff in this feature.
+- (2026-12-06) Phase 9 (US6) runs after Phases 1–8. Order: T045 → T046/T047/T048 in parallel → T049 → T050 → T051 → T052 → T053 → T054. T053 can start once T045 exists. One commit when US6 is complete.
+- (2026-12-06) Notices never write `membership_period_intents`, `membership_charge_intents`, `collection_requests` or Memberships. Do not send a reminder for `cancel_fee` claims, lesson invoices or camp invoices.
