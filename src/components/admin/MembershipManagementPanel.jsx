@@ -8,12 +8,17 @@ import { Label } from '@/components/ui/label';
 import { listClients } from '@/lib/clientManagement';
 import {
   MEMBERSHIP_STATUS_LABELS,
+  NEEDS_ATTENTION_LABELS,
   activateMembership,
+  assignMembershipGroup,
   cancelMembership,
   createMembership,
+  createMembershipFromBooking,
   expireMembership,
   listGroups,
   listMemberships,
+  listNeedsAttention,
+  membershipGroupLabel,
   pauseMembership,
   resumeMembership,
 } from '@/lib/memberships';
@@ -22,9 +27,11 @@ const selectClass = 'h-10 w-full rounded-md border border-gray-700 bg-gray-950 p
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 function groupLabel(group) {
-  if (!group) return 'Group';
-  const day = WEEKDAYS[group.weekday] || '';
-  return `${group.name} (${day} ${group.start_time}–${group.end_time})`;
+  return membershipGroupLabel(group, WEEKDAYS);
+}
+
+function attentionKey(item) {
+  return `${item.kind}:${item.booking_id || ''}:${item.membership_id || ''}`;
 }
 
 function actionsFor(status) {
@@ -48,6 +55,8 @@ const MembershipManagementPanel = () => {
   const [memberships, setMemberships] = useState([]);
   const [clients, setClients] = useState([]);
   const [groups, setGroups] = useState([]);
+  const [attention, setAttention] = useState([]);
+  const [groupChoice, setGroupChoice] = useState({});
   const [status, setStatus] = useState('all');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -60,14 +69,16 @@ const MembershipManagementPanel = () => {
     setLoading(true);
     setError('');
     try {
-      const [membershipResult, clientResult, groupResult] = await Promise.all([
+      const [membershipResult, clientResult, groupResult, attentionResult] = await Promise.all([
         listMemberships({ status }),
         listClients({ status: 'active', pageSize: 100 }),
         listGroups(),
+        listNeedsAttention(),
       ]);
       setMemberships(membershipResult.memberships);
       setClients(clientResult.clients);
       setGroups(groupResult);
+      setAttention(attentionResult);
     } catch (loadError) {
       setError(loadError.message || 'Could not load memberships.');
     } finally {
@@ -116,8 +127,93 @@ const MembershipManagementPanel = () => {
     }
   };
 
+  const onAssignGroup = async (membershipId) => {
+    const chosen = groupChoice[membershipId];
+    if (!chosen) return;
+    setSaving(true);
+    try {
+      await assignMembershipGroup(membershipId, chosen);
+      toast({ title: 'Group assigned' });
+      await load();
+    } catch (assignError) {
+      toast({ title: 'Assign failed', description: assignError.message, variant: 'destructive' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const onCreateFromBooking = async (bookingId) => {
+    if (!window.confirm('Create a membership from this purchase?')) return;
+    setSaving(true);
+    try {
+      const result = await createMembershipFromBooking(bookingId);
+      const activated = result?.activation?.activated;
+      toast({ title: activated ? 'Membership created and activated (already paid)' : 'Membership created' });
+      await load();
+    } catch (createError) {
+      toast({ title: 'Create failed', description: createError.message, variant: 'destructive' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const groupSelect = (membershipId) => (
+    <div className="flex flex-wrap items-center gap-2">
+      <select
+        aria-label="Choose a group"
+        className={`${selectClass} md:w-64`}
+        value={groupChoice[membershipId] || ''}
+        onChange={(event) => setGroupChoice((prev) => ({ ...prev, [membershipId]: event.target.value }))}
+      >
+        <option value="">Select a group</option>
+        {groups.map((group) => (
+          <option key={group.id} value={group.id}>{groupLabel(group)}</option>
+        ))}
+      </select>
+      <Button type="button" variant="outline" disabled={saving || !groupChoice[membershipId]} onClick={() => onAssignGroup(membershipId)}>
+        Assign group
+      </Button>
+    </div>
+  );
+
   return (
     <div className="space-y-6">
+      {attention.length > 0 ? (
+        <Card className="bg-gray-900 border-yellow-700 text-white">
+          <CardHeader>
+            <CardTitle>Needs attention</CardTitle>
+            <CardDescription className="text-gray-400">
+              Membership purchases that still need an Admin step. A membership without a group is not invoiced.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-3">
+              {attention.map((item) => (
+                <li key={attentionKey(item)} className="rounded-lg border border-gray-800 p-4">
+                  <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+                    <div>
+                      <p className="font-medium">{item.client_name || 'Client'}</p>
+                      <p className="text-sm text-yellow-300">{NEEDS_ATTENTION_LABELS[item.kind] || item.kind}</p>
+                      <p className="text-sm text-gray-400">
+                        {item.lesson_code || ''}
+                        {item.created_at ? ` · ${String(item.created_at).slice(0, 10)}` : ''}
+                        {item.invoice_status ? ` · invoice ${item.invoice_status}` : ''}
+                      </p>
+                    </div>
+                    {item.kind === 'past_purchase' && item.booking_id ? (
+                      <Button type="button" variant="outline" disabled={saving} onClick={() => onCreateFromBooking(item.booking_id)}>
+                        Create membership
+                      </Button>
+                    ) : null}
+                    {item.kind === 'no_group' && item.membership_id ? groupSelect(item.membership_id) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      ) : null}
+
       <Card className="bg-gray-900 border-gray-800 text-white">
         <CardHeader>
           <CardTitle>New membership</CardTitle>
@@ -178,7 +274,12 @@ const MembershipManagementPanel = () => {
               <li key={membership.id} className="rounded-lg border border-gray-800 p-4">
                 <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                   <div>
-                    <p className="font-medium">{membership.profiles?.full_name || 'Client'}</p>
+                    <p className="font-medium">
+                      {membership.profiles?.full_name || 'Client'}
+                      {membership.origin === 'purchase' ? (
+                        <span className="ml-2 rounded bg-blue-900 px-2 py-0.5 text-xs text-blue-200">From purchase</span>
+                      ) : null}
+                    </p>
                     <p className="text-sm text-gray-400">{groupLabel(membership.groups)}</p>
                     <p className="text-sm text-gray-300">
                       {MEMBERSHIP_STATUS_LABELS[membership.status] || membership.status}
@@ -188,6 +289,9 @@ const MembershipManagementPanel = () => {
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
+                    {!membership.group_id && ['pending_payment', 'active', 'paused'].includes(membership.status)
+                      ? groupSelect(membership.id)
+                      : null}
                     {actionsFor(membership.status).map((action) => (
                       <Button key={action} type="button" variant="outline" disabled={saving} onClick={() => runAction(membership, action)}>
                         {ACTION_LABELS[action]}
