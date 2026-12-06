@@ -173,3 +173,27 @@ Enable RLS on every new table.
 ## Migration
 
 File `0025_f126_membership_automatic_collection.sql`, after F1.09 `0024`. Local head is `0023` until those migrations exist. Confirm remote history before applying. One forward migration. Do not change Membership status columns or `credits`. The only write to `membership_charge_intents` is `paid_at`.
+
+## Update 2026-12-06: notices (migration `0027_f126_membership_notices.sql`)
+
+| Table | Columns | Keys and checks | RLS |
+|---|---|---|---|
+| `membership_notice_settings` | `id smallint` (always 1), `notices_from timestamptz` | single row, set by the migration to `now()` | Admin SELECT |
+| `membership_invoice_notices` | `id uuid`, `intent_id uuid` → `membership_period_intents`, `kind text`, `status text`, `attempts int` default 0, `last_error text`, `sent_at timestamptz`, `created_at`, `updated_at` | `UNIQUE (intent_id, kind)`; `kind IN ('invoice_email','reminder')`; `status IN ('sent','failed')` | Admin SELECT |
+| `membership_unpaid_digests` | `id uuid`, `period_key text` (`YYYY-MM`), `admin_id uuid` → `profiles`, `status text`, `open_count int`, `open_total numeric(10,2)`, `attempts int`, `last_error text`, `sent_at`, `created_at`, `updated_at` | `UNIQUE (period_key, admin_id)`; `status IN ('sent','failed')` | Admin SELECT |
+
+No authenticated INSERT, UPDATE or DELETE. The scheduler writes with the service role. `last_error` holds the provider error text without the recipient address.
+
+Reminder classification of a `membership_period_intents` row for the current `YYYY-MM`:
+
+```mermaid
+flowchart LR
+  A[claim of current month] --> B{claim_kind}
+  B -- cancel_fee --> S[skip]
+  B -- month --> C{status}
+  C -- paid / pending --> S
+  C -- collection_submitted --> P[in progress: listed apart, no reminder]
+  C -- invoiced / collection_failed / reversed --> R[remind once]
+```
+
+This update writes nothing to `membership_period_intents`, `membership_charge_intents`, `collection_requests` or Memberships.

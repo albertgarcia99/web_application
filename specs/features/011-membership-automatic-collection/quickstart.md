@@ -103,3 +103,25 @@ Expected: two `membership_period_intents` rows, two invoices, and the fee amount
 - A real eBill mandate approval at a bank.
 - F1.09 creating a Group fixed place or moving a Membership to Active when it reads `membership_payment_signals`.
 - Kids semester and camp registration collection.
+
+## Update 2026-12-06 — invoice email, reminder on the 20th, Admin list
+
+Automated (no Supabase needed): `npm run lint`, `npm test`, and in `supabase/functions/` `deno test --allow-env --allow-net=none`, which runs the `membership-notices` and run-handler tests with fakes.
+
+Scenarios to check once whoever administers Supabase has applied `0027` and deployed the run (the Vercel preview alone sends no email):
+
+### Scenario 9 — Invoice of the 1st arrives by email
+
+Issue a month claim for a test client marked as test data. **Expected**: one email with the invoice PDF. Run the job again: no second email. Admin Collections shows "invoice emailed" with a time.
+
+### Scenario 10 — Reminder on the 20th
+
+With one test claim paid and one unpaid, run the job on the 20th after 08:00 (Zurich), or with the clock injected in the Deno test. **Expected**: only the unpaid client gets one reminder with the month, amount, invoice number, the 10% fee in CHF and the PDF. A second run sends nothing new.
+
+### Scenario 11 — Admin list
+
+Same run. **Expected**: each Admin gets one email listing the unpaid claim and the total; a claim with a collection in progress is listed apart. If all are paid, the email says so.
+
+### Scenario 12 — Nothing after the 1st, no money changes
+
+Run on the 1st of the next month. **Expected**: no reminder or list for the previous month. Across scenarios 9–12, no claim, fee, collection or Membership changed because of a notice.

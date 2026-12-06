@@ -78,3 +78,13 @@ Client-facing status strings, English only:
 | channel not configured | Automatic collection is unavailable. Pay by invoice. |
 
 Forbidden in these screens: “Automatic transaction”, “standing approval”, and “standing order”.
+
+## `membership-collection-run` — notice steps (2026-12-06)
+
+After issuing and submitting, in this order, each step isolated so a failure is counted and the run continues:
+
+1. **Invoice email** — claims (month and fee) with an issued document, created after `notices_from`, without a `sent` `invoice_email` notice. Send PDF + summary to the client's profile email. Upsert the notice (`sent` / `failed`, `attempts + 1`).
+2. **Reminder** — only when `reminderPeriod(now)` is set. Month claims of that period classified `remind`, without a `sent` `reminder` notice. Send the reminder with the PDF attached. Upsert the notice.
+3. **Admin list** — only when `reminderPeriod(now)` is set. For each `profiles.role = 'admin'` without a `sent` digest for the period, send one digest. Upsert the digest row.
+
+Response adds `{ invoiceEmails, reminders, digests, noticeFailures }`. A profile without an email is recorded as `failed` with `last_error = 'no_email'`.

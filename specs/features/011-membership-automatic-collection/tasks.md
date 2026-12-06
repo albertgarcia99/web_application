@@ -27,9 +27,9 @@
 
 **Purpose**: Confirm the feature branch, migration number, and function folders before any behavior change
 
-- [ ] T001 Confirm branch `cursor/f126-billing-plan-tasks-8626` and that `0025` is still free after F1.09 `0024` before creating `supabase/migrations/0025_f126_membership_automatic_collection.sql` (local head is `0023`; plan.md §Risks)
-- [ ] T002 [P] Create Edge Function directories `supabase/functions/membership-set-collection-method/`, `supabase/functions/membership-request-mandate/`, and `supabase/functions/membership-collection-run/` per plan.md §Project Structure
-- [ ] T003 [P] Confirm the existing quality gate still runs with no new npm packages: `npm run lint`, `npm test`, `npm run build`, and `deno test` under `supabase/functions/` (constitution; plan.md Technical Context)
+- [X] T001 Confirm implementation branch `cursor/f126-membership-collection-impl-8626` (the plan branch `cursor/f126-billing-plan-tasks-8626` is already merged) and that `0025` follows F1.09 `0024` in `supabase/migrations/0025_f126_membership_automatic_collection.sql`
+- [X] T002 [P] Create Edge Function directories `supabase/functions/membership-set-collection-method/`, `supabase/functions/membership-request-mandate/`, and `supabase/functions/membership-collection-run/` per plan.md §Project Structure
+- [X] T003 [P] Confirm the existing quality gate still runs with no new npm packages: `npm run lint`, `npm test`, `npm run build`, and `deno test` under `supabase/functions/` (constitution; plan.md Technical Context)
 
 ---
 
@@ -39,13 +39,13 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Write `supabase/migrations/0025_f126_membership_automatic_collection.sql` creating `collection_subjects`, `collection_methods`, `direct_debit_mandates`, `membership_period_intents`, `collection_requests`, and `membership_payment_signals` with columns, CHECKs, FKs to `profiles`, and the partial unique indexes in `specs/features/011-membership-automatic-collection/data-model.md` (no FK to `public.memberships` or `public.credits`)
-- [ ] T005 In `supabase/migrations/0025_f126_membership_automatic_collection.sql`, add nullable `membership_period_intent_id` to `billing_documents`, `billing_operations`, and `billing_events`; unique on the document column; replace `billing_documents_exactly_one_subject_check` with the three-way check among `booking_id`, `camp_registration_id`, and `membership_period_intent_id`; extend the document owner SELECT policy through the intent’s subject `client_id` (data-model.md §Billing spine)
-- [ ] T006 In `supabase/migrations/0025_f126_membership_automatic_collection.sql`, enable RLS on the six new tables with SELECT for `is_admin()` or the owning client and no authenticated INSERT, UPDATE, or DELETE (data-model.md §RLS)
-- [ ] T007 In `supabase/migrations/0025_f126_membership_automatic_collection.sql`, schedule `membership-collection-run` hourly via `pg_cron` / `pg_net` using Vault `bexio_scheduler_secret` and `timeout_milliseconds := 60000`, following `supabase/migrations/0004_bexio_reconcile_cron.sql`, without changing the `bexio-reconcile` schedule (research R-09)
-- [ ] T008 [P] Write static SQL assertions in `tests/sql/0025_f126_membership_automatic_collection.test.sql` for the six tables, partial unique indexes, RLS enabled, no authenticated write policies, and the three-subject billing check; do not apply the migration (quickstart.md Prerequisites)
-- [ ] T009 [P] Write failing Deno tests in `supabase/functions/_shared/billing/collection-channel.test.ts` for `isConfigured() === false`, no I/O, and `collection_channel_not_configured` from `proposeMandate`, `readMandate`, `submitCollection`, and `readCollection` (contracts/collection-channel.md)
-- [ ] T010 Implement `UnconfiguredCollectionChannel` in `supabase/functions/_shared/billing/collection-channel.ts` so `supabase/functions/_shared/billing/collection-channel.test.ts` passes (contracts/collection-channel.md)
+- [X] T004 Write `supabase/migrations/0025_f126_membership_automatic_collection.sql` creating `collection_subjects`, `collection_methods`, `direct_debit_mandates`, `membership_period_intents`, `collection_requests`, and `membership_payment_signals` with columns, CHECKs, FKs to `profiles`, and the partial unique indexes in `specs/features/011-membership-automatic-collection/data-model.md` (no FK to `public.memberships` or `public.credits`)
+- [X] T005 In `supabase/migrations/0025_f126_membership_automatic_collection.sql`, add nullable `membership_period_intent_id` to `billing_documents`, `billing_operations`, and `billing_events`; unique on the document column; replace `billing_documents_exactly_one_subject_check` with the three-way check among `booking_id`, `camp_registration_id`, and `membership_period_intent_id`; extend the document owner SELECT policy through the intent’s subject `client_id` (data-model.md §Billing spine)
+- [X] T006 In `supabase/migrations/0025_f126_membership_automatic_collection.sql`, enable RLS on the six new tables with SELECT for `is_admin()` or the owning client and no authenticated INSERT, UPDATE, or DELETE (data-model.md §RLS)
+- [X] T007 In `supabase/migrations/0025_f126_membership_automatic_collection.sql`, schedule `membership-collection-run` hourly via `pg_cron` / `pg_net` using Vault `bexio_scheduler_secret` and `timeout_milliseconds := 60000`, following `supabase/migrations/0004_bexio_reconcile_cron.sql`, without changing the `bexio-reconcile` schedule (research R-09)
+- [X] T008 [P] Write static SQL assertions in `tests/sql/0025_f126_membership_automatic_collection.test.sql` for the six tables, partial unique indexes, RLS enabled, no authenticated write policies, and the three-subject billing check; do not apply the migration (quickstart.md Prerequisites)
+- [X] T009 [P] Write failing Deno tests in `supabase/functions/_shared/billing/collection-channel.test.ts` for `isConfigured() === false`, no I/O, and `collection_channel_not_configured` from `proposeMandate`, `readMandate`, `submitCollection`, and `readCollection` (contracts/collection-channel.md)
+- [X] T010 Implement `UnconfiguredCollectionChannel` in `supabase/functions/_shared/billing/collection-channel.ts` so `supabase/functions/_shared/billing/collection-channel.test.ts` passes (contracts/collection-channel.md)
 
 **Checkpoint**: Foundation ready — user story implementation can now begin
 
@@ -59,15 +59,15 @@
 
 ### Tests for User Story 1
 
-- [ ] T011 [P] [US1] Write failing Deno tests in `supabase/functions/membership-set-collection-method/index.test.ts` for 403 non-owner, 409 `client_inactive`, 409 `collection_channel_not_configured` leaving method `qr_invoice`, successful `qr_invoice` with `stopped_at`, and no period status change (contracts/edge-functions.md)
-- [ ] T012 [P] [US1] Write failing Vitest tests in `src/lib/membershipCollection.test.js` for the `membership-set-collection-method` JSON body and for rejection of the phrases “Automatic transaction”, “standing approval”, and “standing order”
+- [X] T011 [P] [US1] Write failing Deno tests in `supabase/functions/membership-set-collection-method/index.test.ts` for 403 non-owner, 409 `client_inactive`, 409 `collection_channel_not_configured` leaving method `qr_invoice`, successful `qr_invoice` with `stopped_at`, and no period status change (contracts/edge-functions.md)
+- [X] T012 [P] [US1] Write failing Vitest tests in `src/lib/membershipCollection.test.js` for the `membership-set-collection-method` JSON body and for rejection of the phrases “Automatic transaction”, “standing approval”, and “standing order”
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] Implement `supabase/functions/membership-set-collection-method/index.ts`: JWT via `auth.getUser`, owner or `canAdminister` from `supabase/functions/_shared/profile-access.ts`, service-role writes, and the response table in contracts/edge-functions.md (no mandate insert while the channel is unconfigured)
-- [ ] T014 [US1] Implement `setCollectionMethod` in `src/lib/membershipCollection.js` using the explicit session JWT invoke pattern from `src/lib/billing.js`
-- [ ] T015 [US1] Add the signed-in client’s collection-method control to `src/pages/PaymentsPage.jsx`, reading `collection_subjects` and `collection_methods` under RLS and showing the unconfigured-channel copy from contracts/edge-functions.md
-- [ ] T016 [US1] Add `src/components/admin/MembershipCollectionsPanel.jsx` and register a Collections tab in `src/pages/AdminDashboardPage.jsx` so an Admin can set the method for a client through `src/lib/membershipCollection.js`
+- [X] T013 [US1] Implement `supabase/functions/membership-set-collection-method/index.ts`: JWT via `auth.getUser`, owner or `canAdminister` from `supabase/functions/_shared/profile-access.ts`, service-role writes, and the response table in contracts/edge-functions.md (no mandate insert while the channel is unconfigured)
+- [X] T014 [US1] Implement `setCollectionMethod` in `src/lib/membershipCollection.js` using the explicit session JWT invoke pattern from `src/lib/billing.js`
+- [X] T015 [US1] Add the signed-in client’s collection-method control to `src/pages/PaymentsPage.jsx`, reading `collection_subjects` and `collection_methods` under RLS and showing the unconfigured-channel copy from contracts/edge-functions.md
+- [X] T016 [US1] Add `src/components/admin/MembershipCollectionsPanel.jsx` and register a Collections tab in `src/pages/AdminDashboardPage.jsx` so an Admin can set the method for a client through `src/lib/membershipCollection.js`
 
 **Checkpoint**: User Story 1 is functional — the choice is stored, opt-in is refused while the channel is unconfigured, and QR payment remains
 
@@ -81,15 +81,15 @@
 
 ### Tests for User Story 2
 
-- [ ] T017 [P] [US2] Write failing Deno tests in `supabase/functions/_shared/billing/mandate-attempts.test.ts` for one in-flight `proposal_sent`, retry correlation, explicit next attempt only from `rejected` or `revoked`, terminal `unsupported_bank`, and `failed` retrying the same attempt (data-model.md state machine)
+- [X] T017 [P] [US2] Write failing Deno tests in `supabase/functions/_shared/billing/mandate-attempts.test.ts` for one in-flight `proposal_sent`, retry correlation, explicit next attempt only from `rejected` or `revoked`, terminal `unsupported_bank`, and `failed` retrying the same attempt (data-model.md state machine)
 
 ### Implementation for User Story 2
 
-- [ ] T018 [US2] Implement the attempt rules in `supabase/functions/_shared/billing/mandate-attempts.ts` so `supabase/functions/_shared/billing/mandate-attempts.test.ts` passes
-- [ ] T019 [US2] Implement `supabase/functions/membership-request-mandate/index.ts` per contracts/edge-functions.md, using `supabase/functions/_shared/billing/mandate-attempts.ts` and `supabase/functions/_shared/billing/collection-channel.ts`
-- [ ] T020 [US2] Extend `supabase/functions/membership-set-collection-method/index.ts` so a configured channel creates the first `proposal_sent` attempt and a repeat while `proposal_sent` does not insert another row; production wiring still uses `UnconfiguredCollectionChannel`
-- [ ] T021 [US2] Add `requestNewMandate` to `src/lib/membershipCollection.js` and cover its request body in `src/lib/membershipCollection.test.js`
-- [ ] T022 [US2] Show the latest mandate status on `src/pages/PaymentsPage.jsx` using the English copy table in contracts/edge-functions.md, without treating `proposal_sent` or `active` as paid
+- [X] T018 [US2] Implement the attempt rules in `supabase/functions/_shared/billing/mandate-attempts.ts` so `supabase/functions/_shared/billing/mandate-attempts.test.ts` passes
+- [X] T019 [US2] Implement `supabase/functions/membership-request-mandate/index.ts` per contracts/edge-functions.md, using `supabase/functions/_shared/billing/mandate-attempts.ts` and `supabase/functions/_shared/billing/collection-channel.ts`
+- [X] T020 [US2] Extend `supabase/functions/membership-set-collection-method/index.ts` so a configured channel creates the first `proposal_sent` attempt and a repeat while `proposal_sent` does not insert another row; production wiring still uses `UnconfiguredCollectionChannel`
+- [X] T021 [US2] Add `requestNewMandate` to `src/lib/membershipCollection.js` and cover its request body in `src/lib/membershipCollection.test.js`
+- [X] T022 [US2] Show the latest mandate status on `src/pages/PaymentsPage.jsx` using the English copy table in contracts/edge-functions.md, without treating `proposal_sent` or `active` as paid
 
 **Checkpoint**: User Stories 1 and 2 work — one proposal attempt is tracked and a new attempt requires an explicit request
 
@@ -103,21 +103,21 @@
 
 ### Tests for User Story 3
 
-- [ ] T023 [P] [US3] Write failing Deno tests in `supabase/functions/_shared/billing/membership-mapper.test.ts` for `apiReference` `agc:membership-period:{id}`, one CHF line, and the existing tax helper (contracts/membership-billing.md)
-- [ ] T024 [P] [US3] Write failing Deno tests in `supabase/functions/_shared/billing/financial-service.membership.test.ts` that a second `issueInvoiceForMembershipPeriod` call does not create a second document and that issue does not set the intent `paid`
-- [ ] T025 [P] [US3] Write failing Deno tests in `supabase/functions/_shared/billing/membership-collection-policy.test.ts` for one collection per intent, one `payment_confirmed` signal, and ignoring a channel timestamp older than `channel_status_at`
+- [X] T023 [P] [US3] Write failing Deno tests in `supabase/functions/_shared/billing/membership-mapper.test.ts` for `apiReference` `agc:membership-period:{id}`, one CHF line, and the existing tax helper (contracts/membership-billing.md)
+- [X] T024 [P] [US3] Write failing Deno tests in `supabase/functions/_shared/billing/financial-service.membership.test.ts` that a second `issueInvoiceForMembershipPeriod` call does not create a second document and that issue does not set the intent `paid`
+- [X] T025 [P] [US3] Write failing Deno tests in `supabase/functions/_shared/billing/membership-collection-policy.test.ts` for one collection per intent, one `payment_confirmed` signal, and ignoring a channel timestamp older than `channel_status_at`
 
 ### Implementation for User Story 3
 
-- [ ] T026 [US3] Implement `membershipPeriodToInvoiceInput` in `supabase/functions/_shared/billing/membership-mapper.ts` so `supabase/functions/_shared/billing/membership-mapper.test.ts` passes
-- [ ] T027 [US3] Add `issueInvoiceForMembershipPeriod` to `supabase/functions/_shared/billing/financial-service.ts`, reusing the camp issuer’s document, operation, and `api_reference` recovery layers (contracts/membership-billing.md)
-- [ ] T028 [US3] Implement the pure submit/signal decisions in `supabase/functions/_shared/billing/membership-collection-policy.ts` so `supabase/functions/_shared/billing/membership-collection-policy.test.ts` passes
-- [ ] T029 [US3] Implement `supabase/functions/membership-collection-run/index.ts`: scheduler secret `bexio_scheduler_secret`, issue every not-yet-invoiced intent, submit a collection only when the policy allows it, and poll `submitted` rows (contracts/edge-functions.md)
-- [ ] T030 [US3] Extend `supabase/functions/_shared/billing/reconciliation-service.ts` so a fully paid membership-period document inserts `payment_confirmed` with source `accounting_reconciliation` once, and `partially_paid` leaves the intent unpaid (contracts/membership-billing.md)
-- [ ] T031 [US3] Extend `supabase/functions/bexio-reconcile/index.ts` to load documents with `membership_period_intent_id` and pass them through the reconciliation change in `supabase/functions/_shared/billing/reconciliation-service.ts` without changing lesson or camp confirmation behavior
-- [ ] T042 [US3] In `supabase/migrations/0025_f126_membership_automatic_collection.sql`, add `claim_kind` and nullable unique `charge_intent_id` on `membership_period_intents`, referencing `membership_charge_intents` from F1.09 `0024` (data-model.md)
-- [ ] T043 [P] [US3] Write failing Deno tests in `supabase/functions/_shared/billing/charge-intent-copy.test.ts` that a month intent and a `YYYY-MM:fee` intent copy their amounts unchanged, that a second copy does not insert another row, and that paying the month does not mark the fee paid
-- [ ] T044 [US3] Implement the copy at the start of `supabase/functions/membership-collection-run/index.ts`, and set `membership_charge_intents.paid_at` from `supabase/functions/_shared/billing/reconciliation-service.ts` and the collection-confirmed path when `charge_intent_id` is set (contracts/edge-functions.md)
+- [X] T026 [US3] Implement `membershipPeriodToInvoiceInput` in `supabase/functions/_shared/billing/membership-mapper.ts` so `supabase/functions/_shared/billing/membership-mapper.test.ts` passes
+- [X] T027 [US3] Add `issueInvoiceForMembershipPeriod` to `supabase/functions/_shared/billing/financial-service.ts`, reusing the camp issuer’s document, operation, and `api_reference` recovery layers (contracts/membership-billing.md)
+- [X] T028 [US3] Implement the pure submit/signal decisions in `supabase/functions/_shared/billing/membership-collection-policy.ts` so `supabase/functions/_shared/billing/membership-collection-policy.test.ts` passes
+- [X] T029 [US3] Implement `supabase/functions/membership-collection-run/index.ts`: scheduler secret `bexio_scheduler_secret`, issue every not-yet-invoiced intent, submit a collection only when the policy allows it, and poll `submitted` rows (contracts/edge-functions.md)
+- [X] T030 [US3] Extend `supabase/functions/_shared/billing/reconciliation-service.ts` so a fully paid membership-period document inserts `payment_confirmed` with source `accounting_reconciliation` once, and `partially_paid` leaves the intent unpaid (contracts/membership-billing.md)
+- [X] T031 [US3] Extend `supabase/functions/bexio-reconcile/index.ts` to load documents with `membership_period_intent_id` and pass them through the reconciliation change in `supabase/functions/_shared/billing/reconciliation-service.ts` without changing lesson or camp confirmation behavior
+- [X] T042 [US3] In `supabase/migrations/0025_f126_membership_automatic_collection.sql`, add `claim_kind` and nullable unique `charge_intent_id` on `membership_period_intents`, referencing `membership_charge_intents` from F1.09 `0024` (data-model.md)
+- [X] T043 [P] [US3] Write failing Deno tests in `supabase/functions/_shared/billing/charge-intent-copy.test.ts` that a month intent and a `YYYY-MM:fee` intent copy their amounts unchanged, that a second copy does not insert another row, and that paying the month does not mark the fee paid
+- [X] T044 [US3] Implement the copy at the start of `supabase/functions/membership-collection-run/index.ts`, and set `membership_charge_intents.paid_at` from `supabase/functions/_shared/billing/reconciliation-service.ts` and the collection-confirmed path when `charge_intent_id` is set (contracts/edge-functions.md)
 
 **Checkpoint**: User Stories 1–3 work — one invoice, one collection, and one payment signal per month or fee claim
 
@@ -131,13 +131,13 @@
 
 ### Tests for User Story 4
 
-- [ ] T032 [P] [US4] Extend `src/lib/billing.test.js` so a membership document posts `membership_period_intent_id` and honors `qr_pay_hidden`, and so the existing lesson and camp document calls stay unchanged
+- [X] T032 [P] [US4] Extend `src/lib/billing.test.js` so a membership document posts `membership_period_intent_id` and honors `qr_pay_hidden`, and so the existing lesson and camp document calls stay unchanged
 
 ### Implementation for User Story 4
 
-- [ ] T033 [US4] Add the membership-period document helper to `src/lib/billing.js`, posting `{ "membership_period_intent_id": "..." }` to `billing-invoice-document`
-- [ ] T034 [US4] Extend `supabase/functions/billing-invoice-document/index.ts` to accept exactly one of booking id, camp registration id, or `membership_period_intent_id`, enforce owner-or-admin, and return `"qr_pay_hidden": true` when a `collection_requests` row for that intent is `submitted` (contracts/edge-functions.md)
-- [ ] T035 [US4] In `src/pages/PaymentsPage.jsx`, hide the Membership period pay action when `qr_pay_hidden` is true and show the fallback copy from contracts/edge-functions.md; leave the lesson and camp blocks in that file unchanged
+- [X] T033 [US4] Add the membership-period document helper to `src/lib/billing.js`, posting `{ "membership_period_intent_id": "..." }` to `billing-invoice-document`
+- [X] T034 [US4] Extend `supabase/functions/billing-invoice-document/index.ts` to accept exactly one of booking id, camp registration id, or `membership_period_intent_id`, enforce owner-or-admin, and return `"qr_pay_hidden": true` when a `collection_requests` row for that intent is `submitted` (contracts/edge-functions.md)
+- [X] T035 [US4] In `src/pages/PaymentsPage.jsx`, hide the Membership period pay action when `qr_pay_hidden` is true and show the fallback copy from contracts/edge-functions.md; leave the lesson and camp blocks in that file unchanged
 
 **Checkpoint**: QR fallback and the hidden in-flight pay action work without changing lesson or camp payments
 
@@ -151,13 +151,13 @@
 
 ### Tests for User Story 5
 
-- [ ] T036 [P] [US5] Write failing Deno tests in `supabase/functions/_shared/billing/membership-collection-policy.failure.test.ts` for failed collection not paid, in-flight request kept after stop and after `profiles.is_active = false`, no new submission in those cases, reversal clearing paid, and a second settlement setting `duplicate_receipt` without a second `payment_confirmed`
+- [X] T036 [P] [US5] Write failing Deno tests in `supabase/functions/_shared/billing/membership-collection-policy.failure.test.ts` for failed collection not paid, in-flight request kept after stop and after `profiles.is_active = false`, no new submission in those cases, reversal clearing paid, and a second settlement setting `duplicate_receipt` without a second `payment_confirmed`
 
 ### Implementation for User Story 5
 
-- [ ] T037 [US5] Extend `supabase/functions/_shared/billing/membership-collection-policy.ts` and `supabase/functions/membership-collection-run/index.ts` so stop and deactivation skip new submissions and do not cancel a `submitted` collection (research R-06)
-- [ ] T038 [US5] Extend `supabase/functions/_shared/billing/reconciliation-service.ts` so a reversal sets the intent `reversed` and inserts one `payment_reversed` signal, and a second settlement sets `duplicate_receipt` without a second `payment_confirmed` (contracts/membership-billing.md)
-- [ ] T039 [US5] Extend `src/components/admin/MembershipCollectionsPanel.jsx` with read-only lists of failed or rejected collections, reversals, and duplicate receipts for every client; keep non-admin reads on own rows only via RLS
+- [X] T037 [US5] Extend `supabase/functions/_shared/billing/membership-collection-policy.ts` and `supabase/functions/membership-collection-run/index.ts` so stop and deactivation skip new submissions and do not cancel a `submitted` collection (research R-06)
+- [X] T038 [US5] Extend `supabase/functions/_shared/billing/reconciliation-service.ts` so a reversal sets the intent `reversed` and inserts one `payment_reversed` signal, and a second settlement sets `duplicate_receipt` without a second `payment_confirmed` (contracts/membership-billing.md)
+- [X] T039 [US5] Extend `src/components/admin/MembershipCollectionsPanel.jsx` with read-only lists of failed or rejected collections, reversals, and duplicate receipts for every client; keep non-admin reads on own rows only via RLS
 
 **Checkpoint**: Failure, reversal, stop, and deactivation match the 2026-10-07 clarifications
 
@@ -167,8 +167,39 @@
 
 **Purpose**: Gate the slice without applying the migration or calling a bank
 
-- [ ] T040 [P] Run `npm run lint`, `npm test`, `npm run build`, and `deno test` on `supabase/functions/_shared/billing/collection-channel.test.ts`, `supabase/functions/_shared/billing/mandate-attempts.test.ts`, `supabase/functions/_shared/billing/membership-mapper.test.ts`, `supabase/functions/_shared/billing/financial-service.membership.test.ts`, `supabase/functions/_shared/billing/membership-collection-policy.test.ts`, and `supabase/functions/_shared/billing/membership-collection-policy.failure.test.ts` (quickstart.md Automated gate)
-- [ ] T041 State in the header of `supabase/migrations/0025_f126_membership_automatic_collection.sql` that the file is not applied until an explicit user request, and tick only the automated quickstart scenarios; leave Scenarios 1–3 and 7 for the user (quickstart.md)
+- [X] T040 [P] Run `npm run lint`, `npm test`, `npm run build`, and `deno test` on `supabase/functions/_shared/billing/collection-channel.test.ts`, `supabase/functions/_shared/billing/mandate-attempts.test.ts`, `supabase/functions/_shared/billing/membership-mapper.test.ts`, `supabase/functions/_shared/billing/financial-service.membership.test.ts`, `supabase/functions/_shared/billing/membership-collection-policy.test.ts`, and `supabase/functions/_shared/billing/membership-collection-policy.failure.test.ts` (quickstart.md Automated gate)
+- [X] T041 State in the header of `supabase/migrations/0025_f126_membership_automatic_collection.sql` that the file is not applied until an explicit user request, and tick only the automated quickstart scenarios; leave Scenarios 1–3 and 7 for the user (quickstart.md)
+
+---
+
+## Phase 9: User Story 6 - Invoice email, reminder on the 20th, Admin unpaid list (Priority: P1) — added 2026-12-06
+
+**Goal**: Each membership invoice (month and fee) reaches the client by email once. On the 20th, unpaid month invoices get one reminder and every Admin gets one unpaid list. No notice changes money or Membership rows (plan "Update 2026-12-06", FR-015, FR-032–FR-038).
+
+**Independent Test**: With fakes, two hourly runs send one invoice email per new claim; on the 20th after 08:00 Zurich only unpaid month claims get one reminder and each Admin gets one list; on the next 1st nothing is sent for the previous month; no write reaches `membership_period_intents`, `membership_charge_intents` or `collection_requests` from a notice step (quickstart Scenarios 9–12).
+
+**Depends on**: Phases 1–8 (already done). Lives on branch `sdd/011-membership-automatic-collection`.
+
+### Foundation for User Story 6
+
+- [X] T045 [US6] Create `supabase/migrations/0027_f126_membership_notices.sql` with `membership_notice_settings` (single row, `notices_from = now()`), `membership_invoice_notices` (`UNIQUE (intent_id, kind)`, kind `invoice_email`/`reminder`, status `sent`/`failed`, `attempts`, `last_error`, `sent_at`) and `membership_unpaid_digests` (`UNIQUE (period_key, admin_id)`, `open_count`, `open_total numeric(10,2)`), RLS Admin SELECT only, grants to `service_role`; header states it is applied by whoever administers Supabase after `0025` (data-model.md "Update 2026-12-06")
+- [X] T046 [P] [US6] Write `tests/sql/0027_f126_membership_notices.test.sql`: unique keys reject a second row, a student cannot SELECT, an Admin can, an authenticated insert is refused
+
+### Tests for User Story 6 (write first, must fail)
+
+- [X] T047 [P] [US6] Write `supabase/functions/_shared/billing/membership-notices.test.ts`: `reminderPeriod` for 19th 23:59, 20th 07:59, 20th 08:00, last day of month and next 1st (Zurich, including a DST date); `classifyForReminder` for every status and for `cancel_fee`; fee rounding to 0.05 CHF; `buildDigest` totals, in-progress group, deactivated and failed-reminder flags, all-paid case; HTML builders contain month, amount, invoice number and no recipient address in logs
+- [X] T048 [P] [US6] Extend `supabase/functions/membership-collection-run/index.test.ts` with fakes: invoice email sent once across two runs and only for claims created after `notices_from`; failed send recorded and retried next run; reminder only inside the window and once; digest once per Admin after reminders; a throwing step does not stop the others; notice steps make no calls to intent, charge-intent or collection writers
+
+### Implementation for User Story 6
+
+- [X] T049 [US6] Implement `supabase/functions/_shared/billing/membership-notices.ts` (pure): `zurichNow`, `reminderPeriod`, `classifyForReminder`, `buildDigest`, `feePreview`, `invoiceEmailHtml`, `reminderEmailHtml`, `digestEmailHtml` in English, AGC branding and CAG Padel Academy GmbH as legal sender text, matching the style of the `billing-issue-invoice` email (research.md R-11–R-14)
+- [X] T050 [US6] Add notice store functions to `supabase/functions/_shared/billing/membership-store.ts`: read `notices_from`, list issued claims with document, client email, name and `is_active`, list notices and digests for a period, upsert a notice or digest row (`attempts + 1`, `last_error` without addresses), list Admin profiles with email
+- [X] T051 [US6] Add the three notice steps to `handleCollectionRun` in `supabase/functions/membership-collection-run/index.ts` after issuing and submitting — invoice email, reminder, Admin list — each isolated, with `invoiceEmails`, `reminders`, `digests` and `noticeFailures` in the response (contracts/edge-functions.md "notice steps")
+- [X] T052 [US6] Wire the new dependencies in `supabase/functions/membership-collection-run/serve.ts`: Bexio PDF via `BexioAdapter.getInvoicePdf`, `sendTransactionalEmail` from `supabase/functions/_shared/billing/mailer.ts`, the store functions from T050, and `new Date()` as the clock
+- [X] T053 [P] [US6] Show "invoice emailed" and "reminder sent" times per claim in `src/components/admin/MembershipCollectionsPanel.jsx`, reading `membership_invoice_notices` through a helper in `src/lib/membershipCollection.js` with a Vitest case in `src/lib/membershipCollection.test.js`
+- [X] T054 [US6] Run `npm run lint`, `npm test`, and `deno test --allow-env --allow-net=none` in `supabase/functions/` (installing Deno if missing); tick quickstart Scenarios 9–12 only after whoever administers Supabase has applied `0027` and deployed the run; until then leave them for the user (quickstart.md "Update 2026-12-06")
+
+**Checkpoint**: Invoice email, reminder and Admin list work with fakes; lint, Vitest and Deno green; migration `0027` written but not applied.
 
 ---
 
@@ -254,3 +285,5 @@ After Phase 2:
 - Do not add a Membership Active/Paused/Cancelled column or a refund UI.
 - Apply `supabase/migrations/0025_f126_membership_automatic_collection.sql` only after an explicit user request and after F1.09 `0024`. Confirm the number is still free before applying.
 - Do not recompute the 10% fee and do not choose the 1st or the 20th cutoff in this feature.
+- (2026-12-06) Phase 9 (US6) runs after Phases 1–8. Order: T045 → T046/T047/T048 in parallel → T049 → T050 → T051 → T052 → T053 → T054. T053 can start once T045 exists. One commit when US6 is complete.
+- (2026-12-06) Notices never write `membership_period_intents`, `membership_charge_intents`, `collection_requests` or Memberships. Do not send a reminder for `cancel_fee` claims, lesson invoices or camp invoices.
