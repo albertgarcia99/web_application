@@ -36,9 +36,9 @@
 
 | # | Source A | Source B | Status |
 |---|---|---|---|
-| D1 | Issue #26 F1.21: valid cancellation ≥ 48 h creates a Recovery | Product owner + `/new` Kids text: no make-up except doctor's certificate | **Open → Q1** |
-| D2 | Issue #25 F1.20 + Junior forms: sibling discount 5 % (2nd child), 10 % (3rd child) | Product owner decisions and `/new` Kids text do not mention it | **Open → Q3** |
-| D3 | Decision 2 + 4: price from real sessions, days assigned later by Admin | Public holidays fall on specific weekdays (e.g. Easter Monday, Ascension Thursday, Whit Monday), so two children with the same product can have a different number of sessions depending on their days | **Open → Q2** |
+| D1 | Issue #26 F1.21: valid cancellation ≥ 48 h creates a Recovery | Product owner + `/new` Kids text: no make-up except doctor's certificate | **Resolved (Q1)**: the 48-hour rule does not exist for Kids. #26 is superseded on this point for Kids. |
+| D2 | Issue #25 F1.20 + Junior forms: sibling discount 5 % (2nd child), 10 % (3rd child), applied per child | Product owner decisions and `/new` Kids text did not mention it | **Resolved (Q3)**: discount applies, but on the **family total** of the semester (5 % with two children, 10 % with three or more), whatever products they have. Differs from #25's per-child wording. `/new` Kids text must mention it. |
+| D3 | Decision 2 + 4: price from real sessions, days assigned later by Admin | Public holidays fall on specific weekdays (e.g. Easter Monday, Ascension Thursday, Whit Monday), so two children with the same product can have a different number of sessions depending on their days | **Resolved (Q2)**: a holiday is deducted only if it falls on the child's assigned day. The final price is therefore fixed when the Admin assigns the days. |
 | D4 | Task: "buy from the new website `/new`" | `/new` is not on `main` yet (branch `sdd/new-frontend-content`) | Dependency, see *Dependencies* |
 | D5 | Issue #24 F1.19: full calendar engine with exception types, preview, freeze, session generation | Deadline January 2027 | This feature builds only what pricing needs (semester dates + non-teaching dates), see FR-001–FR-004 |
 
@@ -46,9 +46,9 @@
 
 ### Session 2026-12-06
 
-- Q1 (D1, missed sessions): [NEEDS CLARIFICATION: For Kids, does the academy follow the "no make-up except doctor's certificate" rule (as written on the new website) and set aside the 48-hour recovery rule of issue #26, or does #26 still apply?]
-- Q2 (D3, price when days are not known yet): [NEEDS CLARIFICATION: Since the Admin assigns the days after the purchase, and some public holidays fall on specific weekdays, when is the final price fixed and the invoice sent?]
-- Q3 (D2, siblings): [NEEDS CLARIFICATION: Does the 5 % / 10 % sibling discount of issue #25 apply to the semester price?]
+- Q1 (D1, missed sessions): Does the 48-hour recovery rule of issue #26 apply to Kids? → A: Option A. "No existe la regla de 48 horas para niños." Missed sessions are not made up, except exceptional cases with a doctor's certificate, always within the same semester (FR-027).
+- Q2 (D3, price when days are not known yet): When is the final price fixed? → A: "Si cae en festivo se tiene que descontar del precio, si viene en ese día." A date without training is deducted only when it falls on one of the child's assigned weekdays. Since the days are known only after the Admin assigns them, the parent sees an estimated price when buying, and the invoice with the exact price is issued after the assignment (FR-006, FR-013, FR-021).
+- Q3 (D2, siblings): Does the sibling discount apply? → A: Yes, on the family total: "si vienen los 3 niños, al precio total de los 3 niños, da igual cuál sea el abonamiento, se hace un 10% de descuento." Two children in the same semester → 5 % off the total of both; three or more → 10 % off the total of all (maximum 10 %), whatever product each child has (FR-009).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -62,7 +62,7 @@ A signed-in parent opens Kids on the new website, sees the six products (60 or 9
 
 **Acceptance Scenarios**:
 
-1. **Given** an open semester with N sessions per weekly day, **When** a parent buys "60 min, 1 day a week" from the first week, **Then** the parent sees N sessions and N × CHF 25.00 (subject to FR-012 and Q2/Q3) before confirming.
+1. **Given** an open semester with N sessions per weekly day, **When** a parent buys "60 min, 1 day a week" from the first week, **Then** the parent sees an estimated N sessions and N × CHF 25.00 (with the deductions of FR-009 and FR-012) before confirming, and is told that the exact amount is fixed when the academy assigns the day, because a public holiday on that day is deducted.
 2. **Given** the same semester, **When** the parent chooses to start in a later week, **Then** the sessions of the weeks before it are removed from the count and the price drops accordingly; weeks that are entirely school holidays never count.
 3. **Given** a parent who is not signed in, **When** they press "Enrol" on a product, **Then** they are asked to sign in or create an account and come back to the same product.
 4. **Given** a parent with no child on their profile, **When** they start the purchase, **Then** they can add the child (name, date of birth, emergency contact, allergies/medical notes) in the same flow.
@@ -97,7 +97,9 @@ The parent receives **one invoice for the semester** for that child, from the ac
 
 **Acceptance Scenarios**:
 
-1. **Given** an enrolment whose price is final (see Q2), **When** the invoice is issued, **Then** it contains one line per child for the semester, with the number of sessions, the price per session, any deduction (first free class, sibling discount if Q3 = yes) and the total.
+1. **Given** an enrolment whose group and days have just been assigned, **When** the invoice is issued, **Then** it contains the child, the semester, the number of sessions on the child's days (dates without training on those days removed), the price per session, any deduction (first free class, family sibling discount) and the total.
+5. **Given** a family with two children enrolled in the same semester (one "60 min, 1 day", one "90 min, 2 days"), **When** both are invoiced, **Then** the sum of both invoices is 5 % less than the sum of both full prices; with three children it is 10 % less.
+6. **Given** a child whose day is Monday and a semester with Easter Monday and Whit Monday as public holidays, **When** the invoice is issued, **Then** those two Mondays are not charged; a sibling on Wednesday is charged all Wednesdays.
 2. **Given** the invoice is confirmed fully paid, **When** the payment check runs, **Then** the enrolment becomes active once, with an audit entry naming the system as actor.
 3. **Given** a partial payment, or an invoice that is cancelled or credited, **Then** the enrolment is not activated and the Admin sees it.
 4. **Given** the same paid invoice is seen by several payment checks, **Then** the enrolment is activated once.
@@ -157,7 +159,9 @@ Before a semester opens, the Admin creates it with its start date, end date and 
 
 - A parent buys after the last week of the semester has started: the semester is no longer offered; the next one is, if it is open.
 - A parent buys for spring before spring is open: only open semesters are offered.
-- The chosen start week contains a public holiday on the child's (not yet known) day: handled by Q2.
+- The chosen start week contains a public holiday: it is deducted only if it falls on the child's assigned day (Q2); the estimate shown at purchase may therefore be slightly higher than the final invoice, never lower.
+- A sibling is enrolled after a brother or sister has already been invoiced: the family discount for the whole family is applied on the new child's invoice (see Assumptions), so the family total is right without changing the invoice already sent.
+- One of the siblings is un-enrolled before payment: the family discount is recalculated for the remaining children whose invoices are not yet issued.
 - A child turns out to need a different duration (the coaches advise 90 instead of 60 minutes): only an Admin changes the product; the price difference is handled by hand by the Admin (credit or extra invoice), as with any manual adjustment.
 - No group with free places exists for the requested product: the enrolment stays "waiting for group" and the Admin sees it; the parent is never invoiced for a child without a group.
 - The parent archives or tries to delete a child with an enrolment: deleting is refused (enrolment history is kept), as already happens with camp registrations.
@@ -179,17 +183,17 @@ Before a semester opens, the Admin creates it with its start date, end date and 
 **Products and pricing (minimal F1.20)**
 
 - **FR-005**: The system MUST offer six Kids products per open semester: 60 or 90 minutes × 1, 2 or 3 days a week, with the prices per session of decision 2. Prices MUST be configuration, not constants spread through the screens, and the price used MUST be kept with each enrolment.
-- **FR-006**: The semester amount MUST be: price per session × number of chargeable sessions, where chargeable sessions are those from the chosen start week to the end of the semester, for the number of days a week bought. Final rule for which weekdays are counted: see Q2.
+- **FR-006**: The semester amount MUST be: price per session × number of chargeable sessions, where chargeable sessions are the dates of the child's **assigned weekdays** from the chosen start week to the end of the semester, minus the dates without training that fall on those weekdays. Before the days are assigned, the system MUST show an estimate (based on the weekday with the most sessions, so the final price is never higher than the estimate).
 - **FR-007**: The system MUST also keep, per enrolment, the Club share (CHF 5.00 per session for 60 minutes, CHF 7.50 for 90 minutes) and the Academy share (the rest), for the academy's accounting; these are not shown to parents.
 - **FR-008**: Amounts MUST be exact to the cent and stored as money values (never text).
-- **FR-009**: Sibling discount: see Q3.
+- **FR-009**: Family sibling discount: when a parent has two children with live enrolments in the same semester, the total of their semester amounts MUST be reduced by 5 %; with three or more children, by 10 % (never more than 10 %). It applies whatever product each child has, after the first-free-class deduction. The percentages MUST be configuration, and each invoice MUST show the discount applied and the children it counts.
 - **FR-010**: Admins MUST be able to adjust an enrolment's amount by hand, keeping the computed amount, the adjustment, who made it and why.
 
 **Buying from the new website**
 
 - **FR-011**: The Kids page of the new website MUST let a signed-in parent buy one of the six products for one of their children for an open semester, choosing the start week among the weeks that still count (the earliest being the next week that has not started yet; before the semester starts, the first week).
 - **FR-012**: A child's **first Kids class is free**: on the child's first-ever Kids enrolment, the price of one session is deducted from the semester amount. Later enrolments of the same child get no deduction.
-- **FR-013**: Before confirming, the parent MUST see: product, child, semester, start week, number of sessions, price per session, deductions, total, and the rules (fixed days chosen by the academy, no make-up of missed sessions as decided in Q1, no refund after payment).
+- **FR-013**: Before confirming, the parent MUST see: product, child, semester, start week, estimated number of sessions, price per session, deductions (first free class, family discount), estimated total, a note that the exact amount comes with the invoice once the academy assigns the days, and the rules (fixed days chosen by the academy, no make-up of missed sessions except a doctor's certificate, no refund after payment).
 - **FR-014**: The purchase MUST record the parent's acceptance of the terms and the per-child photo/video consent, with date and time.
 - **FR-015**: The purchase MUST NOT ask the parent for a day or a group.
 - **FR-016**: A child MUST NOT have two live enrolments in the same semester.
@@ -200,7 +204,7 @@ Before a semester opens, the Admin creates it with its start date, end date and 
 
 - **FR-019**: Admins MUST see a list of Kids enrolments by semester and status, and assign each one a group of matching duration and exactly as many weekdays as bought. Group changes after assignment MUST be audited.
 - **FR-020**: The parent MUST be told (on the profile, and by email using the academy's existing notification channel) when the group and days are assigned.
-- **FR-021**: The system MUST issue one invoice per enrolment for the semester through the existing invoice/Bexio flow, at the moment decided in Q2. The invoice MUST show the legal entity CAG Padel Academy GmbH.
+- **FR-021**: The system MUST issue one invoice per enrolment for the semester through the existing invoice/Bexio flow, automatically when the Admin assigns the group and days (that is when the price becomes exact). No invoice is issued for a child without assigned days. The invoice MUST show the legal entity CAG Padel Academy GmbH.
 - **FR-022**: When the invoice is confirmed fully paid, the enrolment MUST become active automatically, once, with an audit entry. Partial, cancelled or credited invoices MUST NOT activate it and MUST be visible to the Admin.
 - **FR-023**: Enrolment statuses MUST be at least: waiting for group, waiting for payment, active, ended (semester over), cancelled.
 
@@ -212,7 +216,7 @@ Before a semester opens, the Admin creates it with its start date, end date and 
 
 **Missed sessions**
 
-- **FR-027**: Missed-session rule for Kids: see Q1. Whatever the answer, a make-up is only possible within the **same semester** (issues #23/#26 and the website text agree on that).
+- **FR-027**: For Kids there is **no 48-hour cancellation/recovery rule**. Missed sessions are not made up and not refunded. Only in exceptional cases with a doctor's certificate may the Admin grant a make-up, by hand, within the **same semester** and in a group of the same level. This feature does not let parents cancel sessions or book make-ups.
 
 ### Key Entities
 
@@ -246,7 +250,9 @@ Before a semester opens, the Admin creates it with its start date, end date and 
 
 > **Assumption:** The earliest start week is the next week that has not started yet, so a parent never pays for a session that may already have passed in the current week.
 
-> **Assumption:** Only one child is enrolled per purchase; siblings are enrolled one after the other (the sibling discount, if any, still applies — Q3).
+> **Assumption:** Only one child is enrolled per purchase; siblings are enrolled one after the other, and the family discount (FR-009) still applies to all of them.
+
+> **Assumption:** Siblings are not always invoiced at the same moment (the Admin assigns them one by one). Each new invoice is computed so that the family's total for the semester equals the full total of all its children minus the family percentage, minus what was already invoiced. Invoices already sent are never changed. If a sibling is un-enrolled after another child's invoice was issued with the discount, the academy does not claim the difference back.
 
 > **Assumption:** Prices for spring 2027 are the same as in issue #25. Changing prices later does not change enrolments already made.
 
@@ -261,7 +267,7 @@ Before a semester opens, the Admin creates it with its start date, end date and 
 
 ## Out of Scope
 
-- Booking make-up sessions through the system (F1.21) — beyond the rule decided in Q1.
+- Parent cancellation of single sessions and booking make-up sessions through the system (F1.21); the 48-hour rule does not apply to Kids (Q1).
 - The full F1.19 engine: session generation per group, calendar freeze workflow, coach rosters per Kids session.
 - Registering two or three siblings in a single form submission (issue #23); they are enrolled one by one.
 - Automatic group assignment.

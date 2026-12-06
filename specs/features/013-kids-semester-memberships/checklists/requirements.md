@@ -13,8 +13,8 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain — 3 open (Q1 missed sessions, Q2 when the price is final, Q3 sibling discount), waiting for the product owner
-- [x] Requirements are testable and unambiguous (except the three items tied to Q1–Q3)
+- [x] No [NEEDS CLARIFICATION] markers remain (Q1–Q3 answered by the product owner on 2026-12-06)
+- [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
 - [x] All acceptance scenarios are defined
@@ -33,4 +33,4 @@
 
 - Names of existing living specs, branches, issues and migration numbers appear only in the context/dependency notes, to trace sources (constitution §VI); requirements themselves stay technology-agnostic.
 - Discrepancies D1–D5 are recorded in the spec. D4 (the new website is not on `main`) is a delivery risk for January 2027 that the plan must resolve.
-- Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`.
+- All items pass. Ready for `speckit-plan` (the three clarifications were answered in the spec phase, so `speckit-clarify` is optional).
