@@ -15,6 +15,7 @@ import {
   issueInvoiceForMembershipPeriod,
 } from '../_shared/billing/financial-service.ts';
 import { readSecret, writeSecret } from '../_shared/billing/vault.ts';
+import { sendTransactionalEmail } from '../_shared/billing/mailer.ts';
 import {
   applyMandateObservation,
   applyMembershipDecision,
@@ -25,12 +26,32 @@ import {
   listRunnableIntents,
   listSubmittedCollections,
   loadMembershipIntent,
+  listAdminRecipients,
+  listInvoiceNotices,
+  listNoticeClaims,
+  listUnpaidDigests,
+  readNoticesFrom,
+  recordInvoiceNotice,
+  recordUnpaidDigest,
   schedulerAuthorized,
 } from '../_shared/billing/membership-store.ts';
 import { handleCollectionRun } from './index.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+
+async function bexioAdapter(): Promise<BexioAdapter> {
+  const config = await loadConfig();
+  const client = new BexioClient({
+    clientId: Deno.env.get('BEXIO_CLIENT_ID') ?? '',
+    clientSecret: Deno.env.get('BEXIO_CLIENT_SECRET') ?? '',
+    refreshTokenName: 'bexio_refresh_token',
+    accessCacheName: 'bexio_access_token_cache',
+    readSecret,
+    writeSecret,
+  });
+  return new BexioAdapter(client, config);
+}
 
 async function loadConfig(): Promise<BexioConfig> {
   const res = await fetch(
@@ -77,6 +98,22 @@ export function serveCollectionRun(): void {
     listMandates: listMandatesToPoll,
     applyMandate: applyMandateObservation,
     listSubmitted: listSubmittedCollections,
+    // User Story 6: invoice email, reminder on the 20th, Admin unpaid list.
+    notices: {
+      now: () => new Date(),
+      noticesFrom: readNoticesFrom,
+      listClaims: () => listNoticeClaims(new Date()),
+      listNotices: listInvoiceNotices,
+      listDigests: listUnpaidDigests,
+      listAdmins: listAdminRecipients,
+      fetchPdf: async (externalId) => {
+        const pdf = await (await bexioAdapter()).getInvoicePdf({ externalId });
+        return { fileName: pdf.fileName, bytes: pdf.bytes };
+      },
+      send: (input) => sendTransactionalEmail(input),
+      recordNotice: recordInvoiceNotice,
+      recordDigest: recordUnpaidDigest,
+    },
     applyCollection: async (row, decision, requestStatus) => {
       const current = await loadMembershipIntent(row.intentId);
       await applyMembershipDecision({

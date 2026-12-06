@@ -54,3 +54,60 @@ export async function listCollectionSubjects() {
   if (error) throw error;
   return data ?? [];
 }
+
+/**
+ * F1.26 User Story 6: when the invoice email and the reminder on the 20th went out.
+ * Admin-only rows (migration 0027). If the table is not there yet, the panel
+ * still loads without these times.
+ */
+export async function listInvoiceNotices() {
+  const { data, error } = await supabase
+    .from('membership_invoice_notices')
+    .select('intent_id, kind, status, sent_at, attempts');
+  if (error) return [];
+  return data ?? [];
+}
+
+export function summarizeNotices(rows) {
+  const byIntent = {};
+  for (const row of rows ?? []) {
+    if (!row?.intent_id) continue;
+    const entry = byIntent[row.intent_id] ?? {
+      invoiceEmailedAt: null,
+      invoiceEmailFailed: false,
+      reminderSentAt: null,
+      reminderFailed: false,
+    };
+    if (row.kind === 'invoice_email') {
+      entry.invoiceEmailedAt = row.status === 'sent' ? row.sent_at : null;
+      entry.invoiceEmailFailed = row.status === 'failed';
+    } else if (row.kind === 'reminder') {
+      entry.reminderSentAt = row.status === 'sent' ? row.sent_at : null;
+      entry.reminderFailed = row.status === 'failed';
+    }
+    byIntent[row.intent_id] = entry;
+  }
+  return byIntent;
+}
+
+export function formatNoticeTime(value) {
+  if (!value) return '';
+  return new Date(value).toLocaleString('de-CH', {
+    timeZone: 'Europe/Zurich',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+export function noticeLabel(summary) {
+  if (!summary) return '';
+  const parts = [];
+  if (summary.invoiceEmailedAt) parts.push(`invoice emailed ${formatNoticeTime(summary.invoiceEmailedAt)}`);
+  else if (summary.invoiceEmailFailed) parts.push('invoice email not delivered');
+  if (summary.reminderSentAt) parts.push(`reminder sent ${formatNoticeTime(summary.reminderSentAt)}`);
+  else if (summary.reminderFailed) parts.push('reminder not delivered');
+  return parts.join(' · ');
+}

@@ -426,3 +426,163 @@ export async function listSubmittedCollections(): Promise<SubmittedCollectionRow
   }
   return result;
 }
+
+// ---------------------------------------------------------------------------
+// User Story 6 (spec Session 2026-12-06): notice rows (migration 0027).
+// Reads claims and writes only membership_invoice_notices and
+// membership_unpaid_digests (FR-037).
+// ---------------------------------------------------------------------------
+
+type One<T> = T | T[] | null | undefined;
+
+function first<T>(value: One<T>): T | null {
+  if (Array.isArray(value)) return value[0] ?? null;
+  return value ?? null;
+}
+
+/** Claims newer than this are enough for the current month and last month's fee. */
+const NOTICE_LOOKBACK_DAYS = 62;
+
+export async function readNoticesFrom(): Promise<string | null> {
+  const rows = await rest('membership_notice_settings?id=eq.1&select=notices_from') as Array<{ notices_from: string }>;
+  return rows[0]?.notices_from ?? null;
+}
+
+export interface NoticeClaimRow {
+  intentId: string;
+  claimKind: 'month' | 'cancel_fee';
+  periodKey: string;
+  intentStatus: string;
+  amount: number;
+  currency: string;
+  createdAt: string;
+  documentNr: string | null;
+  documentExternalId: string | null;
+  clientName: string | null;
+  clientEmail: string | null;
+  clientActive: boolean;
+}
+
+export async function listNoticeClaims(now: Date = new Date()): Promise<NoticeClaimRow[]> {
+  const since = new Date(now.getTime() - NOTICE_LOOKBACK_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  const rows = await rest(
+    `membership_period_intents?created_at=gte.${encodeURIComponent(since)}` +
+      '&select=id,period_key,claim_kind,status,amount,currency,created_at,' +
+      'billing_documents(document_nr,external_id),' +
+      'collection_subjects(profiles:client_id(full_name,first_name,email,is_active))',
+  ) as Array<{
+    id: string;
+    period_key: string;
+    claim_kind: 'month' | 'cancel_fee';
+    status: string;
+    amount: number | string;
+    currency: string;
+    created_at: string;
+    billing_documents: One<{ document_nr: string | null; external_id: string | null }>;
+    collection_subjects: One<{
+      profiles: One<{ full_name: string | null; first_name: string | null; email: string | null; is_active: boolean | null }>;
+    }>;
+  }>;
+  return rows.map((row) => {
+    const document = first(row.billing_documents);
+    const profile = first(first(row.collection_subjects)?.profiles);
+    return {
+      intentId: row.id,
+      claimKind: row.claim_kind,
+      periodKey: row.period_key,
+      intentStatus: row.status,
+      amount: Number(row.amount),
+      currency: row.currency ?? 'CHF',
+      createdAt: row.created_at,
+      documentNr: document?.document_nr ?? null,
+      documentExternalId: document?.external_id ?? null,
+      clientName: profile?.first_name || profile?.full_name || null,
+      clientEmail: profile?.email ?? null,
+      clientActive: profile?.is_active !== false,
+    };
+  });
+}
+
+export async function listInvoiceNotices(): Promise<Array<{
+  intentId: string;
+  kind: 'invoice_email' | 'reminder';
+  status: 'sent' | 'failed';
+}>> {
+  const since = new Date(Date.now() - NOTICE_LOOKBACK_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  const rows = await rest(
+    `membership_invoice_notices?created_at=gte.${encodeURIComponent(since)}&select=intent_id,kind,status`,
+  ) as Array<{ intent_id: string; kind: 'invoice_email' | 'reminder'; status: 'sent' | 'failed' }>;
+  return rows.map((row) => ({ intentId: row.intent_id, kind: row.kind, status: row.status }));
+}
+
+export async function listUnpaidDigests(periodKey: string): Promise<Array<{
+  periodKey: string;
+  adminId: string;
+  status: 'sent' | 'failed';
+}>> {
+  const rows = await rest(
+    `membership_unpaid_digests?period_key=eq.${encodeURIComponent(periodKey)}&select=period_key,admin_id,status`,
+  ) as Array<{ period_key: string; admin_id: string; status: 'sent' | 'failed' }>;
+  return rows.map((row) => ({ periodKey: row.period_key, adminId: row.admin_id, status: row.status }));
+}
+
+export async function listAdminRecipients(): Promise<Array<{ id: string; email: string | null; name: string | null }>> {
+  const rows = await rest(
+    'profiles?role=eq.admin&is_active=not.is.false&select=id,email,first_name,full_name',
+  ) as Array<{ id: string; email: string | null; first_name: string | null; full_name: string | null }>;
+  return rows.map((row) => ({ id: row.id, email: row.email, name: row.first_name || row.full_name || null }));
+}
+
+export async function recordInvoiceNotice(
+  intentId: string,
+  kind: 'invoice_email' | 'reminder',
+  status: 'sent' | 'failed',
+  error: string | null,
+): Promise<void> {
+  const existing = await rest(
+    `membership_invoice_notices?intent_id=eq.${intentId}&kind=eq.${kind}&select=attempts`,
+  ) as Array<{ attempts: number }>;
+  const now = new Date().toISOString();
+  await rest('membership_invoice_notices?on_conflict=intent_id,kind', {
+    method: 'POST',
+    headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify({
+      intent_id: intentId,
+      kind,
+      status,
+      attempts: (existing[0]?.attempts ?? 0) + 1,
+      last_error: status === 'sent' ? null : error,
+      sent_at: status === 'sent' ? now : null,
+      updated_at: now,
+    }),
+  });
+}
+
+export async function recordUnpaidDigest(
+  periodKey: string,
+  adminId: string,
+  status: 'sent' | 'failed',
+  openCount: number,
+  openTotal: number,
+  error: string | null,
+): Promise<void> {
+  const existing = await rest(
+    `membership_unpaid_digests?period_key=eq.${encodeURIComponent(periodKey)}&admin_id=eq.${adminId}&select=attempts`,
+  ) as Array<{ attempts: number }>;
+  const now = new Date().toISOString();
+  await rest('membership_unpaid_digests?on_conflict=period_key,admin_id', {
+    method: 'POST',
+    headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify({
+      period_key: periodKey,
+      admin_id: adminId,
+      status,
+      open_count: openCount,
+      open_total: openTotal,
+      attempts: (existing[0]?.attempts ?? 0) + 1,
+      last_error: status === 'sent' ? null : error,
+      sent_at: status === 'sent' ? now : null,
+      updated_at: now,
+    }),
+  });
+}

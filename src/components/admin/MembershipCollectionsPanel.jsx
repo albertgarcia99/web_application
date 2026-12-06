@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { COLLECTION_COPY, listCollectionSubjects, setCollectionMethod } from '@/lib/membershipCollection';
+import {
+  COLLECTION_COPY,
+  listCollectionSubjects,
+  listInvoiceNotices,
+  noticeLabel,
+  setCollectionMethod,
+  summarizeNotices,
+} from '@/lib/membershipCollection';
 
 function requestRows(intent) {
   const requests = intent.collection_requests ?? [];
@@ -18,11 +25,14 @@ function needsAttention(intent) {
 
 const MembershipCollectionsPanel = () => {
   const [rows, setRows] = useState([]);
+  const [notices, setNotices] = useState({});
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
     try {
-      setRows(await listCollectionSubjects());
+      const [subjects, noticeRows] = await Promise.all([listCollectionSubjects(), listInvoiceNotices()]);
+      setRows(subjects);
+      setNotices(summarizeNotices(noticeRows));
       setError('');
     } catch (loadError) {
       setError(loadError.message || 'Could not load collections.');
@@ -51,7 +61,12 @@ const MembershipCollectionsPanel = () => {
               <p className="text-sm text-gray-400">{method === 'automatic_collection' ? COLLECTION_COPY.waiting : COLLECTION_COPY.invoice}</p>
               <ul className="mt-2 text-sm text-gray-300">
                 {intents.map((intent) => (
-                  <li key={intent.id}>{intent.period_key} · CHF {intent.amount} · {intent.status}</li>
+                  <li key={intent.id}>
+                    {intent.period_key} · CHF {intent.amount} · {intent.status}
+                    {noticeLabel(notices[intent.id]) ? (
+                      <span className="block text-xs text-gray-400">{noticeLabel(notices[intent.id])}</span>
+                    ) : null}
+                  </li>
                 ))}
               </ul>
               {intents.filter(needsAttention).length > 0 ? (
