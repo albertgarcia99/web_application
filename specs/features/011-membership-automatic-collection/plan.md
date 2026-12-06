@@ -171,6 +171,49 @@ Do not modify `memberships`, `credits`, `bookings`, or camp tables.
 - Deno tests inject a configured `CollectionChannel` that returns scripted statuses. Production wiring always uses the unconfigured adapter until a later, contracted adapter is specified.
 - Quickstart scenario 4 is the stand-in for a real Membership until F1.09 can insert subjects and intents.
 
+## Update 2026-12-06: invoice email, reminder on the 20th, Admin unpaid list
+
+**Branch**: `sdd/011-membership-automatic-collection` (built on `cursor/f126-membership-collection-impl-8626`, merged with `main` at `8931d83`). Covers User Story 6, FR-032–FR-038, SC-013–SC-015, and one gap found while planning.
+
+### Gap found in the implemented branch
+
+`membership-collection-run` issues month and fee invoices in Bexio through `issueInvoiceForMembershipPeriod`, but nothing emails them to the client. Lesson invoices are emailed by `billing-issue-invoice` (PDF from `provider.getInvoicePdf`, sent with `sendTransactionalEmail`, logged with `insertNotification`). FR-015 already requires membership invoices to reuse that email. Without it, clients never receive the invoice of the 1st, and the 20th reminder would be the first message they see. This update adds the invoice email.
+
+### Design
+
+1. **Migration `0027_f126_membership_notices.sql`** (next free number; `0025` is this feature's first migration, `0026` is F1.25):
+   - `membership_notice_settings` (single row): `notices_from timestamptz` set to the migration's `now()`. Invoice emails go only to claims created after it, so applying the migration never re-sends old invoices.
+   - `membership_invoice_notices`: `intent_id` → `membership_period_intents`, `kind` CHECK (`invoice_email`, `reminder`), `status` CHECK (`sent`, `failed`), `attempts int`, `last_error text`, `sent_at`, timestamps, `UNIQUE (intent_id, kind)`.
+   - `membership_unpaid_digests`: `period_key`, `admin_id` → `profiles`, `status` CHECK (`sent`, `failed`), `open_count int`, `open_total numeric(10,2)`, `attempts`, `last_error`, `sent_at`, timestamps, `UNIQUE (period_key, admin_id)`.
+   - RLS on all three: Admin SELECT only. No authenticated writes. The scheduler uses the service role. No cron change: the existing hourly `membership-collection-run` does the work.
+2. **Pure module `supabase/functions/_shared/billing/membership-notices.ts`** (Deno, unit-tested, no I/O):
+   - `zurichNow(date)` → year, month, day, hour in `Europe/Zurich`.
+   - `reminderPeriod(now)` → the current `YYYY-MM` when the Zurich day is ≥ 20 and the hour is ≥ 8, else `null`. Because the period is always the current month, a missed 20th catches up on later hourly runs in the same month and never on or after the next 1st (FR-036).
+   - `classifyForReminder(intent)` → `remind` for a `month` claim of that period with status `invoiced`, `collection_failed` or `reversed`; `in_progress` for `collection_submitted`; `skip` for `paid`, `pending`, and every `cancel_fee` claim (FR-032, FR-038). Partial payment stays `invoiced`, so it is reminded.
+   - `buildDigest(rows)` → open list, in-progress group, deactivated flag, failed-reminder flag, count, total (FR-034).
+   - English HTML builders: `invoiceEmailHtml` for month and fee claims, `reminderEmailHtml` (month, amount, invoice number, fee = 10% of the claim amount rounded to 0.05 CHF, "next month is not opened"), `digestEmailHtml` (table plus total, or "all membership invoices for {month} are paid").
+3. **`membership-collection-run` gets three steps after issuing**, each wrapped so one failure never stops the rest of the run:
+   - **Invoice email**: for each issued claim created after `notices_from` with no `sent` `invoice_email` notice, fetch the PDF and send it with `sendTransactionalEmail`. Write the notice row (`sent` or `failed`, `attempts + 1`). A `failed` row is retried on the next hourly run.
+   - **Reminder**: when `reminderPeriod(now)` is set, for each `remind` claim with no `sent` `reminder` notice, send the reminder with the invoice PDF attached (FR-033). The unique key makes reruns safe (FR-035).
+   - **Admin list**: when `reminderPeriod(now)` is set and the reminder step has finished, for each profile with `role = 'admin'` and no `sent` digest for that period, send the digest. Reminders that ended `failed` appear as "reminder not delivered".
+   - The notice steps never write `membership_period_intents`, `membership_charge_intents`, `collection_requests` or Memberships (FR-037).
+   - The run response adds `invoiceEmails`, `reminders` and `digests` counts.
+4. **Admin Collections panel**: show "invoice emailed" and "reminder sent" times per claim from `membership_invoice_notices` (FR-035). Read-only.
+5. **Tests**: Deno tests for `membership-notices.ts` (window edges: 19th 23:59, 20th 07:59 and 08:00, last day of the month, 1st of the next month; every claim status; fee claims skipped; rounding) and for the run handler with fakes (one email per claim across two runs; failed send retried; no writes to money tables; digest after reminders, once per Admin). SQL assertions in `tests/sql/0027_f126_membership_notices.test.sql` for the unique keys and Admin-only RLS. Vitest for the panel helper if logic is added to `src/lib/membershipCollection.js`.
+
+### Constitution re-check for this update
+
+| Principle | Result |
+|---|---|
+| III. Incremental | Additive tables, no change to existing columns or schedules. PASS |
+| IV. Security | Admin-only reads, service-role writes, no PII in logs (email addresses are not logged, as in `billing-issue-invoice`). PASS |
+| V. Migrations | One forward migration `0027`; money as `numeric`; status CHECKs. Gaps `0006`, `0007` untouched. PASS |
+| VII. Simplicity | Reuses the hourly run, the mailer and the Bexio PDF. No new job, package or vendor. PASS |
+
+### Go-live dependencies (outside this repo, for whoever administers Supabase)
+
+Apply `0024` (if not yet applied), `0025` and `0027` in order; deploy `membership-collection-run`, `membership-set-collection-method`, `membership-request-mandate`, `bexio-reconcile` and `billing-invoice-document`; confirm `RESEND_API_KEY` (or `SENDGRID_API_KEY`), the Bexio secrets and `bexio_scheduler_secret` in Vault. Until then the Vercel preview shows the screens but no email is sent.
+
 ## Complexity Tracking
 
 No constitution violations. No waiver table.
@@ -180,4 +223,6 @@ No constitution violations. No waiver table.
 - F1.09 is specified and planned, and is not implemented yet. Until `membership_charge_intents` exists, the quickstart seed remains the test double. Implement F1.09 before this feature.
 - A live eBill debit cannot be verified until a contracted adapter replaces the unconfigured one.
 - An emailed Swiss QR slip can still be paid after the app hides the pay action. Duplicate settlement is recorded for Admins and is not refunded in this feature.
+- (2026-12-06) The reminder and the Admin list depend on the hourly run being scheduled and the mail key being set in production. If the run is down on the 20th, the catch-up rule sends them later that month, never after the 1st.
+- (2026-12-06) The 10% fee is only enforceable under Swiss law if the live Terms state it. Updating the Terms is a product-owner task (spec Assumptions).
 - Remote migration numbers may already be ahead of local `0023`. Confirm before adding `0025`. If F1.26 is applied while every charge stays unpaid, the next F1.09 1st creates the fee and stops further months. That is the F1.09 rule, not a second F1.26 policy.

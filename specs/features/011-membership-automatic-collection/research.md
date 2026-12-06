@@ -69,3 +69,28 @@ Sources: F1.26 spec (including the 2026-10-07 and 2026-10-31 clarifications), co
 - **Alternatives considered**: *Client writes mandates directly with RLS* — rejected: the channel call and idempotency must sit server-side.
 
 No `NEEDS CLARIFICATION` remains. Live bank debit remains blocked until a contracted adapter replaces `UnconfiguredCollectionChannel`; that is an explicit non-goal of this plan, not an open spec question.
+
+## Update 2026-12-06 (User Story 6)
+
+### R-11 — Where the reminder and the Admin list run
+
+- **Decision**: Inside the existing hourly `membership-collection-run`, gated by `reminderPeriod(now)` (Zurich day ≥ 20 and hour ≥ 8, current month only).
+- **Rationale**: Reuses the scheduler, its Vault secret and its Bexio wiring. Hourly runs give the catch-up FR-036 asks for, and the current-month gate means nothing is sent on or after the next 1st.
+- **Alternatives considered**: *A second `pg_cron` job at 08:00 on the 20th* — rejected: one missed run means no reminder that month, and it adds a schedule to maintain.
+
+### R-12 — Idempotency of emails
+
+- **Decision**: One notice row per claim and kind (`UNIQUE (intent_id, kind)`) and one digest row per period and Admin (`UNIQUE (period_key, admin_id)`). A row with `status = 'failed'` is retried; a `sent` row is never sent again.
+- **Rationale**: FR-035 and SC-013/SC-014 require once-only under reruns. A database key survives restarts; an in-memory flag does not.
+- **Alternatives considered**: *A `reminded_at` column on `membership_period_intents`* — rejected: FR-037 keeps notices out of the money tables, and failure tracking would need more columns there.
+
+### R-13 — Invoice email for membership claims (gap)
+
+- **Decision**: Send the month and fee invoice emails from the same run, with the Bexio PDF, only for claims created after `membership_notice_settings.notices_from`.
+- **Rationale**: FR-015 requires the F1.03 invoice email; the implemented branch issues invoices without sending them. The cutoff stops a first deploy from mailing every old invoice.
+- **Alternatives considered**: *Bexio's own `sendInvoiceEmail`* — rejected: lessons and camps use the academy mailer and `no-reply@agcpadelacademy.com`; one sender keeps replies and logs in one place.
+
+### R-14 — Fee amount shown in the reminder
+
+- **Decision**: 10% of the claim amount, rounded to 0.05 CHF, labelled as the fee that will be added. The real fee is still created by F1.09 on the next 1st.
+- **Rationale**: FR-033 requires the CHF amount. Swiss invoices round to 0.05. The reminder only states it; it does not create it.
