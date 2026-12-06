@@ -6,6 +6,8 @@
 
 **Status**: Draft
 
+> **Phase 2 (2026-12-06).** Automatic enrolment from a purchase lives in [`012-membership-auto-enrollment`](../012-membership-auto-enrollment/spec.md). For Adult Membership products it reverses Q1 Option A (catalogue kept separate), by product owner decision.
+
 **Input**: GitHub issue #14 — F1.09 Memberships de adultos. Manage adult Memberships as recurring fixed-place commitments linked to a Group. A Membership is not a generic credit wallet; it represents recurring participation in one Group and provides the basis for future Session participation.
 
 > **Forward spec (delta).** Living as-is for lesson catalogue and one-off lesson reservations remains [`001-lesson-booking`](../001-lesson-booking/spec.md). Living as-is for invoicing and Bexio remains [`007-bexio-integration`](../007-bexio-integration/spec.md) (F1.03). Living as-is for roles remains [`006-roles-and-permissions`](../006-roles-and-permissions/spec.md) / [`008-roles-and-permissions`](../008-roles-and-permissions/spec.md) (F1.02). Living as-is for client identity remains [`009-client-management`](../009-client-management/spec.md) (F1.04). Camps member-price self-declaration remains [`010-padel-camps`](../010-padel-camps/spec.md) (F1.25) until a later confirmed handover. This file states only what F1.09 adds.
