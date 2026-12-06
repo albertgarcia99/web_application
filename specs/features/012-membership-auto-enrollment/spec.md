@@ -27,6 +27,8 @@ The product owner decided on 2026-12-06 to close that gap. The purchase creates 
 ### Session 2026-12-06
 
 - Q: Who decides to automate? → A: Product owner, 2026-12-06: "Sí, prepáralo", after being told that today the Admin must create and activate each Membership by hand.
+- Q: Which Group does a purchase-created Membership get? → A: Option B. It is created without a Group, and the Admin assigns one afterwards (FR-003).
+- Q: Which month does the first invoice pay? → A: Option A. The month of purchase; monthly invoices start on the 1st after activation, and a late payment adds an invoice for the month already started (FR-008).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -126,12 +128,12 @@ Clients who bought an Adult Membership product before this feature existed have 
 
 - **FR-001**: Confirming "Book Now" on an Adult Membership product (the "Adult Memberships" group on `/lessons`) MUST create one Membership for the buying client in Pending Payment, linked to that purchase and its first invoice. Individual lessons MUST NOT create Memberships.
 - **FR-002**: The Membership's monthly price MUST be the price of the product shown at purchase. It MUST be stored as money with two decimals, in CHF.
-- **FR-003**: The Membership's Group MUST be set as decided here: [NEEDS CLARIFICATION: Adult Membership products on `/lessons` are time bands such as "Morning Group (<15:00)" and "the academy assigns your class", but a Membership must name one Group. Should (A) each product map to one fixed Group set by the Admin, (B) the Membership wait without a Group until the Admin assigns one, or (C) the client choose the Group when buying?]
-- **FR-004**: Purchase-created Memberships MUST respect F1.09's rule of one live Membership per client and Group. A repeat purchase MUST NOT create a duplicate, and MUST be visible to the Admin.
+- **FR-003**: A purchase-created Membership MUST be created **without a Group** and wait for the Admin to assign one. It MUST appear in the Admin needs-attention list until a Group is set. Monthly invoicing and the fixed place need a Group: a Membership without a Group MUST NOT be invoiced on the 1st, and MUST NOT give a fixed place, until the Admin assigns it. Activation on payment (FR-006) still happens without a Group.
+- **FR-004**: Purchase-created Memberships MUST respect F1.09 rule of one live Membership per client and Group. While a Membership has no Group yet, a second purchase of the **same product** by the same client MUST NOT create another live Membership. Repeat purchases MUST be visible to the Admin.
 - **FR-005**: If the Membership cannot be created, the purchase and its first invoice MUST still succeed, the client MUST NOT see a failed purchase, and the Admin MUST see a "missing Membership" item.
 - **FR-006**: When the first invoice of a purchase-created Membership is confirmed **fully** paid, through the same Bexio payment check that already confirms camp payments, the system MUST move that Membership from Pending Payment to Active, at most once.
 - **FR-007**: Automatic activation MUST only act on Memberships in Pending Payment that are linked to the paid invoice. It MUST NOT change a Membership that is Active, Paused, Cancelled or Expired, or one that belongs to an inactive client.
-- **FR-008**: The first invoice and the monthly invoices MUST charge each month exactly once. [NEEDS CLARIFICATION: Which month does the first ("Book Now") invoice pay, and what happens when payment arrives after the 1st of the next month? Should (A) the first invoice pay the month of purchase, with monthly invoices starting on the 1st after activation, and a late payment adding an invoice for the month already started; (B) the first invoice pay the month of purchase, with a late payment's month left free; or (C) the first invoice pay the next month and monthly invoices start the month after?]
+- **FR-008**: The first ("Book Now") invoice MUST pay the **month of purchase**. Monthly invoices on the 1st MUST start with the first 1st after activation. If the Membership becomes Active after the 1st of a later month, that month MUST get its own invoice when it becomes Active, so that no month is charged twice and none is left free.
 - **FR-009**: Every automatic creation and activation MUST appear in the existing Membership audit history, with the system as actor and the purchase or invoice as reason.
 - **FR-010**: Admins MUST keep every F1.09 manual action: create, activate, pause, resume, cancel and expire. A manual action MUST take precedence over a later automatic activation.
 - **FR-011**: The Admin Memberships view MUST show which Memberships came from a purchase and their first invoice status. It MUST also show a "needs attention" list: purchases without a Membership, Memberships without a Group if FR-003 allows that, duplicate purchases, cancelled first invoices, and paid first invoices of inactive clients.
