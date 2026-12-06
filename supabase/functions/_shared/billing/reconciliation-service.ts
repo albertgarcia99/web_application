@@ -71,6 +71,8 @@ export interface ReconcileDeps {
   config: BexioConfig;
   now?: () => Date;
   onCampConfirmed?: (registrationId: string) => Promise<void>;
+  /** Feature 012: a booking first invoice became paid; activates a purchase Membership. */
+  onBookingPaid?: (bookingId: string, now: Date) => Promise<void>;
   onMembershipPaid?: (intentId: string, now: Date) => Promise<void>;
   loadMembershipIntent?: (intentId: string) => Promise<{
     status: string;
@@ -232,6 +234,13 @@ async function reconcileDocument(
     const didConfirm = await deps.repo.confirmBookingIfPending(bookingId, now);
     if (didConfirm) counts.confirmed += 1;
     if (previousStatus !== 'paid') {
+      if (deps.onBookingPaid) {
+        try {
+          await deps.onBookingPaid(bookingId, now);
+        } catch (err) {
+          log({ event: 'booking_paid_hook_failed', bookingId, error: (err as Error).name });
+        }
+      }
       await emitOnce(deps.repo, {
         event_type: 'payment.reconciled',
         booking_id: bookingId,

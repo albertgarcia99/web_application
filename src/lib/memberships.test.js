@@ -14,13 +14,18 @@ const { mockSupabase, makeChain } = vi.hoisted(() => {
     };
     return chain;
   };
-  return { mockSupabase: { from: vi.fn() }, makeChain };
+  return { mockSupabase: { from: vi.fn(), rpc: vi.fn() }, makeChain };
 });
 
 vi.mock('@/lib/customSupabaseClient', () => ({ supabase: mockSupabase }));
 
 import {
+  NO_GROUP_LABEL,
   activateMembership,
+  assignMembershipGroup,
+  createMembershipFromBooking,
+  listNeedsAttention,
+  membershipGroupLabel,
   cancelMembership,
   cancelMyMembership,
   createMembership,
@@ -87,5 +92,43 @@ describe('lifecycle updates', () => {
     const chain = makeChain({ data: null, error: { message: 'membership transition is not allowed' } });
     mockSupabase.from.mockReturnValue(chain);
     await expect(activateMembership('m1')).rejects.toThrow('not allowed');
+  });
+});
+
+describe('feature 012: purchase memberships', () => {
+  it('labels a missing group as to be assigned', () => {
+    expect(membershipGroupLabel(null)).toBe(NO_GROUP_LABEL);
+    expect(membershipGroupLabel({ name: 'A', weekday: 1, start_time: '18:00', end_time: '19:00' }, ['Sun', 'Mon']))
+      .toBe('A (Mon 18:00–19:00)');
+  });
+
+  it('reads the needs-attention list newest first', async () => {
+    const chain = makeChain({ data: [{ kind: 'no_group' }], error: null });
+    mockSupabase.from.mockReturnValue(chain);
+    await expect(listNeedsAttention()).resolves.toEqual([{ kind: 'no_group' }]);
+    expect(mockSupabase.from).toHaveBeenCalledWith('membership_needs_attention');
+    expect(chain.order).toHaveBeenCalledWith('created_at', { ascending: false });
+  });
+
+  it('assigns a group by sending only group_id', async () => {
+    const chain = makeChain({ data: { id: 'm1', group_id: 'g1' }, error: null });
+    mockSupabase.from.mockReturnValue(chain);
+    await assignMembershipGroup('m1', 'g1');
+    expect(chain.update).toHaveBeenCalledWith({ group_id: 'g1' });
+    expect(chain.eq).toHaveBeenCalledWith('id', 'm1');
+    await expect(assignMembershipGroup('m1', '')).rejects.toThrow('group');
+  });
+
+  it('creates a membership from a past purchase through the Admin RPC', async () => {
+    mockSupabase.rpc.mockResolvedValue({ data: { membership_id: 'm9', status: 'pending_payment' }, error: null });
+    await expect(createMembershipFromBooking('b1')).resolves.toMatchObject({ membership_id: 'm9' });
+    expect(mockSupabase.rpc).toHaveBeenCalledWith('admin_create_membership_from_booking', { p_booking_id: 'b1' });
+  });
+
+  it('turns a refused purchase into a readable error', async () => {
+    mockSupabase.rpc.mockResolvedValueOnce({ data: { error: 'already_enrolled' }, error: null });
+    await expect(createMembershipFromBooking('b1')).rejects.toThrow('live membership');
+    mockSupabase.rpc.mockResolvedValueOnce({ data: { error: 'not_subscription' }, error: null });
+    await expect(createMembershipFromBooking('b1')).rejects.toThrow('cannot become');
   });
 });

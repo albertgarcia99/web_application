@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { useProfile } from '@/hooks/useProfile';
 import { profileToFormData } from '@/lib/profileService';
 import CountrySelect from '@/components/profile/CountrySelect';
-import { cancelMyMembership, fetchMyMemberships, MEMBERSHIP_STATUS_LABELS } from '@/lib/memberships';
+import { cancelMyMembership, fetchMyMemberships, MEMBERSHIP_STATUS_LABELS, NO_GROUP_LABEL } from '@/lib/memberships';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -70,10 +70,12 @@ function MyMembershipSection({ userId }) {
           const canCancel = ['pending_payment', 'active', 'paused'].includes(membership.status);
           return (
             <div key={membership.id} className="rounded-lg border border-gray-800 p-4">
-              <p className="font-medium">{group?.name || 'Group'}</p>
-              <p className="text-sm text-gray-400">
-                {WEEKDAYS[group?.weekday] || ''} {group?.start_time}–{group?.end_time}
-              </p>
+              <p className="font-medium">{group?.name || NO_GROUP_LABEL}</p>
+              {group ? (
+                <p className="text-sm text-gray-400">
+                  {WEEKDAYS[group.weekday] || ''} {group.start_time}–{group.end_time}
+                </p>
+              ) : null}
               <p className="text-sm text-gray-300">
                 {MEMBERSHIP_STATUS_LABELS[membership.status] || membership.status}
                 {' · CHF '}

@@ -25,6 +25,9 @@ const MEMBERSHIP_FIELDS = [
   'cancellation_effective_on',
   'updated_at',
   'start_date',
+  'origin',
+  'source_booking_id',
+  'source_lesson_code',
 ].join(', ');
 
 const WITH_NAMES = `${MEMBERSHIP_FIELDS}, profiles:user_id(full_name, email), groups:group_id(name, weekday, start_time, end_time)`;
@@ -37,6 +40,8 @@ const MESSAGES = {
   denied: 'You cannot change this membership.',
   price: 'Enter a monthly price greater than zero.',
   fields: 'Choose a client and a group.',
+  booking: 'That purchase cannot become a membership.',
+  booking: 'That purchase cannot become a membership.',
 };
 
 export function mapMembershipError(error) {
@@ -148,4 +153,53 @@ export async function fetchMyMemberships() {
     .order('updated_at', { ascending: false });
   if (error) throw mapMembershipError(error);
   return data ?? [];
+}
+
+export const NO_GROUP_LABEL = 'Group to be assigned by the academy';
+
+export const NEEDS_ATTENTION_LABELS = {
+  past_purchase: 'Past purchase without a membership',
+  no_group: 'No group yet',
+  first_invoice_cancelled: 'First invoice cancelled',
+  enrol_failed: 'Automatic enrolment failed',
+  duplicate_purchase: 'Duplicate purchase',
+  inactive_client_paid: 'Paid by an inactive client',
+};
+
+export function membershipGroupLabel(group, weekdays) {
+  if (!group) return NO_GROUP_LABEL;
+  const day = weekdays?.[group.weekday];
+  const when = [day, `${group.start_time}–${group.end_time}`].filter(Boolean).join(' ');
+  return `${group.name} (${when})`;
+}
+
+export async function listNeedsAttention() {
+  const { data, error } = await supabase
+    .from('membership_needs_attention')
+    .select('kind, booking_id, membership_id, client_name, lesson_code, created_at, invoice_status')
+    .order('created_at', { ascending: false });
+  if (error) throw mapMembershipError(error);
+  return data ?? [];
+}
+
+export async function assignMembershipGroup(membershipId, groupId) {
+  if (!membershipId || !groupId) return Promise.reject(new Error(MESSAGES.fields));
+  const { data, error } = await supabase
+    .from('memberships')
+    .update({ group_id: groupId })
+    .eq('id', membershipId)
+    .select(MEMBERSHIP_FIELDS)
+    .single();
+  if (error) throw mapMembershipError(error);
+  return data;
+}
+
+export async function createMembershipFromBooking(bookingId) {
+  if (!bookingId) return Promise.reject(new Error(MESSAGES.booking));
+  const { data, error } = await supabase.rpc('admin_create_membership_from_booking', { p_booking_id: bookingId });
+  if (error) throw mapMembershipError(error);
+  if (data?.error) {
+    throw new Error(data.error === 'already_enrolled' ? MESSAGES.duplicate : MESSAGES.booking);
+  }
+  return data;
 }
