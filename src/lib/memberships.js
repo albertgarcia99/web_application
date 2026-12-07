@@ -75,6 +75,8 @@ export async function listGroups() {
     .from('groups')
     .select('id, name, weekday, start_time, end_time, is_active')
     .eq('is_active', true)
+    // Kids groups (spec 013) are sold per semester, never as adult memberships.
+    .eq('program', 'adults')
     .order('name', { ascending: true });
   if (error) throw mapMembershipError(error);
   return data ?? [];

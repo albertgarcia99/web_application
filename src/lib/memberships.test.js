@@ -30,6 +30,7 @@ import {
   cancelMyMembership,
   createMembership,
   expireMembership,
+  listGroups,
   mapMembershipError,
   pauseMembership,
 } from '@/lib/memberships';
@@ -130,5 +131,15 @@ describe('feature 012: purchase memberships', () => {
     await expect(createMembershipFromBooking('b1')).rejects.toThrow('live membership');
     mockSupabase.rpc.mockResolvedValueOnce({ data: { error: 'not_subscription' }, error: null });
     await expect(createMembershipFromBooking('b1')).rejects.toThrow('cannot become');
+  });
+});
+
+describe('listGroups', () => {
+  it('lists only active adult groups (Kids groups are excluded)', async () => {
+    const chain = makeChain({ data: [], error: null });
+    mockSupabase.from.mockReturnValue(chain);
+    await listGroups();
+    expect(chain.eq).toHaveBeenCalledWith('is_active', true);
+    expect(chain.eq).toHaveBeenCalledWith('program', 'adults');
   });
 });
