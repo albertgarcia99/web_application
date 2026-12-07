@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, useCallback, useMemo } 
 import { supabase } from '@/lib/customSupabaseClient';
 import { useToast } from '@/components/ui/use-toast';
 import { getOrCreateProfile } from '@/lib/profileService';
+import { startAuthSessionSync } from '@/lib/authSessionSync';
 
 const AuthContext = createContext(undefined);
 
@@ -32,38 +33,19 @@ export const AuthProvider = ({ children }) => {
   const [isActive, setIsActive] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const handleSession = useCallback(async (session) => {
-    setSession(session);
-    const currentUser = session?.user ?? null;
-    setUser(currentUser);
-
-    if (currentUser) {
-      const currentProfile = await ensureProfile(currentUser);
-      const userRole = currentProfile?.role || 'student';
-      setRole(userRole);
-      setIsActive(currentProfile?.is_active !== false && Boolean(currentProfile));
-      setProfile(currentProfile);
-    } else {
-      setRole('student');
-      setIsActive(false);
-      setProfile(null);
-    }
-    // Loading ends only after the role is resolved — otherwise route guards
-    // (ProtectedRoute requireAdmin) evaluate with the initial 'student' role
-    // and bounce admins on a fresh page load.
-    setLoading(false);
-  }, []);
-
   useEffect(() => {
-    const getSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      await handleSession(session);
-    };
-
-    getSession();
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
+    return startAuthSessionSync({
+      auth: supabase.auth,
+      loadProfile: ensureProfile,
+      onState: (patch) => {
+        if ('session' in patch) setSession(patch.session);
+        if ('user' in patch) setUser(patch.user);
+        if ('profile' in patch) setProfile(patch.profile);
+        if ('role' in patch) setRole(patch.role);
+        if ('isActive' in patch) setIsActive(patch.isActive);
+        if ('loading' in patch) setLoading(patch.loading);
+      },
+      shouldSkipEvent: (event) => {
         // Recovery links establish a session automatically (magic-link-like).
         // If the user landed anywhere other than the reset form, send them there
         // so they actually choose a new password instead of just being logged in.
@@ -71,15 +53,13 @@ export const AuthProvider = ({ children }) => {
           const path = window.location.pathname;
           if (path !== MAIN_RESET_PATH && path !== NEW_RESET_PATH) {
             window.location.replace(path.startsWith('/new') ? NEW_RESET_PATH : MAIN_RESET_PATH);
-            return;
+            return true;
           }
         }
-        await handleSession(session);
-      }
-    );
-
-    return () => subscription.unsubscribe();
-  }, [handleSession]);
+        return false;
+      },
+    });
+  }, []);
 
   const signUp = useCallback(async (email, password, fullName, phone, emailRedirectTo = AUTH_REDIRECT_URL) => {
     const { data, error } = await supabase.auth.signUp({

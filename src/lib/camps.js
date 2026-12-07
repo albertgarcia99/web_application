@@ -71,6 +71,60 @@ export function deriveCampStatus(camp, now = new Date()) {
   return 'open';
 }
 
+function padDatePart(value) {
+  return String(value).padStart(2, '0');
+}
+
+/** Value for a datetime-local input, in the browser's local time. */
+export function campDateTimeLocalValue(iso) {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return `${date.getFullYear()}-${padDatePart(date.getMonth() + 1)}-${padDatePart(date.getDate())}T${padDatePart(date.getHours())}:${padDatePart(date.getMinutes())}`;
+}
+
+/** datetime-local value (local wall clock) as an ISO instant. */
+export function campDateTimeToIso(localValue) {
+  if (!localValue) return null;
+  const date = new Date(localValue);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toISOString();
+}
+
+export function formatCampWindow(iso) {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+}
+
+/** Academy calendar date (`YYYY-MM-DD`) in Europe/Zurich. */
+export function academyToday(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Zurich',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
+/** Admin list: published, draft (not yet ended), or ended (unpublished after end_date). */
+export function campAdminGroup(camp, today = academyToday()) {
+  if (camp?.is_published) return 'published';
+  const end = typeof camp?.end_date === 'string' ? camp.end_date.slice(0, 10) : '';
+  if (end && end < today) return 'ended';
+  return 'draft';
+}
+
+export function campRegistrationMessage(camp, now = new Date()) {
+  const status = deriveCampStatus(camp, now);
+  if (status === 'full') return CAMP_FULL_LABEL;
+  if (status === 'open') return 'Registration open';
+  const opens = camp?.registration_opens_at ? new Date(camp.registration_opens_at) : null;
+  if (opens && now < opens) return `Registration opens ${formatCampWindow(camp.registration_opens_at)}`;
+  return 'Registration closed';
+}
+
 export function formatCampPrice(amount, currency = 'CHF') {
   const value = Number(amount);
   if (Number.isNaN(value)) return '';
@@ -170,6 +224,10 @@ export function upsertCampExtra(campId, extra) {
 
 export function removeCampExtra(extraId) {
   return invokeCampFunction('camp-admin', { action: 'remove_extra', extra_id: extraId });
+}
+
+export function removeCamp(campId) {
+  return invokeCampFunction('camp-admin', { action: 'delete_camp', camp_id: campId });
 }
 
 export function listAdminCamps() {
@@ -330,6 +388,8 @@ export function mapCampError(message) {
     member_price_unavailable: 'This camp has no member price.',
     refund_agreement_required: 'Paid registrations cannot be cancelled here.',
     forbidden: 'You do not have permission to do that.',
+    camp_has_registrations: 'This camp has registrations, so it cannot be deleted.',
+    not_found: 'That camp was not found.',
   };
   return map[code] || code || 'Camp request failed';
 }

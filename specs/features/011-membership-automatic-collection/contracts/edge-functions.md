@@ -50,9 +50,10 @@ Repeating the call while the new row is `proposal_sent` returns that row.
 Scheduler only. Hourly. Body `{}`.
 
 1. Poll `proposal_sent` and `active` mandates through the port. Ignore results with `observedAt` older than `channel_status_at`.
-2. For each `pending` or not-yet-invoiced intent, issue one F1.03 invoice if it does not already exist. Then submit one collection only when all of these are true: method is `automatic_collection`, the client is active, the latest mandate is `active`, the channel is configured, and no `collection_requests` row exists.
-3. Poll `submitted` collections. `confirmed` marks the intent paid and inserts `payment_confirmed` with source `collection_channel` when that signal is absent. `failed` or `rejected` sets `collection_failed` and does not signal payment.
-4. When the method is `qr_invoice`, the client is inactive, or the channel is not configured, issue the invoice and do not submit a collection. Do not update a `submitted` request to cancelled.
+2. Copy each F1.09 `membership_charge_intents` row that has no `membership_period_intents.charge_intent_id` yet. Copy amount and `period_key`. Set `claim_kind` from the charge row. Do not create a month row from a fee row.
+3. For each `pending` or not-yet-invoiced intent, issue one F1.03 invoice if it does not already exist. Then submit one collection only when all of these are true: method is `automatic_collection`, the client is active, the latest mandate is `active`, the channel is configured, and no `collection_requests` row exists. A cancel fee uses this same rule.
+4. Poll `submitted` collections. `confirmed` marks the intent paid, sets `membership_charge_intents.paid_at` when `charge_intent_id` is set, and inserts `payment_confirmed` with source `collection_channel` when that signal is absent. `failed` or `rejected` sets `collection_failed` and does not signal payment. Confirming the month does not mark the fee paid.
+5. When the method is `qr_invoice`, the client is inactive, or the channel is not configured, issue the invoice and do not submit a collection. Do not update a `submitted` request to cancelled.
 
 The unconfigured adapter makes the poll and submit calls no-ops. QR invoices are still issued. Issue and submit stay idempotent.
 
@@ -77,3 +78,13 @@ Client-facing status strings, English only:
 | channel not configured | Automatic collection is unavailable. Pay by invoice. |
 
 Forbidden in these screens: “Automatic transaction”, “standing approval”, and “standing order”.
+
+## `membership-collection-run` — notice steps (2026-12-06)
+
+After issuing and submitting, in this order, each step isolated so a failure is counted and the run continues:
+
+1. **Invoice email** — claims (month and fee) with an issued document, created after `notices_from`, without a `sent` `invoice_email` notice. Send PDF + summary to the client's profile email. Upsert the notice (`sent` / `failed`, `attempts + 1`).
+2. **Reminder** — only when `reminderPeriod(now)` is set. Month claims of that period classified `remind`, without a `sent` `reminder` notice. Send the reminder with the PDF attached. Upsert the notice.
+3. **Admin list** — only when `reminderPeriod(now)` is set. For each `profiles.role = 'admin'` without a `sent` digest for the period, send one digest. Upsert the digest row.
+
+Response adds `{ invoiceEmails, reminders, digests, noticeFailures }`. A profile without an email is recorded as `failed` with `last_error = 'no_email'`.
