@@ -30,6 +30,11 @@ function groupLabel(group) {
   return membershipGroupLabel(group, WEEKDAYS);
 }
 
+function groupOptionLabel(group) {
+  const places = group.capacity == null ? '' : ` (${group.places_taken ?? 0} / ${group.capacity})`;
+  return `${group.name}${places}${group.is_full ? ' · full' : ''}`;
+}
+
 function attentionKey(item) {
   return `${item.kind}:${item.booking_id || ''}:${item.membership_id || ''}`;
 }
@@ -167,7 +172,7 @@ const MembershipManagementPanel = () => {
       >
         <option value="">Select a group</option>
         {groups.map((group) => (
-          <option key={group.id} value={group.id}>{groupLabel(group)}</option>
+          <option key={group.id} value={group.id} disabled={group.is_full}>{groupOptionLabel(group)}</option>
         ))}
       </select>
       <Button type="button" variant="outline" disabled={saving || !groupChoice[membershipId]} onClick={() => onAssignGroup(membershipId)}>
@@ -237,7 +242,7 @@ const MembershipManagementPanel = () => {
               <select id="membership-group" className={selectClass} value={groupId} onChange={(event) => setGroupId(event.target.value)} required>
                 <option value="">Select a group</option>
                 {groups.map((group) => (
-                  <option key={group.id} value={group.id}>{groupLabel(group)}</option>
+                  <option key={group.id} value={group.id} disabled={group.is_full}>{groupOptionLabel(group)}</option>
                 ))}
               </select>
             </div>

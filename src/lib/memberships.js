@@ -41,6 +41,8 @@ const MESSAGES = {
   price: 'Enter a monthly price greater than zero.',
   fields: 'Choose a client and a group.',
   booking: 'That purchase cannot become a membership.',
+  full: 'This group is full.',
+  kidsGroup: 'Memberships use adult groups.',
   booking: 'That purchase cannot become a membership.',
 };
 
@@ -49,6 +51,8 @@ export function mapMembershipError(error) {
   if (detail.includes('memberships_one_live') || detail.includes('duplicate') || detail.includes('23505')) {
     return new Error(MESSAGES.duplicate);
   }
+  if (detail.includes('group is full')) return new Error(MESSAGES.full);
+  if (detail.includes('memberships use adult groups')) return new Error(MESSAGES.kidsGroup);
   if (detail.includes('group is inactive')) return new Error(MESSAGES.inactiveGroup);
   if (detail.includes('client is inactive')) return new Error(MESSAGES.inactiveClient);
   if (detail.includes('transition is not allowed') || detail.includes('cannot expire')) {
@@ -70,12 +74,15 @@ function boundedPage(page, pageSize) {
   return { size, current, from: (current - 1) * size };
 }
 
+/** Active adult groups with places taken (feature 014). Memberships never use kids groups. */
 export async function listGroups() {
   const { data, error } = await supabase
-    .from('groups')
-    .select('id, name, weekday, start_time, end_time, is_active')
+    .from('group_overview')
+    .select('id, name, weekday, start_time, end_time, is_active, capacity, places_taken, is_full')
     .eq('is_active', true)
-    .order('name', { ascending: true });
+    .eq('program', 'adults')
+    .order('weekday', { ascending: true })
+    .order('start_time', { ascending: true });
   if (error) throw mapMembershipError(error);
   return data ?? [];
 }
