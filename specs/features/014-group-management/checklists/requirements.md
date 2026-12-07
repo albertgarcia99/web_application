@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain — 3 open (deactivating a Group with members, how the initial list is loaded, who may read kids Groups)
+- [x] No [NEEDS CLARIFICATION] markers remain (answered 2026-12-07: 1A, 2A, 3A)
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)

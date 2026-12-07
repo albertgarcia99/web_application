@@ -26,6 +26,9 @@ Issue #13 asks for much more: Club, Coach, level compatibility, categories, fixe
 - Q: Maximum places? → A: Adults 4. Kids 6, except the 4–6 years group, which admits 8.
 - Q: Kids ages? → A: Stored on the Group (minimum and maximum), not only in the name, so a parent is shown only Groups that fit the child's age. Children of 11 and over form one band, "11+"; levels are handled by the coaches in training, not here.
 - Q: The Thursday 9:00–10:30 adult group? → A: Left out for now (they pay cash).
+- Q: Deactivating a Group that still has live Memberships? → A: Option A. Refused until they are moved to another Group or ended (FR-008).
+- Q: How is the initial list created? → A: Option A. Loaded by the system with this feature's database change, after the product owner's yes for that change (FR-010).
+- Q: Who may read active kids Groups? → A: Option A. Any visitor of the web, like the timetable already on the Kids page; never the children in them (FR-011).
 - Q: Kids on Monday, Tuesday, Thursday and Friday? → A: Not running yet. For January there is one 60-minute (16:00–17:00) and one 90-minute (16:00–17:30) Group each day, open and without ages, so that parents can see them and the Admin can place children.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -91,7 +94,7 @@ An Admin deactivates a Group the academy no longer runs. It stops being offered 
 **Acceptance Scenarios**:
 
 1. **Given** a Group without live Memberships, **When** the Admin deactivates it, **Then** it is marked inactive and no longer offered for new assignments or to parents.
-2. **Given** a Group with live Memberships, **When** the Admin tries to deactivate it, **Then** [NEEDS CLARIFICATION: refuse until they are moved or ended, or allow it and keep those Memberships running?].
+2. **Given** a Group with live Memberships, **When** the Admin tries to deactivate it, **Then** it is refused, and the Admin is told how many live Memberships must first be moved to another Group or ended.
 3. **Given** an inactive Group, **When** the Admin reactivates it, **Then** it is offered again.
 4. **Given** any Group, **When** the Admin looks for a delete action, **Then** there is none; Groups are deactivated, never deleted.
 
@@ -127,7 +130,7 @@ That is 10 adult and 13 kids Groups.
 
 1. **Given** this feature is live, **When** the Admin opens Groups, **Then** the 23 Groups above are present and active.
 2. **Given** the list is loaded, **When** it is loaded again, **Then** no Group is duplicated.
-3. [NEEDS CLARIFICATION: Is the list loaded by the system when the feature goes live, or typed by the Admin in the new screen?]
+3. **Given** the feature goes live, **When** the database change for this feature is applied, **Then** the list is loaded by the system at the same time; the Admin does not type it.
 
 ---
 
@@ -137,7 +140,7 @@ Feature 013 shows parents the kids Groups that fit their child's age. This featu
 
 **Why this priority**: Feature 013 needs it for January; this feature owns the Groups.
 
-**Independent Test**: [NEEDS CLARIFICATION: Who may read active kids Groups — any visitor of the web, or only signed-in users?] Without Admin rights, the list of kids Groups can be read with the fields above and nothing about the children in them; adult Groups cannot be read.
+**Independent Test**: As any visitor of the web, signed in or not, the list of kids Groups can be read with the fields above and nothing about the children in them; adult Groups cannot be read.
 
 **Acceptance Scenarios**:
 
@@ -165,10 +168,10 @@ Feature 013 shows parents the kids Groups that fit their child's age. This featu
 - **FR-005**: Two active Groups with the same type, location, weekday, start, end and label are not allowed.
 - **FR-006**: The Groups section shows Adults and Kids in separate lists, ordered by weekday (Monday first) and start time, with places taken (live Memberships) and maximum, and active/inactive status.
 - **FR-007**: A Membership cannot be created in, or assigned to, a Group whose live Memberships already equal its maximum. The maximum cannot be lowered below the places taken.
-- **FR-008**: Groups are never deleted. Deactivated Groups are not offered for new assignments or to parents and can be reactivated.
+- **FR-008**: Groups are never deleted. A Group with live Memberships cannot be deactivated until they are moved or ended. Deactivated Groups are not offered for new assignments or to parents and can be reactivated.
 - **FR-009**: The "Assign group" and "New membership" choices offer active Groups only, show places taken, and mark full Groups.
-- **FR-010**: The 23 Groups of User Story 5 exist and are active before 1 January 2027, without duplicates.
-- **FR-011**: Active kids Groups can be read with name, weekday, times, location, age range and whether full, and filtered by a child's age, for feature 013. Adult Groups and Group members are not exposed this way.
+- **FR-010**: The 23 Groups of User Story 5 are loaded by the system together with this feature's database change, are active before 1 January 2027, and are never duplicated.
+- **FR-011**: Active kids Groups can be read by any visitor of the web, signed in or not, with name, weekday, times, location, age range and whether full, and filtered by a child's age, for feature 013. Adult Groups and Group members are not exposed this way.
 - **FR-012**: Existing F1.09 rules stay: a Membership's Group must be active when it is created; Memberships, invoices and the 1st-of-month run do not change.
 
 ### Key Entities
