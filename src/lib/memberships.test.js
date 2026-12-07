@@ -29,6 +29,7 @@ import {
   membershipGroupLabel,
   cancelMembership,
   cancelMyMembership,
+  canExpireMembership,
   createMembership,
   expireMembership,
   mapMembershipError,
@@ -147,6 +148,20 @@ describe('feature 014: groups for memberships', () => {
   it('maps a full group and a kids group', () => {
     expect(mapMembershipError({ message: 'group is full' }).message).toBe('This group is full.');
     expect(mapMembershipError({ message: 'memberships use adult groups' }).message).toBe('Memberships use adult groups.');
+  });
+});
+
+describe('expire rule', () => {
+  it('lets pending expire and cancelled only after its last day', () => {
+    expect(canExpireMembership({ status: 'pending_payment' }, '2026-12-07')).toBe(true);
+    expect(canExpireMembership({ status: 'cancelled', cancellation_effective_on: '2026-12-31' }, '2026-12-07')).toBe(false);
+    expect(canExpireMembership({ status: 'cancelled', cancellation_effective_on: '2026-12-31' }, '2026-12-31')).toBe(true);
+    expect(canExpireMembership({ status: 'cancelled', cancellation_effective_on: null }, '2027-01-05')).toBe(false);
+    expect(canExpireMembership({ status: 'active' }, '2027-01-05')).toBe(false);
+  });
+
+  it('explains an early expire', () => {
+    expect(mapMembershipError({ message: 'membership cannot expire before the effective date' }).message).toMatch(/after its last day/);
   });
 });
 
