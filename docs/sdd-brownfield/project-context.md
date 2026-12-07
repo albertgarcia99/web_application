@@ -55,6 +55,12 @@ Trips and tournaments are **not** bookable. There is **no** live cancel-booking 
 
 ---
 
+## Kids semester enrolment (feature 013, not live until merged and migrated)
+
+- Migrations `0030_f118_kids_semesters` (semesters, closures, price rules, registrations, enrolments, pricing `kids_quote`, parent and Admin RPCs, export view, private bucket `kids-registrations`) and `0031_f118_kids_billing` (`kids_enrolment_id` on billing tables, activation, reminder and late-fee functions, daily `kids-collection-run` job). Both need `0029_f108_group_management` (feature 014, owns `groups.program`).
+- Edge Functions: `kids-submit-registration` (form → PDF → emails), `kids-admin` (Admin actions, invoice at assignment), `kids-collection-run` (daily; scheduler secret). `bexio-reconcile` activates paid Kids enrolments; `billing-invoice-document` serves Kids invoices to the owning parent.
+- UI: `src/components/kids/` (form, purchase step, profile section), Admin tab `KidsAdminPanel`; Kids groups are managed in 014's Groups screen.
+
 ## Known concerns
 
 - **AGC vs CAG** is a **confirmed dual identity** (Decision 2026-08-19): CAG on legal/invoices; AGC on product UI/domain. Do not rename one side.

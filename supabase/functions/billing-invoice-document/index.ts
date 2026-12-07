@@ -83,25 +83,30 @@ async function readSubjectIds(req: Request): Promise<{
   bookingId: string | null;
   campRegistrationId: string | null;
   membershipPeriodIntentId: string | null;
+  kidsDocumentId: string | null;
 }> {
   const url = new URL(req.url);
   const fromQuery = {
     bookingId: url.searchParams.get("booking_id"),
     campRegistrationId: url.searchParams.get("camp_registration_id"),
     membershipPeriodIntentId: url.searchParams.get("membership_period_intent_id"),
+    kidsDocumentId: url.searchParams.get("kids_document_id"),
   };
-  const source = (fromQuery.bookingId || fromQuery.campRegistrationId || fromQuery.membershipPeriodIntentId || req.method === "GET")
+  const source = (fromQuery.bookingId || fromQuery.campRegistrationId || fromQuery.membershipPeriodIntentId ||
+      fromQuery.kidsDocumentId || req.method === "GET")
     ? fromQuery
     : await (async () => {
       const body = (await req.json().catch(() => ({}))) as {
         booking_id?: string;
         camp_registration_id?: string;
         membership_period_intent_id?: string;
+        kids_document_id?: string;
       };
       return {
         bookingId: body.booking_id ?? null,
         campRegistrationId: body.camp_registration_id ?? null,
         membershipPeriodIntentId: body.membership_period_intent_id ?? null,
+        kidsDocumentId: body.kids_document_id ?? null,
       };
     })();
   return source;
@@ -117,8 +122,9 @@ Deno.serve(async (req: Request) => {
     const caller = await resolveCaller(req);
     if (!caller) return json({ error: "unauthenticated" }, 401);
 
-    const { bookingId, campRegistrationId, membershipPeriodIntentId } = await readSubjectIds(req);
-    const subjectCount = [bookingId, campRegistrationId, membershipPeriodIntentId].filter(Boolean).length;
+    const { bookingId, campRegistrationId, membershipPeriodIntentId, kidsDocumentId } = await readSubjectIds(req);
+    const subjectCount = [bookingId, campRegistrationId, membershipPeriodIntentId, kidsDocumentId]
+      .filter(Boolean).length;
     if (subjectCount !== 1) {
       return json({ error: "exactly one invoice subject is required" }, 422);
     }
@@ -126,7 +132,19 @@ Deno.serve(async (req: Request) => {
     let ownerId: string | null = null;
     let documentQuery = "";
     let qrPayHidden = false;
-    if (membershipPeriodIntentId) {
+    if (kidsDocumentId) {
+      // Feature 013: a Kids semester or late-fee invoice, by its billing document id.
+      if (!/^[0-9a-f-]{36}$/i.test(kidsDocumentId)) return json({ error: "no_document" }, 404);
+      const docs = await dbSelect(
+        "billing_documents",
+        `id=eq.${kidsDocumentId}&kids_enrolment_id=not.is.null&select=kids_enrolment_id`,
+      );
+      if (!docs[0]) return json({ error: "no_document" }, 404);
+      const enrolments = await dbSelect("kids_enrolments", `id=eq.${docs[0].kids_enrolment_id}&select=parent_id`);
+      if (!enrolments[0]) return json({ error: "no_document" }, 404);
+      ownerId = String(enrolments[0].parent_id);
+      documentQuery = `id=eq.${kidsDocumentId}&select=external_id,document_nr`;
+    } else if (membershipPeriodIntentId) {
       const intents = await dbSelect(
         "membership_period_intents",
         `id=eq.${membershipPeriodIntentId}&select=subject_id`,

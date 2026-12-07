@@ -9,6 +9,7 @@ import CampManagementPanel from '@/components/admin/CampManagementPanel';
 import MembershipManagementPanel from '@/components/admin/MembershipManagementPanel';
 import GroupManagementPanel from '@/components/admin/GroupManagementPanel';
 import MembershipCollectionsPanel from '@/components/admin/MembershipCollectionsPanel';
+import KidsAdminPanel from '@/components/admin/KidsAdminPanel';
 
 const AdminDashboard = () => {
   const [coachAssignmentReady, setCoachAssignmentReady] = useState(false);
@@ -47,6 +48,9 @@ const AdminDashboard = () => {
               <TabsTrigger value="camps" className="rounded-lg data-[state=active]:bg-green-500 data-[state=active]:text-black">
                 Camps
               </TabsTrigger>
+              <TabsTrigger value="kids" className="rounded-lg data-[state=active]:bg-green-500 data-[state=active]:text-black">
+                Kids
+              </TabsTrigger>
               <TabsTrigger value="collections" className="rounded-lg data-[state=active]:bg-green-500 data-[state=active]:text-black">
                 Collections
               </TabsTrigger>
@@ -71,6 +75,9 @@ const AdminDashboard = () => {
             </TabsContent>
             <TabsContent value="camps" className="mt-0">
               <CampManagementPanel />
+            </TabsContent>
+            <TabsContent value="kids" className="mt-0">
+              <KidsAdminPanel />
             </TabsContent>
             <TabsContent value="collections" className="mt-0">
               <MembershipCollectionsPanel />

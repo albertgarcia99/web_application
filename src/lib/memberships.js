@@ -43,7 +43,6 @@ const MESSAGES = {
   booking: 'That purchase cannot become a membership.',
   full: 'This group is full.',
   kidsGroup: 'Memberships use adult groups.',
-  booking: 'That purchase cannot become a membership.',
 };
 
 export function mapMembershipError(error) {
@@ -80,6 +79,7 @@ export async function listGroups() {
     .from('group_overview')
     .select('id, name, weekday, start_time, end_time, is_active, capacity, places_taken, is_full')
     .eq('is_active', true)
+    // Kids groups (spec 013) are sold per semester, never as adult memberships.
     .eq('program', 'adults')
     .order('weekday', { ascending: true })
     .order('start_time', { ascending: true });

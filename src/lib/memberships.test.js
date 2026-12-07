@@ -149,3 +149,13 @@ describe('feature 014: groups for memberships', () => {
     expect(mapMembershipError({ message: 'memberships use adult groups' }).message).toBe('Memberships use adult groups.');
   });
 });
+
+describe('listGroups', () => {
+  it('lists only active adult groups (Kids groups are excluded)', async () => {
+    const chain = makeChain({ data: [], error: null });
+    mockSupabase.from.mockReturnValue(chain);
+    await listGroups();
+    expect(chain.eq).toHaveBeenCalledWith('is_active', true);
+    expect(chain.eq).toHaveBeenCalledWith('program', 'adults');
+  });
+});

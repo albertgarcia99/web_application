@@ -9,6 +9,9 @@ import {
   invoiceBexioSendMessage,
   invoiceEmailHtml,
   invoiceEmailSubject,
+  kidsAssignedEmail,
+  kidsLateFeeEmail,
+  kidsReminderEmail,
   sendTransactionalEmail,
 } from './mailer.ts';
 
@@ -78,4 +81,32 @@ Deno.test('sendTransactionalEmail posts to Resend with a PDF attachment', async 
   const attachments = captured.body.attachments as { filename: string; content: string }[];
   assertEquals(attachments[0].filename, 'RE-00001.pdf');
   assertEquals(attachments[0].content, bytesToBase64(pdf));
+});
+
+Deno.test('kids emails: subject and body in the registration language, escaped', () => {
+  const assigned = kidsAssignedEmail('DE', {
+    name: 'Maria <b>', child: 'Ana Test', semester: 'Frühling 2027', schedule: ['Montag 16:00–17:00'],
+    startWeek: '04.01.2027', sessions: 20, total: '500.00', documentNr: 'RE-1',
+  });
+  assertEquals(assigned.html.includes('Maria &lt;b&gt;'), true);
+  assertEquals(assigned.html.includes('RE-1'), true);
+  assertEquals(assigned.subject === kidsAssignedEmail('EN', {
+    name: 'x', child: 'Ana Test', semester: 'Frühling 2027', schedule: [], startWeek: '', sessions: 0, total: '0', documentNr: '',
+  }).subject, false);
+
+  const reminder = kidsReminderEmail('FR', {
+    name: 'M', child: 'Ana', semester: 'S', documentNr: 'RE-7', total: '500.00', lateFeePct: '10',
+  });
+  assertEquals(reminder.subject.includes('RE-7'), true);
+  assertEquals(reminder.html.includes('10 %'), true);
+
+  const fee = kidsLateFeeEmail('IT', {
+    name: 'M', child: 'Ana', semester: 'S', documentNr: 'RE-7', feeDocumentNr: 'RE-8', fee: '50.00',
+  });
+  assertEquals(fee.subject.includes('RE-7'), true);
+  assertEquals(fee.html.includes('50.00') && fee.html.includes('RE-8'), true);
+
+  assertEquals(kidsReminderEmail('XX', {
+    name: 'M', child: 'Ana', semester: 'S', documentNr: 'RE-7', total: '1', lateFeePct: '10',
+  }).subject, 'Reminder: invoice RE-7');
 });
