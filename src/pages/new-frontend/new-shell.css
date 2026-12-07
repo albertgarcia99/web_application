@@ -149,12 +149,18 @@ html.nf-overlay body::-webkit-scrollbar {
   color: #253529;
 }
 .nf-mast-lead {
-  max-width: 540px;
-  margin: 18px auto 0;
-  padding: 0 6vw;
+  box-sizing: border-box;
+  max-width: min(620px, calc(100% - 10vw));
+  margin: 20px auto 0;
+  padding: 20px 26px;
+  background: var(--nf-card);
+  border: 1px solid var(--nf-line);
+  border-radius: 24px;
   font-size: 17px;
   line-height: 1.6;
   color: #3f4f38;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .nf-page { padding: 56px 6% 100px; background: var(--nf-cream); border-radius: 36px 36px 0 0; }
@@ -706,4 +712,7 @@ html.nf-overlay body::-webkit-scrollbar {
 .nf .nf-mobile a { font-size: 16px; letter-spacing: 0.04em; font-weight: 700; }
 @media (max-width: 580px) {
   .nf .nf-logo { height: 36px; }
+}
+@media (max-width: 580px) {
+  .nf-mast-lead { padding: 16px 18px; font-size: 16px; border-radius: 20px; }
 }
