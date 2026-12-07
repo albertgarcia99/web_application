@@ -7,6 +7,7 @@ import IntegrationsPanel from '@/components/admin/IntegrationsPanel';
 import ClientManagementPanel from '@/components/admin/ClientManagementPanel';
 import CampManagementPanel from '@/components/admin/CampManagementPanel';
 import MembershipManagementPanel from '@/components/admin/MembershipManagementPanel';
+import GroupManagementPanel from '@/components/admin/GroupManagementPanel';
 import MembershipCollectionsPanel from '@/components/admin/MembershipCollectionsPanel';
 import KidsAdminPanel from '@/components/admin/KidsAdminPanel';
 
@@ -31,7 +32,7 @@ const AdminDashboard = () => {
       <div className="px-6 py-12 md:py-24 max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-3xl font-bold font-serif mb-2">Admin Dashboard</h1>
-          <p className="text-gray-400">Manage clients, memberships, camps, coach assignments, and the Bexio accounting integration.</p>
+          <p className="text-gray-400">Manage clients, memberships, groups, camps, coach assignments, and the Bexio accounting integration.</p>
         </div>
           <Tabs defaultValue="clients" className="w-full">
             <TabsList className="bg-gray-900 border border-gray-800 mb-8 p-1 rounded-xl">
@@ -40,6 +41,9 @@ const AdminDashboard = () => {
               </TabsTrigger>
               <TabsTrigger value="memberships" className="rounded-lg data-[state=active]:bg-green-500 data-[state=active]:text-black">
                 Memberships
+              </TabsTrigger>
+              <TabsTrigger value="groups" className="rounded-lg data-[state=active]:bg-green-500 data-[state=active]:text-black">
+                Groups
               </TabsTrigger>
               <TabsTrigger value="camps" className="rounded-lg data-[state=active]:bg-green-500 data-[state=active]:text-black">
                 Camps
@@ -65,6 +69,9 @@ const AdminDashboard = () => {
             </TabsContent>
             <TabsContent value="memberships" className="mt-0">
               <MembershipManagementPanel />
+            </TabsContent>
+            <TabsContent value="groups" className="mt-0">
+              <GroupManagementPanel />
             </TabsContent>
             <TabsContent value="camps" className="mt-0">
               <CampManagementPanel />

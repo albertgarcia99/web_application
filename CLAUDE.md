@@ -90,5 +90,5 @@ El hook `speckit-agent-context-update` reescribe el bloque de abajo después de 
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan
-at specs/features/013-kids-semester-memberships/plan.md
+at specs/features/014-group-management/plan.md
 <!-- SPECKIT END -->

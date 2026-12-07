@@ -24,13 +24,13 @@ import {
   activateMembership,
   assignMembershipGroup,
   createMembershipFromBooking,
+  listGroups,
   listNeedsAttention,
   membershipGroupLabel,
   cancelMembership,
   cancelMyMembership,
   createMembership,
   expireMembership,
-  listGroups,
   mapMembershipError,
   pauseMembership,
 } from '@/lib/memberships';
@@ -131,6 +131,22 @@ describe('feature 012: purchase memberships', () => {
     await expect(createMembershipFromBooking('b1')).rejects.toThrow('live membership');
     mockSupabase.rpc.mockResolvedValueOnce({ data: { error: 'not_subscription' }, error: null });
     await expect(createMembershipFromBooking('b1')).rejects.toThrow('cannot become');
+  });
+});
+
+describe('feature 014: groups for memberships', () => {
+  it('lists only active adult groups with places', async () => {
+    const chain = makeChain({ data: [{ id: 'g1', places_taken: 1, capacity: 4 }], error: null });
+    mockSupabase.from.mockReturnValue(chain);
+    await listGroups();
+    expect(mockSupabase.from).toHaveBeenCalledWith('group_overview');
+    expect(chain.eq).toHaveBeenCalledWith('program', 'adults');
+    expect(chain.eq).toHaveBeenCalledWith('is_active', true);
+  });
+
+  it('maps a full group and a kids group', () => {
+    expect(mapMembershipError({ message: 'group is full' }).message).toBe('This group is full.');
+    expect(mapMembershipError({ message: 'memberships use adult groups' }).message).toBe('Memberships use adult groups.');
   });
 });
 
