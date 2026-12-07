@@ -31,6 +31,9 @@ import {
   applyMembershipDecision,
   loadMembershipIntent,
 } from "../_shared/billing/membership-store.ts";
+import { createKidsDb } from "../_shared/kids/rest.ts";
+import { kidsNotifierDeps } from "../_shared/kids/billing-wiring.ts";
+import { chargeKidsLateFee, issueKidsInvoiceAndNotify } from "../_shared/kids/invoice-notifier.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -216,6 +219,23 @@ async function activateMembershipFromBooking(bookingId: string, now: Date): Prom
   log({ event: "booking_paid_activation", bookingId, result: await res.json() });
 }
 
+/** Feature 013: the paid semester invoice activates the Kids enrolment (once; a late fee never does). */
+async function activateKidsEnrolment(documentId: string, now: Date): Promise<boolean> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/activate_kids_enrolment`, {
+    method: "POST",
+    headers: {
+      apikey: SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_document_id: documentId, p_now: now.toISOString() }),
+  });
+  if (!res.ok) throw new Error(`activate_kids_enrolment ${res.status}`);
+  const result = (await res.json()) as { activated?: boolean; reason?: string };
+  log({ event: "kids_paid_activation", documentId, activated: result.activated === true, reason: result.reason ?? null });
+  return result.activated === true;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
@@ -234,6 +254,14 @@ Deno.serve(async (req: Request) => {
       writeSecret,
     });
     const provider = new BexioAdapter(client, config);
+    const kids = kidsNotifierDeps({
+      db: createKidsDb(SUPABASE_URL, SERVICE_ROLE_KEY),
+      provider,
+      config,
+      supabaseUrl: SUPABASE_URL,
+      serviceRoleKey: SERVICE_ROLE_KEY,
+      log,
+    });
     const result = await runReconciliation({
       provider,
       repo: createPostgrestReconcileRepo(SUPABASE_URL, SERVICE_ROLE_KEY),
@@ -241,6 +269,11 @@ Deno.serve(async (req: Request) => {
       config,
       onCampConfirmed: sendCampConfirmation,
       onBookingPaid: activateMembershipFromBooking,
+      activateKidsEnrolment,
+      retryKidsOperation: async (op) => {
+        if (op.kind === "kids_late_fee_issue") await chargeKidsLateFee(kids, op.kids_enrolment_id!);
+        else await issueKidsInvoiceAndNotify(kids, op.kids_enrolment_id!);
+      },
       loadMembershipIntent,
       applyMembershipDecision: (input) => applyMembershipDecision({
         ...input,

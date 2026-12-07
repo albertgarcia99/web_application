@@ -18,6 +18,7 @@ import {
   cancelInvoiceForBooking,
   cancelInvoiceForCampRegistration,
   InvoiceCancelConflictError,
+  KidsNotBillableError,
   issueInvoiceForBooking,
   issueInvoiceForCampRegistration,
   nextRetryAt,
@@ -44,6 +45,7 @@ export interface ReconcileEventRow {
   event_type: string;
   booking_id?: string | null;
   camp_registration_id?: string | null;
+  kids_enrolment_id?: string | null;
   billing_document_id?: string | null;
   details: Record<string, unknown>;
 }
@@ -74,6 +76,10 @@ export interface ReconcileDeps {
   /** Feature 012: a booking first invoice became paid; activates a purchase Membership. */
   onBookingPaid?: (bookingId: string, now: Date) => Promise<void>;
   onMembershipPaid?: (intentId: string, now: Date) => Promise<void>;
+  /** Feature 013: semester invoice fully paid → activate_kids_enrolment (once). True when it activated. */
+  activateKidsEnrolment?: (documentId: string, now: Date) => Promise<boolean>;
+  /** Feature 013: retry a pending kids_invoice_issue / kids_late_fee_issue operation (issue + email). */
+  retryKidsOperation?: (op: BillingOperationRow) => Promise<void>;
   loadMembershipIntent?: (intentId: string) => Promise<{
     status: string;
     chargeIntentId: string | null;
@@ -151,6 +157,36 @@ async function reconcileDocument(
     total: invoice.total,
     last_synced_at: now.toISOString(),
   };
+
+  if (doc.kids_enrolment_id) {
+    await deps.repo.updateDocument(
+      doc.id!,
+      invoice.status === 'unknown' ? { last_synced_at: now.toISOString() } : syncedPatch,
+    );
+    // Only a fully paid document can activate; the database function also checks
+    // that it is the semester invoice (a paid late fee never activates).
+    if (invoice.status === 'paid' && deps.activateKidsEnrolment) {
+      const activated = await deps.activateKidsEnrolment(doc.id!, now);
+      if (activated) {
+        counts.confirmed += 1;
+        await deps.repo.insertEvent({
+          event_type: 'kids.payment.reconciled',
+          kids_enrolment_id: doc.kids_enrolment_id,
+          billing_document_id: doc.id ?? null,
+          details: { document_nr: invoice.documentNr, received: invoice.received, remaining: invoice.remaining },
+        });
+      }
+    } else if (invoice.status === 'cancelled' && previousStatus !== 'cancelled') {
+      counts.discrepancies += 1;
+      await deps.repo.insertEvent({
+        event_type: 'reconciliation.discrepancy',
+        kids_enrolment_id: doc.kids_enrolment_id,
+        billing_document_id: doc.id ?? null,
+        details: { kind: invoice.received > 0 ? 'payment_on_cancelled' : 'invoice_cancelled', received: invoice.received },
+      });
+    }
+    return;
+  }
 
   if (doc.membership_period_intent_id) {
     await deps.repo.updateDocument(
@@ -371,6 +407,20 @@ async function processRetries(deps: ReconcileDeps, now: Date, counts: ReconcileR
         counts.retried += 1;
         continue;
       }
+      if ((op.kind === 'kids_invoice_issue' || op.kind === 'kids_late_fee_issue') && op.kids_enrolment_id) {
+        // Without the Kids wiring the operation stays pending for kids-collection-run.
+        if (!deps.retryKidsOperation) continue;
+        await deps.retryKidsOperation(op);
+        await deps.repo.upsertOperation({
+          ...op,
+          status: 'succeeded',
+          attempts: op.attempts + 1,
+          next_retry_at: null,
+          last_error: null,
+        });
+        counts.retried += 1;
+        continue;
+      }
       await deps.repo.upsertOperation({
         ...op,
         status: 'failed',
@@ -380,7 +430,10 @@ async function processRetries(deps: ReconcileDeps, now: Date, counts: ReconcileR
       counts.failed_operations += 1;
     } catch (err) {
       if (err instanceof ProviderAuthError) throw err;
-      if (err instanceof BookingNotBillableError || err instanceof CampNotBillableError || err instanceof InvoiceCancelConflictError) {
+      if (
+        err instanceof BookingNotBillableError || err instanceof CampNotBillableError ||
+        err instanceof InvoiceCancelConflictError || err instanceof KidsNotBillableError
+      ) {
         await deps.repo.upsertOperation({
           ...op,
           status: 'failed',
@@ -405,6 +458,7 @@ async function processRetries(deps: ReconcileDeps, now: Date, counts: ReconcileR
           event_type: 'operation.retry_exhausted',
           booking_id: op.booking_id ?? null,
           camp_registration_id: op.camp_registration_id ?? null,
+          kids_enrolment_id: op.kids_enrolment_id ?? null,
           billing_document_id: op.billing_document_id ?? null,
           details: { kind: op.kind, attempts },
         });
@@ -506,12 +560,12 @@ export function createPostgrestReconcileRepo(
     listOpenDocuments: () =>
       select<BillingDocumentRow>(
         'billing_documents',
-        'or=(status.in.(issued,partially_paid),and(membership_period_intent_id.not.is.null,status.eq.paid))&select=id,booking_id,camp_registration_id,membership_period_intent_id,provider,external_id,document_nr,api_reference,status,total,currency',
+        'or=(status.in.(issued,partially_paid),and(membership_period_intent_id.not.is.null,status.eq.paid))&select=id,booking_id,camp_registration_id,membership_period_intent_id,kids_enrolment_id,provider,external_id,document_nr,api_reference,status,total,currency',
       ),
     getDocument: async (id) => {
       const rows = await select<BillingDocumentRow>(
         'billing_documents',
-        `id=eq.${id}&select=id,booking_id,camp_registration_id,membership_period_intent_id,provider,external_id,document_nr,api_reference,status,total,currency`,
+        `id=eq.${id}&select=id,booking_id,camp_registration_id,membership_period_intent_id,kids_enrolment_id,provider,external_id,document_nr,api_reference,status,total,currency`,
       );
       return rows[0] ?? null;
     },
@@ -582,7 +636,7 @@ export function createPostgrestReconcileRepo(
     listDueOperations: (now) =>
       select<BillingOperationRow>(
         'billing_operations',
-        `status=eq.pending&or=(next_retry_at.is.null,next_retry_at.lte.${encodeURIComponent(now.toISOString())})&select=kind,idempotency_key,booking_id,camp_registration_id,billing_document_id,status,attempts,max_attempts,next_retry_at,last_error`,
+        `status=eq.pending&or=(next_retry_at.is.null,next_retry_at.lte.${encodeURIComponent(now.toISOString())})&select=kind,idempotency_key,booking_id,camp_registration_id,kids_enrolment_id,billing_document_id,status,attempts,max_attempts,next_retry_at,last_error`,
       ),
     upsertOperation: async (row) => {
       const res = await fetch(
