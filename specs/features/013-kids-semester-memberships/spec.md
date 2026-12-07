@@ -344,13 +344,13 @@ The Admin opens the Kids registrations, downloads any registration PDF, and down
 
 ## Assumptions
 
-> **Assumption:** The late fee is **10 % of the semester invoice amount**, like the adult rule, issued as one separate invoice. The product owner said "recargo" without a percentage.
+> **Confirmed (product owner, 2026-12-07):** The late fee is **10 % of the semester invoice amount**, issued as one separate invoice when the invoice is still unpaid one month after it was issued.
 
 > **Assumption:** "One month after the invoice" means 30 days after the invoice date; "20 days" is counted the same way. The late fee does not cancel the enrolment.
 
 > **Assumption:** The reminder and fee go only to the semester invoice, not to the late-fee invoice.
 
-> **Assumption:** Semester start and end follow the school's first and last school day (spring 2027: 04.01–02.07.2027; autumn 2027: 09.08–23.12.2027). The Admin can change them before opening the semester.
+> **Confirmed (product owner, 2026-12-07):** Semester start and end are the school's first and last school day (spring 2027: 04.01–02.07.2027; autumn 2027: 09.08–23.12.2027). The Admin can change them before opening the semester.
 
 > **Assumption:** The academy email address for registrations is the one already printed on invoices (`info@agcpadel.com`) unless the product owner names another.
 

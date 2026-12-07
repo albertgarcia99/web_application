@@ -94,7 +94,7 @@ All findings checked against `origin/main` at `be71c5a` (PR #4, feature 012, mer
 
 - **Finding**: adults (F1.26) send one reminder on the 20th and F1.09 creates a 10 % cancel fee invoiced through the same path; jobs run with `pg_cron` + `net.http_post` (`0025`).
 - **Decision**: new scheduled Edge Function `kids-collection-run`, daily at 08:00 Europe/Zurich: (1) semester invoices issued ≥ 20 days ago, not fully paid, no reminder yet → one reminder email (parent's language) and `reminder_sent_at`; (2) issued ≥ 30 days ago, not fully paid, no fee yet → one late-fee invoice of 10 % (configuration `late_fee_pct`) through the Bexio path with idempotency key `kids-enrolment:<id>:late-fee:v1`, `late_fee_document_id` set. Nothing else is ever sent. Missed runs catch up once.
-- **Open for the product owner**: the fee percentage (assumed 10 %, as adults).
+- **Confirmed by the product owner (2026-12-07)**: the fee is 10 % of the semester invoice, one month after the invoice.
 
 ## R17. Calendar data
 
