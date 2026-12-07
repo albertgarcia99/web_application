@@ -82,10 +82,10 @@
 **Independent test**: assign a 90-min Tuesday and Thursday group to "90 min, 2 days"; profile data returns groups, days, times.
 
 - [X] T029 [US2] Add `kids_admin_assign` (service role) to `supabase/migrations/0029_f118_kids_semesters.sql` if not yet applied, otherwise to `supabase/migrations/0030_f118_kids_billing.sql`: N active Kids groups, distinct weekdays, matching duration, final `kids_quote` with real weekdays, status `waiting_payment`, events `assigned`; plus assertions in the matching `tests/sql/` file
-- [ ] T030 [US2] Add actions `assign`, `reassign`, `change_product` (FR-005a check; recompute before invoice only), `adjust`, `cancel` to `supabase/functions/kids-admin/index.ts`; `assign` calls the invoice step from Phase 6 when it exists (until then it stops at `waiting_payment`)
-- [ ] T031 [P] [US2] Deno tests in `supabase/functions/kids-admin/index.test.ts`: wrong duration refused, two groups same weekday refused, change_product after invoice does not change amount, cancel after invoice refused unless invoice cancelled
-- [ ] T032 [US2] Add the Enrolments sub-tab to `src/components/admin/KidsAdminPanel.jsx` (filters, columns of contracts/ui.md, Assign dialog with final price preview, Change product, Reassign, Adjust, Cancel; medical details only in the detail view) and helpers in `src/lib/kids.js`
-- [ ] T033 [US2] Run lint, tests, Deno tests; commit "US2 Kids: asignar grupos y días"
+- [X] T030 [US2] Add actions `assign`, `reassign`, `change_product` (FR-005a check; recompute before invoice only), `adjust`, `cancel` to `supabase/functions/kids-admin/index.ts`; `assign` calls the invoice step from Phase 6 when it exists (until then it stops at `waiting_payment`)
+- [X] T031 [P] [US2] Deno tests in `supabase/functions/kids-admin/index.test.ts`: wrong duration refused, two groups same weekday refused, change_product after invoice does not change amount, cancel after invoice refused unless invoice cancelled
+- [X] T032 [US2] Add the Enrolments sub-tab to `src/components/admin/KidsAdminPanel.jsx` (filters, columns of contracts/ui.md, Assign dialog with final price preview, Change product, Reassign, Adjust, Cancel; medical details only in the detail view) and helpers in `src/lib/kids.js`
+- [X] T033 [US2] Run lint, tests, Deno tests; commit "US2 Kids: asignar grupos y días"
 
 ---
 
