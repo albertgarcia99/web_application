@@ -105,12 +105,17 @@ export function splitEmergencyPhone(value) {
   return { prefix: DEFAULT_PHONE_PREFIX, national: compact.replace(/^\+/, '') };
 }
 
-export async function listChildren() {
-  const { data, error } = await supabase
+/**
+ * Active children, A–Z. Pass parentId to get only that parent's children:
+ * an Admin can read every child, but may register only their own.
+ */
+export async function listChildren({ parentId } = {}) {
+  let query = supabase
     .from('children')
     .select('*')
-    .is('archived_at', null)
-    .order('first_name', { ascending: true });
+    .is('archived_at', null);
+  if (parentId) query = query.eq('parent_id', parentId);
+  const { data, error } = await query.order('first_name', { ascending: true });
   if (error) throw mapChildError(error);
   return data ?? [];
 }
