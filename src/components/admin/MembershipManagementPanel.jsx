@@ -12,6 +12,7 @@ import {
   activateMembership,
   assignMembershipGroup,
   cancelMembership,
+  canExpireMembership,
   createMembership,
   createMembershipFromBooking,
   expireMembership,
@@ -39,11 +40,13 @@ function attentionKey(item) {
   return `${item.kind}:${item.booking_id || ''}:${item.membership_id || ''}`;
 }
 
-function actionsFor(status) {
+function actionsFor(membership) {
+  const { status } = membership;
   if (status === 'pending_payment') return ['activate', 'cancel', 'expire'];
   if (status === 'active') return ['pause', 'cancel'];
   if (status === 'paused') return ['resume', 'cancel'];
-  if (status === 'cancelled') return ['expire'];
+  // The database refuses Expire before the last day (F1.09), so the button waits for it.
+  if (status === 'cancelled') return canExpireMembership(membership) ? ['expire'] : [];
   return [];
 }
 
@@ -291,13 +294,14 @@ const MembershipManagementPanel = () => {
                       {' · CHF '}
                       {membership.monthly_price_amount}
                       {membership.cancellation_effective_on ? ` · through ${membership.cancellation_effective_on}` : ''}
+                      {membership.status === 'cancelled' ? ' · no place taken' : ''}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {!membership.group_id && ['pending_payment', 'active', 'paused'].includes(membership.status)
                       ? groupSelect(membership.id)
                       : null}
-                    {actionsFor(membership.status).map((action) => (
+                    {actionsFor(membership).map((action) => (
                       <Button key={action} type="button" variant="outline" disabled={saving} onClick={() => runAction(membership, action)}>
                         {ACTION_LABELS[action]}
                       </Button>

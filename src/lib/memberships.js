@@ -37,6 +37,7 @@ const MESSAGES = {
   inactiveGroup: 'That group is not active.',
   inactiveClient: 'That client is not active.',
   transition: 'That membership change is not allowed.',
+  expireTooEarly: 'A cancelled membership can be expired only after its last day. It no longer takes a place in the group.',
   denied: 'You cannot change this membership.',
   price: 'Enter a monthly price greater than zero.',
   fields: 'Choose a client and a group.',
@@ -54,6 +55,7 @@ export function mapMembershipError(error) {
   if (detail.includes('memberships use adult groups')) return new Error(MESSAGES.kidsGroup);
   if (detail.includes('group is inactive')) return new Error(MESSAGES.inactiveGroup);
   if (detail.includes('client is inactive')) return new Error(MESSAGES.inactiveClient);
+  if (detail.includes('cannot expire before the effective date')) return new Error(MESSAGES.expireTooEarly);
   if (detail.includes('transition is not allowed') || detail.includes('cannot expire')) {
     return new Error(MESSAGES.transition);
   }
@@ -143,6 +145,19 @@ export function resumeMembership(membershipId) {
 
 export function cancelMembership(membershipId) {
   return setStatus(membershipId, 'cancelled');
+}
+
+/** Today in Zurich as YYYY-MM-DD, the date the database uses for membership rules. */
+export function zurichToday(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(now);
+}
+
+/** Same rule as the database: pending can expire; cancelled only after its last day. */
+export function canExpireMembership(membership, today = zurichToday()) {
+  if (membership?.status === 'pending_payment') return true;
+  if (membership?.status !== 'cancelled') return false;
+  const end = membership.cancellation_effective_on;
+  return Boolean(end) && String(end).slice(0, 10) <= today;
 }
 
 export function expireMembership(membershipId) {
