@@ -3,6 +3,7 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import FrontendSwitcher from '@/components/layout/FrontendSwitcher';
+import NewGate from '@/pages/new-frontend/NewGate';
 
 import HomePage from '@/pages/HomePage';
 import NewLayout from '@/pages/new-frontend/NewLayout';
@@ -71,7 +72,7 @@ function App() {
           <Route path="/" element={<AppLayout />}>
 
             <Route index element={<HomePage />} />
-            <Route path="new" element={<NewLayout />}>
+            <Route path="new" element={<NewGate><NewLayout /></NewGate>}>
               <Route index element={<NewHomePage />} />
               <Route path="kids" element={<NewKidsPage />} />
               <Route path="kids/register" element={<NewProtectedRoute><NewKidsRegisterPage /></NewProtectedRoute>} />
