@@ -549,7 +549,10 @@ html.nf-overlay body::-webkit-scrollbar {
 .nf-legal-copy h3 { margin: 16px 0 6px; font-size: 16px; }
 .nf-legal-copy p,
 .nf-legal-copy li { line-height: 1.6; }
-.nf-legal-copy ul { padding-left: 18px; }
+.nf-legal-copy ul { padding-left: 20px; list-style: disc; }
+.nf-legal-copy ol { padding-left: 22px; list-style: decimal; }
+.nf-legal-copy li { margin: 4px 0; }
+.nf-legal-copy li > ul { margin-top: 4px; list-style: circle; }
 .nf-account { position: relative; }
 .nf-account-menu {
   position: absolute;

@@ -144,11 +144,12 @@ const EN = {
           'You receive an **invoice on the 1st of every month**. Pay it by bank transfer using the QR code on the invoice.',
           "If the invoice is still unpaid on the 1st of the next month, a **fee of 10%** of that month's price is added, and no new month starts.",
           '**Leaving:** cancel by the **20th** and you do not pay the next month. After the 20th, the next month is still charged and your place lasts until the end of it.',
+          '**Holidays:** Aargau public holidays and academy holidays are **not charged**. They are taken off that month’s invoice.',
         ],
       },
       {
         title: 'Missing a session',
-        text: ['Cancel at least **48 hours** before the session and you can make it up within **2 months**, in a group of your level. Later cancellations and no-shows are not made up. Cancelling one session never cancels your membership.'],
+        text: ['Cancel at least **48 hours** before the session and you can make it up within **2 months**, in a group of your level, or use it for a **private lesson** by paying only the difference. Later cancellations and no-shows are made up only with a **medical certificate**. Cancelling one session never cancels your membership.'],
       },
       {
         title: 'Your level',
@@ -308,11 +309,12 @@ const ES = {
           'Recibes una **factura el día 1 de cada mes**. Se paga por transferencia con el código QR de la factura.',
           'Si la factura sigue sin pagar el día 1 del mes siguiente, se añade un **recargo del 10 %** del precio de ese mes, y no empieza un mes nuevo.',
           '**Darse de baja:** si cancelas hasta el **día 20**, no pagas el mes siguiente. Después del día 20, el mes siguiente se cobra y tu plaza dura hasta que termine.',
+          '**Festivos:** los festivos de Argovia y las vacaciones de la academia **no se cobran**. Se descuentan de la factura de ese mes.',
         ],
       },
       {
         title: 'Si faltas a una sesión',
-        text: ['Cancela al menos **48 horas** antes y podrás recuperarla en los **2 meses** siguientes, en un grupo de tu nivel. Las cancelaciones más tardías y las ausencias no se recuperan. Cancelar una sesión nunca cancela tu membresía.'],
+        text: ['Cancela al menos **48 horas** antes y podrás recuperarla en los **2 meses** siguientes, en un grupo de tu nivel, o usarla para una **clase privada** pagando solo la diferencia. Las cancelaciones más tardías y las ausencias solo se recuperan con **certificado médico**. Cancelar una sesión nunca cancela tu membresía.'],
       },
       {
         title: 'Tu nivel',
@@ -472,11 +474,12 @@ const DE = {
           'Sie erhalten **am 1. jedes Monats eine Rechnung**. Bezahlen Sie sie per Banküberweisung mit dem QR-Code auf der Rechnung.',
           'Ist die Rechnung am 1. des Folgemonats noch offen, wird eine **Gebühr von 10 %** des Monatspreises verrechnet, und es beginnt kein neuer Monat.',
           '**Kündigung:** Kündigen Sie bis zum **20.**, bezahlen Sie den nächsten Monat nicht. Nach dem 20. wird der nächste Monat noch verrechnet, und Ihr Platz bleibt bis zu dessen Ende.',
+          '**Feiertage:** Aargauer Feiertage und Ferientage der Academy werden **nicht verrechnet**. Sie werden von der Rechnung des Monats abgezogen.',
         ],
       },
       {
         title: 'Wenn Sie eine Lektion verpassen',
-        text: ['Sagen Sie mindestens **48 Stunden** vorher ab, und Sie können die Lektion innerhalb von **2 Monaten** in einer Gruppe Ihres Niveaus nachholen. Spätere Absagen und Nichterscheinen werden nicht nachgeholt. Eine abgesagte Lektion kündigt nie Ihre Mitgliedschaft.'],
+        text: ['Sagen Sie mindestens **48 Stunden** vorher ab, und Sie können die Lektion innerhalb von **2 Monaten** in einer Gruppe Ihres Niveaus nachholen oder für eine **Privatlektion** nutzen und nur die Differenz bezahlen. Spätere Absagen und Nichterscheinen werden nur mit **Arztzeugnis** nachgeholt. Eine abgesagte Lektion kündigt nie Ihre Mitgliedschaft.'],
       },
       {
         title: 'Ihr Niveau',
@@ -636,11 +639,12 @@ const FR = {
           'Vous recevez une **facture le 1er de chaque mois**. Payez-la par virement bancaire avec le code QR de la facture.',
           'Si la facture n’est toujours pas payée le 1er du mois suivant, des **frais de 10 %** du prix de ce mois s’ajoutent, et aucun nouveau mois ne commence.',
           '**Résiliation :** résiliez au plus tard le **20** et vous ne payez pas le mois suivant. Après le 20, le mois suivant est encore facturé et votre place dure jusqu’à sa fin.',
+          '**Jours fériés :** les jours fériés d’Argovie et les vacances de l’académie **ne sont pas facturés**. Ils sont déduits de la facture du mois.',
         ],
       },
       {
         title: 'Si vous manquez une séance',
-        text: ['Annulez au moins **48 heures** à l’avance et vous pourrez la rattraper dans les **2 mois**, dans un groupe de votre niveau. Les annulations plus tardives et les absences ne sont pas rattrapées. Annuler une séance ne résilie jamais votre abonnement.'],
+        text: ['Annulez au moins **48 heures** à l’avance et vous pourrez la rattraper dans les **2 mois**, dans un groupe de votre niveau, ou l’utiliser pour un **cours privé** en payant seulement la différence. Les annulations plus tardives et les absences ne sont rattrapées qu’avec un **certificat médical**. Annuler une séance ne résilie jamais votre abonnement.'],
       },
       {
         title: 'Votre niveau',
@@ -800,11 +804,12 @@ const IT = {
           'Ricevi una **fattura il 1° di ogni mese**. Pagala con bonifico bancario usando il codice QR della fattura.',
           'Se la fattura non è ancora pagata il 1° del mese successivo, si aggiunge una **penale del 10 %** del prezzo di quel mese, e non inizia un nuovo mese.',
           '**Disdetta:** se disdici entro il **20**, non paghi il mese successivo. Dopo il 20, il mese successivo viene comunque fatturato e il tuo posto dura fino alla sua fine.',
+          '**Festivi:** i giorni festivi dell’Argovia e le vacanze dell’accademia **non si pagano**. Vengono tolti dalla fattura del mese.',
         ],
       },
       {
         title: 'Se perdi una lezione',
-        text: ['Annulla almeno **48 ore** prima e potrai recuperarla entro **2 mesi**, in un gruppo del tuo livello. Le cancellazioni più tardive e le assenze non si recuperano. Annullare una lezione non disdice mai il tuo abbonamento.'],
+        text: ['Annulla almeno **48 ore** prima e potrai recuperarla entro **2 mesi**, in un gruppo del tuo livello, oppure usarla per una **lezione privata** pagando solo la differenza. Le cancellazioni più tardive e le assenze si recuperano solo con un **certificato medico**. Annullare una lezione non disdice mai il tuo abbonamento.'],
       },
       {
         title: 'Il tuo livello',
