@@ -22,13 +22,18 @@ Use a test parent account and test children; afterwards cancel test enrolments i
 | # | Who | Steps | Expected |
 |---|---|---|---|
 | 1 | Admin | Kids tab → open the seeded "Spring 2027" | 20 / 22 / 22 / 20 / 19 sessions Mon–Fri; holidays and school-free days listed |
-| 2 | Admin | Create two Kids groups (60 min Monday, 90 min Wednesday) | listed; not visible in adult memberships |
+| 2 | Admin | Groups tab (feature 014) → check or create Kids groups (60 min Monday, 90 min Wednesday) | listed under Kids; not offered in adult memberships |
 | 3 | Parent | Website in German → `/new/kids` → Register → one child Padel School + "Add a sibling" Competition Team → submit | Padel School cannot pick 90 min; German PDF arrives to the academy inbox and the parent |
 | 4 | Parent | Next → Spring 2027, first week → confirm | 5 % sibling discount shown; profile shows both "Waiting for group" |
 | 5 | Admin | Registrations → Download spreadsheet | opens in Excel, both children, umlauts correct; PDF downloadable |
 | 6 | Admin | Assign Monday group to child 1, Wednesday group to child 2 | parent receives days, times and invoices; child 1 has 20 sessions, child 2 has 22 |
 | 7 | Parent | Repeat 3 in Italian with a different billing address | Italian form and PDF; invoice addressed to the billing address |
-| 8 | Admin | Mark one invoice paid in Bexio, wait for the payment check | Active on profile and in Admin |
+| 8 | Admin | Mark one invoice paid in Bexio, wait for the payment check | Active on profile and in Admin; the parent can open both invoices from the profile |
 | 9 | — | Leave the other invoice unpaid (or test with a shortened setting on the test project) | day 20 one reminder; day 30 one late-fee invoice; nothing after |
 | 10 | Parent | Profile → "Continues next semester" off | Admin sees it; no cancel button for the current semester |
 | 11 | Anyone | Current website (`/`) | no Kids purchase anywhere |
+
+## Before the preview works
+
+- Needs feature 014 (`0029_f108_group_management`) applied first, then `0030`, then `0031`, each with its own yes.
+- Edge Functions to deploy (each with its own yes): `kids-submit-registration`, `kids-admin`, `kids-collection-run` (verify_jwt off), and redeploy `bexio-reconcile` and `billing-invoice-document` after `0031`.

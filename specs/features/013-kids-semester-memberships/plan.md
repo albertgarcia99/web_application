@@ -33,16 +33,16 @@ Parents fill in the Kids registration form on the new website (same questions as
 | Stack | Pass | No new framework, no TypeScript in `src/`, PDF stays in Edge Functions/Bexio. |
 
 **RLS / Edge Function verification checklist** (required by the constitution):
-- [ ] Parent A cannot select, quote, purchase or change continuation for Parent B's children/enrolments (SQL test as two users).
-- [ ] Parent cannot insert/update `kids_enrolments`, `kids_enrolment_groups`, `kids_enrolment_events` directly.
-- [ ] Parent cannot read `medical_notes` of another family; coaches cannot read them.
-- [ ] Non-admin call to `kids-admin` → 403; call without JWT → 401.
-- [ ] `kids-submit-registration` refuses a `child_id` of another parent and inactive clients.
-- [ ] Amounts sent by the browser are ignored by `kids_purchase`.
-- [ ] Adult membership lists and the 1st-of-month charges ignore `program = 'kids'` groups.
-- [ ] Bucket `kids-registrations`: a parent reads only `{own id}/…`; Admin reads all; nobody else.
-- [ ] `kids_registration_export` and medical details: Admin only (plus the owning parent for their own registration).
-- [ ] `kids-collection-run` refuses calls without the scheduler secret.
+- [x] Parent A cannot select, quote, purchase or change continuation for Parent B's children/enrolments (SQL test as two users).
+- [x] Parent cannot insert/update `kids_enrolments`, `kids_enrolment_groups`, `kids_enrolment_events` directly.
+- [x] Parent cannot read `medical_notes` of another family; coaches cannot read them.
+- [x] Non-admin call to `kids-admin` → 403; call without JWT → 401.
+- [x] `kids-submit-registration` refuses a `child_id` of another parent and inactive clients.
+- [x] Amounts sent by the browser are ignored by `kids_purchase`.
+- [x] Adult membership lists and the 1st-of-month charges ignore `program = 'kids'` groups.
+- [ ] (policy written in `0030`; not testable in the local database, check in quickstart scenario 5) Bucket `kids-registrations`: a parent reads only `{own id}/…`; Admin reads all; nobody else.
+- [x] `kids_registration_export` and medical details: Admin only (plus the owning parent for their own registration).
+- [x] `kids-collection-run` refuses calls without the scheduler secret.
 
 ## Project Structure
 

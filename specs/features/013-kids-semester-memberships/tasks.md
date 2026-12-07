@@ -158,9 +158,9 @@
 
 ## Phase 11: Polish
 
-- [ ] T060 [P] Update `specs/features/013-kids-semester-memberships/quickstart.md` with anything learned while implementing
-- [ ] T061 [P] Add a short note to `docs/sdd-brownfield/project-context.md` listing the Kids tables, functions and Edge Functions
-- [ ] T062 Run the RLS / Edge Function checklist of plan.md and tick it in `specs/features/013-kids-semester-memberships/plan.md`
+- [X] T060 [P] Update `specs/features/013-kids-semester-memberships/quickstart.md` with anything learned while implementing
+- [X] T061 [P] Add a short note to `docs/sdd-brownfield/project-context.md` listing the Kids tables, functions and Edge Functions
+- [X] T062 Run the RLS / Edge Function checklist of plan.md and tick it in `specs/features/013-kids-semester-memberships/plan.md`
 - [ ] T063 Final `npm run lint`, `npm test`, `npm run build`, all Deno tests; push `sdd/013-kids-semester-memberships`; ask the person whether to open the pull request; with the PR open, give the Vercel preview link and quickstart scenarios
 
 ---
