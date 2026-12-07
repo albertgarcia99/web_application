@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { TOURNAMENTS_ENABLED } from '@/lib/featureFlags';
 import LanguageFlag from './LanguageFlag';
+import NewLogo from './NewLogo';
 import { LANGUAGES } from './newContent';
 import { NewLanguageProvider, useNewLanguage } from './newLanguage';
 import './new-shell.css';
@@ -125,18 +126,37 @@ const AccountLinks = ({ onNavigate, className }) => {
   );
 };
 
+const THEME_KEY = 'agc-new-theme';
+
+const readTheme = () => {
+  try {
+    return window.localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+};
+
 const NewLayoutShell = () => {
   const { pathname } = useLocation();
   const { user, loading } = useAuth();
   const { code, setCode, t } = useNewLanguage();
   const isHome = pathname === '/new';
-  const [themeIcon, setThemeIcon] = useState('sun');
+  const [theme, setTheme] = useState(readTheme);
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try {
+      window.localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Private mode: the choice lasts for this visit only.
+    }
+  };
   const language = LANGUAGES.find((lang) => lang.code === code) || LANGUAGES[0];
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
 
   return (
-    <div className={`nf ${isHome ? 'nf-home' : 'nf-inner'} flex flex-col flex-grow`}>
+    <div className={`nf ${isHome ? 'nf-home' : 'nf-inner'} flex flex-col flex-grow`} data-theme={theme}>
       <Helmet>
         <title>AGC Padel Academy — New</title>
         <meta name="description" content="AGC Padel Academy new frontend concept." />
@@ -145,8 +165,8 @@ const NewLayoutShell = () => {
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </Helmet>
       <nav className="nf-nav" aria-label="New frontend">
-        <Link to="/new" className="nf-brand" onClick={() => setOpen(false)}>
-          AGC<small>PADEL ACADEMY</small>
+        <Link to="/new" className="nf-brand" onClick={() => setOpen(false)} aria-label={`AGC Padel Academy — ${t.nav.home}`}>
+          <NewLogo className="nf-logo" title="AGC Padel Academy" />
         </Link>
         <div className="nf-links">
           {NAV.map((item) => (
@@ -193,11 +213,12 @@ const NewLayoutShell = () => {
             variant="ghost"
             size="icon"
             className="nf-icon-btn group h-10 w-10 hover:bg-white/10"
-            aria-label={themeIcon === 'sun' ? 'Sun' : 'Moon'}
-            onClick={() => setThemeIcon((current) => (current === 'sun' ? 'moon' : 'sun'))}
+            aria-label={theme === 'dark' ? t.nav.themeToLight : t.nav.themeToDark}
+            aria-pressed={theme === 'light'}
+            onClick={toggleTheme}
           >
             <span className="inline-flex origin-center transition-transform duration-200 group-hover:scale-110 group-active:scale-95">
-              {themeIcon === 'sun' ? (
+              {theme === 'dark' ? (
                 <Sun key="sun" className="h-4 w-4 animate-in fade-in duration-200" />
               ) : (
                 <Moon key="moon" className="h-4 w-4 animate-in fade-in duration-200" />

@@ -653,3 +653,68 @@ html.nf-overlay body::-webkit-scrollbar {
 }
 .nf-info-grid + .nf-block { margin-top: 72px; }
 .nf-trip-included { margin-top: 16px; }
+
+/* Top bar and footer themes (the sun/moon button beside the language) */
+.nf {
+  --nf-bar-bg: rgba(31, 49, 37, 0.92);
+  --nf-bar-text: #ffffff;
+  --nf-bar-line: rgba(255, 255, 255, 0.16);
+  --nf-bar-hover: rgba(255, 255, 255, 0.1);
+  --nf-foot-bg: #1f3125;
+  --nf-foot-head: #ffffff;
+  --nf-foot-text: #c8d5c9;
+  --nf-foot-line: rgba(255, 255, 255, 0.19);
+}
+.nf[data-theme="light"] {
+  --nf-bar-bg: rgba(255, 255, 255, 0.94);
+  --nf-bar-text: #1f3125;
+  --nf-bar-line: #dce4d3;
+  --nf-bar-hover: rgba(37, 53, 41, 0.07);
+  --nf-foot-bg: #eef2e6;
+  --nf-foot-head: #1f3125;
+  --nf-foot-text: #4f5b4d;
+  --nf-foot-line: #cfd9c4;
+}
+.nf .nf-nav {
+  background: var(--nf-bar-bg);
+  border-color: var(--nf-bar-line);
+  color: var(--nf-bar-text);
+  transition: background 0.25s, color 0.25s;
+}
+.nf[data-theme="light"] .nf-nav { box-shadow: 0 10px 30px rgba(31, 49, 37, 0.1); }
+.nf .nf-links a { color: var(--nf-bar-text); }
+.nf .nf-icon-btn {
+  border-color: var(--nf-bar-line);
+  color: var(--nf-bar-text);
+}
+.nf .nf-icon-btn:hover {
+  background: var(--nf-bar-hover);
+  color: var(--nf-bar-text);
+}
+.nf .nf-mobile {
+  background: var(--nf-bar-bg);
+  color: var(--nf-bar-text);
+  border: 1px solid var(--nf-bar-line);
+}
+.nf .nf-mobile .nf-text-btn,
+.nf .nf-mobile .nf-account-hello { color: var(--nf-bar-text); }
+.nf .nf-foot { background: var(--nf-foot-bg); color: var(--nf-foot-head); }
+.nf .nf-foot p,
+.nf .nf-foot a,
+.nf .nf-legal { color: var(--nf-foot-text); }
+.nf .nf-legal { border-top-color: var(--nf-foot-line); }
+
+/* Logo and a larger, airier menu */
+.nf .nf-brand { display: inline-flex; align-items: center; color: var(--nf-neon); }
+.nf .nf-logo { height: 44px; width: auto; display: block; }
+.nf .nf-links {
+  gap: 26px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.nf .nf-links a { padding: 6px 2px; }
+.nf .nf-mobile a { font-size: 16px; letter-spacing: 0.04em; font-weight: 700; }
+@media (max-width: 580px) {
+  .nf .nf-logo { height: 36px; }
+}
