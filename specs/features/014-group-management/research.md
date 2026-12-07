@@ -44,3 +44,5 @@
 ## R-09 Adult memberships only see adult groups
 
 - **Decision**: the Membership "Assign group" / "New membership" choices list `program = 'adults'` only; `guard_membership_create` is not rewritten, but the capacity trigger also refuses a kids group for a Membership (Memberships are F1.09 adult places).
+
+- **T001 check (2026-12-07)**: production history ends at `0028`; `origin/main` ends at `0028`; 013 renumbered to `0030_f118_kids_semesters` / `0031_f118_kids_billing` and dropped its `program` section (commit `01b92b2` on `sdd/013-kids-semester-memberships`). 013 relies on: `location_id` defaulting to Villmergen, the trigger building `name`, `coalesce(label, '')` in the slot index, and `group_places_taken(uuid)` to replace later.
