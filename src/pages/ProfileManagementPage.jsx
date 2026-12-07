@@ -14,7 +14,7 @@ import { cancelMyMembership, fetchMyMemberships, MEMBERSHIP_STATUS_LABELS, NO_GR
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-function MyMembershipSection({ userId }) {
+export function MyMembershipSection({ userId }) {
   const { toast } = useToast();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -6,21 +6,20 @@ import { isCoachAssignmentAvailable } from '@/lib/coachAssignments';
 import IntegrationsPanel from '@/components/admin/IntegrationsPanel';
 import ClientManagementPanel from '@/components/admin/ClientManagementPanel';
 import CampManagementPanel from '@/components/admin/CampManagementPanel';
+import MembershipManagementPanel from '@/components/admin/MembershipManagementPanel';
+import GroupManagementPanel from '@/components/admin/GroupManagementPanel';
 import MembershipCollectionsPanel from '@/components/admin/MembershipCollectionsPanel';
-import { isCollectionDataAvailable } from '@/lib/membershipCollection';
+import KidsAdminPanel from '@/components/admin/KidsAdminPanel';
 import NewMasthead from './NewMasthead';
 
+// Same tabs and panels as src/pages/AdminDashboardPage.jsx, in the new layout.
 const NewAdminPage = () => {
   const [coachAssignmentReady, setCoachAssignmentReady] = useState(false);
-  const [collectionsReady, setCollectionsReady] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     isCoachAssignmentAvailable().then((ready) => {
       if (!cancelled) setCoachAssignmentReady(ready);
-    });
-    isCollectionDataAvailable().then((ready) => {
-      if (!cancelled) setCollectionsReady(ready);
     });
     return () => {
       cancelled = true;
@@ -32,20 +31,26 @@ const NewAdminPage = () => {
       <Helmet>
         <title>Admin Dashboard - Management</title>
       </Helmet>
-      <NewMasthead title="Admin" lead="Clients, camps, collections, coach assignment, and the Bexio accounting integration." />
+      <NewMasthead title="Admin" lead="Clients, memberships, groups, camps, kids, collections, coach assignment and the Bexio accounting integration." />
       <section className="nf-page nf-skin">
-        <Tabs defaultValue="integrations" className="w-full">
-          <TabsList className="nf-filters mb-8">
-            <TabsTrigger value="integrations">Bexio integration</TabsTrigger>
+        <Tabs defaultValue="clients" className="w-full">
+          <TabsList className="nf-filters mb-8 flex-wrap h-auto">
             <TabsTrigger value="clients">Client management</TabsTrigger>
+            <TabsTrigger value="memberships">Memberships</TabsTrigger>
+            <TabsTrigger value="groups">Groups</TabsTrigger>
             <TabsTrigger value="camps">Camps</TabsTrigger>
-            {collectionsReady && <TabsTrigger value="collections">Collections</TabsTrigger>}
+            <TabsTrigger value="kids">Kids</TabsTrigger>
+            <TabsTrigger value="collections">Collections</TabsTrigger>
+            <TabsTrigger value="integrations">Bexio integration</TabsTrigger>
             {coachAssignmentReady && <TabsTrigger value="coach-assignment">Coach assignment</TabsTrigger>}
           </TabsList>
-          <TabsContent value="integrations"><IntegrationsPanel /></TabsContent>
           <TabsContent value="clients"><ClientManagementPanel /></TabsContent>
+          <TabsContent value="memberships"><MembershipManagementPanel /></TabsContent>
+          <TabsContent value="groups"><GroupManagementPanel /></TabsContent>
           <TabsContent value="camps"><CampManagementPanel /></TabsContent>
-          {collectionsReady && <TabsContent value="collections"><MembershipCollectionsPanel /></TabsContent>}
+          <TabsContent value="kids"><KidsAdminPanel /></TabsContent>
+          <TabsContent value="collections"><MembershipCollectionsPanel /></TabsContent>
+          <TabsContent value="integrations"><IntegrationsPanel /></TabsContent>
           {coachAssignmentReady && <TabsContent value="coach-assignment"><CoachAssignmentPanel /></TabsContent>}
         </Tabs>
       </section>

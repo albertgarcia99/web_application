@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { kidsUi } from '@/components/kids/kidsCopy';
 import {
   CAMP_FULL_LABEL,
   campFlyerSignedUrl,
@@ -58,7 +59,7 @@ const CampPhoto = ({ camp }) => {
 };
 
 const NewKidsPage = () => {
-  const { t } = useNewLanguage();
+  const { code, t } = useNewLanguage();
   const [camps, setCamps] = useState([]);
   const [error, setError] = useState('');
   const [typeFilter, setTypeFilter] = useState(null);
@@ -83,6 +84,7 @@ const NewKidsPage = () => {
       </Helmet>
       <NewMasthead title={t.kids.title} lead={t.kids.lead} />
       <div className="nf-page">
+        <p><Link to="/new/kids/register" className="nf-pill">{kidsUi(code).profile.register}</Link></p>
         <div className="nf-info-grid">
           {t.kids.sections.map((section) => (
             <NewInfoSection key={section.title} section={section} />

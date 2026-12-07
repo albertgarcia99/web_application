@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { useToast } from '@/components/ui/use-toast';
 import { useProfile } from '@/hooks/useProfile';
 import { profileToFormData } from '@/lib/profileService';
+import KidsEnrolmentsSection from '@/components/kids/KidsEnrolmentsSection';
+import { MyMembershipSection } from '@/pages/ProfileManagementPage';
+import { useNewLanguage } from './newLanguage';
 import NewMasthead from './NewMasthead';
 import NewProfileFields from './NewProfileFields';
 
@@ -27,6 +31,8 @@ const NewProfilePage = () => {
   const { profile, isActive, loading, error, saveProfile } = useProfile();
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const { code } = useNewLanguage();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (profile) setForm(profileToFormData(profile, user));
@@ -73,6 +79,10 @@ const NewProfilePage = () => {
             </button>
           </fieldset>
         </form>
+        <div className="nf-skin">
+          {user?.id ? <MyMembershipSection userId={user.id} /> : null}
+          <KidsEnrolmentsSection language={code} onRegister={() => navigate('/new/kids/register')} />
+        </div>
       </section>
     </>
   );
