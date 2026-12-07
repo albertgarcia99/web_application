@@ -8,10 +8,12 @@ export function safeNewPath(value, fallback = '/new') {
   return value;
 }
 
+// Email links use the addresses Supabase already accepts (/auth/callback and
+// /reset-password); the router sends them on to the /new pages with ?query and #hash.
 export function newAuthCallbackUrl() {
-  return `${window.location.origin}${NEW_AUTH_CALLBACK_PATH}`;
+  return `${window.location.origin}/auth/callback`;
 }
 
 export function newResetUrl() {
-  return `${window.location.origin}${NEW_RESET_PATH}`;
+  return `${window.location.origin}/reset-password`;
 }
