@@ -5,7 +5,7 @@ import {
   handleCollectionRun,
   type CollectionRunDeps,
   type SubmittedCollectionRow,
-} from './index.ts';
+} from './handler.ts';
 
 const CHARGE: ChargeIntentSource = {
   id: 'charge-month',
@@ -175,7 +175,7 @@ Deno.test('a configured channel submits once and ignores a stale collection snap
 // User Story 6 (2026-12-06): invoice email, reminder on the 20th, Admin list.
 // ---------------------------------------------------------------------------
 
-import { runNoticeSteps, type NoticeClaim, type NoticeDeps, type NoticeKind } from './index.ts';
+import { runNoticeSteps, type NoticeClaim, type NoticeDeps, type NoticeKind } from './handler.ts';
 
 const NOTICES_FROM = '2026-12-01T00:00:00Z';
 const BEFORE_20TH = new Date('2026-12-10T09:00:00Z');

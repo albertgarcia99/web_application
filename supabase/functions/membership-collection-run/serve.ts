@@ -35,7 +35,7 @@ import {
   recordUnpaidDigest,
   schedulerAuthorized,
 } from '../_shared/billing/membership-store.ts';
-import { handleCollectionRun } from './index.ts';
+import { handleCollectionRun } from './handler.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
