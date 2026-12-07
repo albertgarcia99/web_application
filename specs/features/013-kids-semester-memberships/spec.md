@@ -288,7 +288,7 @@ Before a semester opens, the Admin creates it with its start date, end date and 
 ## Dependencies
 
 - **New website on `main`.** `/new` is on branch `sdd/new-frontend-content` and is not on `main`. For parents to buy in January 2027, the new website must be merged to `main` (or this feature must be built on top of it). The plan must state the order. > TODO: decide in the plan.
-- **Feature 012 (adult automatic membership, PR #4).** Not merged yet; its migration `0028` is already applied in production. This feature does not depend on it, but both touch the payment check that activates something on a paid invoice; the plan must avoid conflicts. New migrations of this feature start after `0028`.
+- **Feature 012 (adult automatic membership, PR #4).** Merged into `main` on 2026-12-07; its migration `0028` is applied in production. This feature does not depend on it, but both touch the payment check that activates something on a paid invoice; the plan must avoid conflicts. New migrations of this feature start after `0028`.
 - **Spring 2027 calendar.** Someone at the academy must give the dates without training for spring 2027 (Villmergen school holidays and public holidays) before the semester is opened for sale.
 - **Bexio.** Uses the existing invoice integration; no new payment provider.
 
