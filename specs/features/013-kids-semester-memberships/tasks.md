@@ -126,9 +126,9 @@
 **Goal**: one profile with adult membership and each child's Kids enrolments.
 **Independent test**: parent with adult membership + two children sees all three.
 
-- [ ] T048 [P] [US4] Add `listMyKidsEnrolments()` and `myRegistrationPdf(registrationId)` to `src/lib/kids.js` with tests
-- [ ] T049 [US4] Create `src/components/kids/KidsEnrolmentsSection.jsx` per contracts/ui.md (cards per child: semester, programme, product, start week, status, groups with weekday and time, sessions, total, invoice link via existing invoice dialog, registration PDF, reminder/late-fee notes; "Registered — choose start week" resumes `KidsRegisterFlow` at step 2)
-- [ ] T050 [US4] Run lint and tests; commit "US4 Kids: hijos en el perfil"
+- [X] T048 [P] [US4] Add `listMyKidsEnrolments()` and `myRegistrationPdf(registrationId)` to `src/lib/kids.js` with tests
+- [X] T049 [US4] Create `src/components/kids/KidsEnrolmentsSection.jsx` per contracts/ui.md (cards per child: semester, programme, product, start week, status, groups with weekday and time, sessions, total, invoice link via existing invoice dialog, registration PDF, reminder/late-fee notes; "Registered — choose start week" resumes `KidsRegisterFlow` at step 2)
+- [X] T050 [US4] Run lint and tests; commit "US4 Kids: hijos en el perfil"
 
 ---
 
@@ -138,8 +138,8 @@
 **Independent test**: switch off → Admin sees "not continuing"; no cancel button.
 
 - [X] T051 [US5] Add RPC `kids_set_continuation` to the not-yet-applied migration (`0029` or `0030`) with assertions in the matching `tests/sql/` file (own enrolment only; events `not_continuing` / `continuing`)
-- [ ] T052 [US5] Add the switch, the "cannot cancel" explanation and "Enrol for <next semester>" to `src/components/kids/KidsEnrolmentsSection.jsx`; show the flag in the Admin Enrolments sub-tab
-- [ ] T053 [US5] Run lint and tests; commit "US5 Kids: no continuar el semestre siguiente"
+- [X] T052 [US5] Add the switch, the "cannot cancel" explanation and "Enrol for <next semester>" to `src/components/kids/KidsEnrolmentsSection.jsx`; show the flag in the Admin Enrolments sub-tab
+- [X] T053 [US5] Run lint and tests; commit "US5 Kids: no continuar el semestre siguiente"
 
 ---
 
@@ -203,3 +203,4 @@ T023 src/lib/kids.js rules   T024 kidsCopy.js texts
 - 2026-12-07 T034/T035: `0030` and its assertions pass in PGlite (with stubs for bookings, camps, memberships, billing operations/events, notifications_log, `cron`, `billing_get_secret`), also when the migration runs twice. `billing_events` has no subject check in any migration, so there is none to extend. `kids_collection_due` also lists `invoice` (days assigned, invoice missing) and `activate` (paid invoice, enrolment not yet active) so the daily job retries from the state itself and does not depend on `billing_operations` rows.
 - 2026-12-07 T038: `bexio-reconcile` reads `kids_enrolment_id` from `billing_documents`/`billing_operations`, so it must be redeployed only after `0030` is applied. Without the Kids wiring a pending Kids operation stays pending (it is not marked failed).
 - 2026-12-07 T040/T041: invoice emails with a PDF go through Resend, as camp and lesson invoice emails do. `kids-collection-run` must be deployed with verify_jwt off, like `bexio-reconcile`.
+- 2026-12-07 T048–T053: US4 and US5 share `KidsEnrolmentsSection.jsx`, so they are one commit. The parent opens Kids invoices through `billing-invoice-document` with a new `kids_document_id` subject (owner of the enrolment or Admin); that function has to be redeployed after `0030`, with its own yes.

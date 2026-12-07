@@ -285,7 +285,10 @@ export async function listMyKidsEnrolments() {
   if (!user) return [];
   const { data, error } = await supabase
     .from('kids_enrolments')
-    .select(ENROLMENT_SELECT)
+    .select(`${ENROLMENT_SELECT},
+      registration:kids_registrations ( id, pdf_path ),
+      invoice:billing_documents!kids_enrolments_invoice_document_id_fkey ( id, document_nr, status ),
+      late_fee:billing_documents!kids_enrolments_late_fee_document_id_fkey ( id, document_nr, status )`)
     .eq('parent_id', user.id)
     .order('created_at', { ascending: false });
   if (error) throw mapKidsError(error);
@@ -308,6 +311,29 @@ export async function myRegistrationPdf(pdfPath) {
   const { data, error } = await supabase.storage.from(KIDS_REGISTRATIONS_BUCKET).createSignedUrl(pdfPath, 600);
   if (error) throw mapKidsError(error);
   return data?.signedUrl;
+}
+
+/** Kids semester or late-fee invoice PDF as a blob URL (billing-invoice-document, owner or admin). */
+export async function fetchKidsInvoicePdf(documentId) {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.access_token) throw new KidsError('unauthenticated', 'You must be signed in.');
+  const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/billing-invoice-document`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${session.access_token}`,
+      apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ kids_document_id: documentId }),
+  });
+  if (!res.ok) throw new KidsError('invoice_unavailable', `Invoice document request failed (${res.status})`);
+  return URL.createObjectURL(await res.blob());
+}
+
+/** The open semester a child can be enrolled in next (none if already enrolled there). */
+export function nextSemesterFor(childId, enrolments = [], openSemesters = []) {
+  const taken = new Set(enrolments.filter((e) => e.child_id === childId && e.status !== 'cancelled').map((e) => e.semester_id));
+  return openSemesters.find((s) => !taken.has(s.id)) ?? null;
 }
 
 /** 'ended' is derived: active and the semester is over. */

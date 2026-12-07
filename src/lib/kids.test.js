@@ -37,6 +37,10 @@ import {
   groupDuration,
   isProductAllowed,
   listKidsGroups,
+  listMyKidsEnrolments,
+  myRegistrationPdf,
+  nextSemesterFor,
+  setContinuation,
   mapKidsError,
   programmeAgeMismatch,
   purchase,
@@ -226,5 +230,49 @@ describe('buildKidsCsv', () => {
     expect(line).toContain('Mo Mi');
     expect(line).toContain('padel_school');
     expect(line).toContain('no / nein');
+  });
+});
+
+describe('parent profile (US4/US5)', () => {
+  it('lists only the signed-in parent enrolments with PDF and invoices', async () => {
+    mockSupabase.auth.getUser.mockResolvedValue({ data: { user: { id: 'p1' } } });
+    const chain = makeChain({ data: [{ id: 'e1' }], error: null });
+    mockSupabase.from.mockReturnValue(chain);
+    expect(await listMyKidsEnrolments()).toEqual([{ id: 'e1' }]);
+    expect(chain.eq).toHaveBeenCalledWith('parent_id', 'p1');
+    const select = chain.select.mock.calls[0][0];
+    expect(select).toContain('pdf_path');
+    expect(select).toContain('kids_enrolments_invoice_document_id_fkey');
+    expect(select).toContain('kids_enrolments_late_fee_document_id_fkey');
+    expect(select).not.toContain('club_share');
+  });
+
+  it('returns nothing when signed out', async () => {
+    mockSupabase.auth.getUser.mockResolvedValue({ data: { user: null } });
+    expect(await listMyKidsEnrolments()).toEqual([]);
+    expect(mockSupabase.from).not.toHaveBeenCalled();
+  });
+
+  it('signs the registration PDF for ten minutes', async () => {
+    const createSignedUrl = vi.fn().mockResolvedValue({ data: { signedUrl: 'https://x/y' }, error: null });
+    mockSupabase.storage.from.mockReturnValue({ createSignedUrl });
+    expect(await myRegistrationPdf('p1/r1.pdf')).toBe('https://x/y');
+    expect(mockSupabase.storage.from).toHaveBeenCalledWith('kids-registrations');
+    expect(createSignedUrl).toHaveBeenCalledWith('p1/r1.pdf', 600);
+    await expect(myRegistrationPdf(null)).rejects.toMatchObject({ code: 'pdf_missing' });
+  });
+
+  it('switches continuation through the RPC', async () => {
+    mockSupabase.rpc.mockResolvedValue({ data: null, error: null });
+    await setContinuation('e1', 0);
+    expect(mockSupabase.rpc).toHaveBeenCalledWith('kids_set_continuation', { p_enrolment_id: 'e1', p_continues: false });
+  });
+
+  it('offers the next open semester the child is not enrolled in', () => {
+    const open = [{ id: 's1', name: 'Spring 2027' }, { id: 's2', name: 'Autumn 2027' }];
+    const enrolments = [{ child_id: 'c1', semester_id: 's1', status: 'active' }, { child_id: 'c2', semester_id: 's1', status: 'cancelled' }];
+    expect(nextSemesterFor('c1', enrolments, open)?.id).toBe('s2');
+    expect(nextSemesterFor('c2', enrolments, open)?.id).toBe('s1');
+    expect(nextSemesterFor('c1', enrolments, [open[0]])).toBeNull();
   });
 });

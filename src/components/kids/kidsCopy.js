@@ -229,6 +229,59 @@ const statuses = {
   IT: { waiting_group: 'In attesa di gruppo', waiting_payment: 'In attesa di pagamento', active: 'Attiva', ended: 'Terminata', cancelled: 'Annullata' },
 };
 
+const profile = {
+  EN: {
+    title: 'Kids Academy', empty: 'No Kids enrolment yet.', register: 'Register a child',
+    chooseStartWeek: 'Registered — choose the start week', groups: 'Days and times', notAssigned: 'The academy will assign the days soon.',
+    sessions: 'Sessions', estimated: 'estimated', total: 'Total', invoice: 'Invoice', lateFeeInvoice: 'Late-fee invoice',
+    openInvoice: 'Open invoice', registrationPdf: 'Registration (PDF)', reminderSent: 'Payment reminder sent on', lateFee: 'Late fee',
+    continues: 'Continues next semester',
+    cannotCancel: 'The current semester cannot be cancelled. Switch this off if your child will not continue next semester.',
+    enrolFor: 'Enrol for {semester}', confirmAnswers: 'Are the answers of the registration form still correct? If something changed, fill in a new form.',
+    newForm: 'Fill in a new form', close: 'Close', loadError: 'Could not load the Kids enrolments.',
+  },
+  ES: {
+    title: 'Kids Academy', empty: 'Aún no hay ninguna inscripción Kids.', register: 'Inscribir a un niño o niña',
+    chooseStartWeek: 'Inscrito/a — elige la semana de inicio', groups: 'Días y horario', notAssigned: 'La academia asignará los días pronto.',
+    sessions: 'Clases', estimated: 'estimado', total: 'Total', invoice: 'Factura', lateFeeInvoice: 'Factura del recargo',
+    openInvoice: 'Abrir factura', registrationPdf: 'Inscripción (PDF)', reminderSent: 'Recordatorio de pago enviado el', lateFee: 'Recargo',
+    continues: 'Continúa el próximo semestre',
+    cannotCancel: 'El semestre en curso no se puede anular. Desactívalo si tu hijo o hija no continuará el próximo semestre.',
+    enrolFor: 'Inscribir para {semester}', confirmAnswers: '¿Siguen siendo correctas las respuestas del formulario? Si algo ha cambiado, rellena uno nuevo.',
+    newForm: 'Rellenar un formulario nuevo', close: 'Cerrar', loadError: 'No se pudieron cargar las inscripciones Kids.',
+  },
+  DE: {
+    title: 'Kids Academy', empty: 'Noch keine Kids-Anmeldung.', register: 'Kind anmelden',
+    chooseStartWeek: 'Angemeldet — Startwoche wählen', groups: 'Tage und Zeiten', notAssigned: 'Die Academy teilt die Tage bald zu.',
+    sessions: 'Lektionen', estimated: 'geschätzt', total: 'Total', invoice: 'Rechnung', lateFeeInvoice: 'Rechnung Mahngebühr',
+    openInvoice: 'Rechnung öffnen', registrationPdf: 'Anmeldung (PDF)', reminderSent: 'Zahlungserinnerung gesendet am', lateFee: 'Mahngebühr',
+    continues: 'Macht nächstes Semester weiter',
+    cannotCancel: 'Das laufende Semester kann nicht storniert werden. Schalten Sie dies aus, wenn Ihr Kind nächstes Semester nicht weitermacht.',
+    enrolFor: 'Für {semester} anmelden', confirmAnswers: 'Sind die Angaben im Anmeldeformular noch richtig? Wenn sich etwas geändert hat, füllen Sie ein neues aus.',
+    newForm: 'Neues Formular ausfüllen', close: 'Schliessen', loadError: 'Die Kids-Anmeldungen konnten nicht geladen werden.',
+  },
+  FR: {
+    title: 'Kids Academy', empty: 'Aucune inscription Kids pour le moment.', register: 'Inscrire un enfant',
+    chooseStartWeek: 'Inscrit(e) — choisir la semaine de début', groups: 'Jours et horaires', notAssigned: "L'académie attribuera bientôt les jours.",
+    sessions: 'Séances', estimated: 'estimé', total: 'Total', invoice: 'Facture', lateFeeInvoice: 'Facture des frais de retard',
+    openInvoice: 'Ouvrir la facture', registrationPdf: 'Inscription (PDF)', reminderSent: 'Rappel de paiement envoyé le', lateFee: 'Frais de retard',
+    continues: 'Continue le semestre prochain',
+    cannotCancel: "Le semestre en cours ne peut pas être annulé. Désactivez ceci si votre enfant ne continue pas le semestre prochain.",
+    enrolFor: 'Inscrire pour {semester}', confirmAnswers: 'Les réponses du formulaire sont-elles toujours correctes ? Si quelque chose a changé, remplissez un nouveau formulaire.',
+    newForm: 'Remplir un nouveau formulaire', close: 'Fermer', loadError: 'Impossible de charger les inscriptions Kids.',
+  },
+  IT: {
+    title: 'Kids Academy', empty: 'Ancora nessuna iscrizione Kids.', register: 'Iscrivere un bambino',
+    chooseStartWeek: 'Iscritto/a — scegliere la settimana di inizio', groups: 'Giorni e orari', notAssigned: "L'accademia assegnerà presto i giorni.",
+    sessions: 'Lezioni', estimated: 'stimato', total: 'Totale', invoice: 'Fattura', lateFeeInvoice: 'Fattura della mora',
+    openInvoice: 'Apri fattura', registrationPdf: 'Iscrizione (PDF)', reminderSent: 'Promemoria di pagamento inviato il', lateFee: 'Mora',
+    continues: 'Continua il prossimo semestre',
+    cannotCancel: 'Il semestre in corso non si può annullare. Disattivi questa opzione se suo figlio o sua figlia non continuerà il prossimo semestre.',
+    enrolFor: 'Iscrivere per {semester}', confirmAnswers: 'Le risposte del modulo sono ancora corrette? Se qualcosa è cambiato, compili un nuovo modulo.',
+    newForm: 'Compilare un nuovo modulo', close: 'Chiudi', loadError: 'Impossibile caricare le iscrizioni Kids.',
+  },
+};
+
 const KNOWN = ['EN', 'ES', 'DE', 'FR', 'IT'];
 
 export function kidsUi(language) {
@@ -243,6 +296,7 @@ export function kidsUi(language) {
     relationships: zip(['father', 'mother', 'legal_guardian'], relationship[lang]),
     conditionsList: conditions[lang],
     statuses: statuses[lang],
+    profile: profile[lang],
   };
 }
 

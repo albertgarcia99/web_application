@@ -16,6 +16,16 @@ describe('kidsUi', () => {
     }
   });
 
+  it('has the same profile texts in every language, with the semester placeholder', () => {
+    const keys = Object.keys(kidsUi('EN').profile).sort();
+    for (const lang of KIDS_UI_LANGUAGES) {
+      const p = kidsUi(lang).profile;
+      expect(Object.keys(p).sort()).toEqual(keys);
+      expect(p.enrolFor).toContain('{semester}');
+      for (const [k, v] of Object.entries(p)) expect(v.length, `${lang}.profile.${k}`).toBeGreaterThan(0);
+    }
+  });
+
   it('falls back to English', () => {
     expect(kidsUi('pt').lang).toBe('EN');
     expect(kidsUi('de').submit).toBe('Anmeldung senden');
