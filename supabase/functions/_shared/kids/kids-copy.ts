@@ -112,12 +112,12 @@ const list = (items: string[]) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).
 
 const EN: KidsCopy = {
   programmes: {
-    baby_padel: 'Baby Padel (3–5 years)',
-    mini_padel: 'Mini Padel (5–7 years)',
-    padel_school: 'Padel School (7–9 years)',
-    junior_development: 'Junior Development (10–12 years)',
-    junior_pre_competition: 'Junior Pre-Competition (13–16 years)',
-    competition_team: 'Competition Team (10–16 years)',
+    baby_padel: 'Baby Padel (4–6 years)',
+    mini_padel: 'School group 6–8 years',
+    padel_school: 'School group 8–10 years',
+    junior_pre_competition: 'Pre-competition 6–10 years',
+    junior_development: 'Padel school 11+ years',
+    competition_team: 'Competition 11+ years',
     level_assessment: 'Level assessment needed',
   },
   experience: {
@@ -203,12 +203,12 @@ const EN: KidsCopy = {
 
 const ES: KidsCopy = {
   programmes: {
-    baby_padel: 'Baby Padel (3–5 años)',
-    mini_padel: 'Mini Padel (5–7 años)',
-    padel_school: 'Escuela de pádel (7–9 años)',
-    junior_development: 'Junior Desarrollo (10–12 años)',
-    junior_pre_competition: 'Junior Precompetición (13–16 años)',
-    competition_team: 'Equipo de competición (10–16 años)',
+    baby_padel: 'Baby Pádel (4–6 años)',
+    mini_padel: 'Grupo escuela 6–8 años',
+    padel_school: 'Grupo escuela 8–10 años',
+    junior_pre_competition: 'Precompetición 6–10 años',
+    junior_development: 'Escuela de pádel +11 años',
+    competition_team: 'Competición +11 años',
     level_assessment: 'Necesita prueba de nivel',
   },
   experience: {
@@ -294,12 +294,12 @@ const ES: KidsCopy = {
 
 const DE: KidsCopy = {
   programmes: {
-    baby_padel: 'Baby Padel (3–5 Jahre)',
-    mini_padel: 'Mini Padel (5–7 Jahre)',
-    padel_school: 'Padel School (7–9 Jahre)',
-    junior_development: 'Junior Development (10–12 Jahre)',
-    junior_pre_competition: 'Junior Pre-Competition (13–16 Jahre)',
-    competition_team: 'Competition Team (10–16 Jahre)',
+    baby_padel: 'Baby Padel (4–6 Jahre)',
+    mini_padel: 'Schulgruppe 6–8 Jahre',
+    padel_school: 'Schulgruppe 8–10 Jahre',
+    junior_pre_competition: 'Vorwettkampf 6–10 Jahre',
+    junior_development: 'Padelschule 11+ Jahre',
+    competition_team: 'Wettkampf 11+ Jahre',
     level_assessment: 'Niveau-Einstufung nötig',
   },
   experience: {
@@ -385,12 +385,12 @@ const DE: KidsCopy = {
 
 const FR: KidsCopy = {
   programmes: {
-    baby_padel: 'Baby Padel (3–5 ans)',
-    mini_padel: 'Mini Padel (5–7 ans)',
-    padel_school: 'École de padel (7–9 ans)',
-    junior_development: 'Junior Développement (10–12 ans)',
-    junior_pre_competition: 'Junior Pré-compétition (13–16 ans)',
-    competition_team: 'Équipe de compétition (10–16 ans)',
+    baby_padel: 'Baby Padel (4–6 ans)',
+    mini_padel: 'Groupe école 6–8 ans',
+    padel_school: 'Groupe école 8–10 ans',
+    junior_pre_competition: 'Pré-compétition 6–10 ans',
+    junior_development: 'École de padel 11 ans et +',
+    competition_team: 'Compétition 11 ans et +',
     level_assessment: 'Évaluation du niveau nécessaire',
   },
   experience: {
@@ -476,12 +476,12 @@ const FR: KidsCopy = {
 
 const IT: KidsCopy = {
   programmes: {
-    baby_padel: 'Baby Padel (3–5 anni)',
-    mini_padel: 'Mini Padel (5–7 anni)',
-    padel_school: 'Scuola di padel (7–9 anni)',
-    junior_development: 'Junior Sviluppo (10–12 anni)',
-    junior_pre_competition: 'Junior Pre-agonistica (13–16 anni)',
-    competition_team: 'Squadra agonistica (10–16 anni)',
+    baby_padel: 'Baby Padel (4–6 anni)',
+    mini_padel: 'Gruppo scuola 6–8 anni',
+    padel_school: 'Gruppo scuola 8–10 anni',
+    junior_pre_competition: 'Pre-agonistica 6–10 anni',
+    junior_development: 'Scuola di padel 11+ anni',
+    competition_team: 'Agonistica 11+ anni',
     level_assessment: 'Serve una valutazione del livello',
   },
   experience: {

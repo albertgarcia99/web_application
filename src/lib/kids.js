@@ -9,12 +9,13 @@ export const KIDS_CONDITIONS_VERSION = 'kids-2027-spring-v1';
 export const KIDS_REGISTRATIONS_BUCKET = 'kids-registrations';
 
 export const PROGRAMMES = [
-  { code: 'baby_padel', minAge: 3, maxAge: 5 },
-  { code: 'mini_padel', minAge: 5, maxAge: 7 },
-  { code: 'padel_school', minAge: 7, maxAge: 9 },
-  { code: 'junior_development', minAge: 10, maxAge: 12 },
-  { code: 'junior_pre_competition', minAge: 13, maxAge: 16 },
-  { code: 'competition_team', minAge: 10, maxAge: 16 },
+  // Ranges use the age the child turns this calendar year (ageThisYear).
+  { code: 'baby_padel', minAge: 4, maxAge: 6 },
+  { code: 'mini_padel', minAge: 7, maxAge: 8 },
+  { code: 'padel_school', minAge: 9, maxAge: 10 },
+  { code: 'junior_pre_competition', minAge: 7, maxAge: 10 },
+  { code: 'junior_development', minAge: 11, maxAge: 18 },
+  { code: 'competition_team', minAge: 11, maxAge: 18 },
   { code: 'level_assessment', minAge: null, maxAge: null },
 ];
 export const PROGRAMME_CODES = PROGRAMMES.map((p) => p.code);
@@ -45,6 +46,13 @@ export function ageOn(dateOfBirth, onIso = new Date().toISOString().slice(0, 10)
   const [ty, tm, td] = onIso.split('-').map(Number);
   let age = ty - y;
   if (tm < m || (tm === m && td < d)) age -= 1;
+  return age >= 0 ? age : null;
+}
+
+/** Age the child turns in the calendar year of the given day (groups go by birth year). */
+export function ageThisYear(dateOfBirth, onIso = new Date().toISOString().slice(0, 10)) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth || '')) return null;
+  const age = Number(onIso.slice(0, 4)) - Number(dateOfBirth.slice(0, 4));
   return age >= 0 ? age : null;
 }
 

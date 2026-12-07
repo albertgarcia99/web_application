@@ -2,13 +2,13 @@
 // Track B merges these into src/pages/new-frontend/newContent.js.
 
 const programmes = {
-  EN: ['Baby Padel (3–5 years)', 'Mini Padel (5–7 years)', 'Padel School (7–9 years)', 'Junior Development (10–12 years)', 'Junior Pre-Competition (13–16 years)', 'Competition Team (10–16 years)', 'Level assessment needed'],
-  ES: ['Baby Padel (3–5 años)', 'Mini Padel (5–7 años)', 'Escuela de pádel (7–9 años)', 'Junior Desarrollo (10–12 años)', 'Junior Precompetición (13–16 años)', 'Equipo de competición (10–16 años)', 'Necesita prueba de nivel'],
-  DE: ['Baby Padel (3–5 Jahre)', 'Mini Padel (5–7 Jahre)', 'Padel School (7–9 Jahre)', 'Junior Development (10–12 Jahre)', 'Junior Pre-Competition (13–16 Jahre)', 'Competition Team (10–16 Jahre)', 'Niveau-Einstufung nötig'],
-  FR: ['Baby Padel (3–5 ans)', 'Mini Padel (5–7 ans)', 'École de padel (7–9 ans)', 'Junior Développement (10–12 ans)', 'Junior Pré-compétition (13–16 ans)', 'Équipe de compétition (10–16 ans)', 'Évaluation du niveau nécessaire'],
-  IT: ['Baby Padel (3–5 anni)', 'Mini Padel (5–7 anni)', 'Scuola di padel (7–9 anni)', 'Junior Sviluppo (10–12 anni)', 'Junior Pre-agonistica (13–16 anni)', 'Squadra agonistica (10–16 anni)', 'Serve una valutazione del livello'],
+  EN: ['Baby Padel (4–6 years)', 'School group 6–8 years', 'School group 8–10 years', 'Pre-competition 6–10 years', 'Padel school 11+ years', 'Competition 11+ years', 'Level assessment needed'],
+  ES: ['Baby Pádel (4–6 años)', 'Grupo escuela 6–8 años', 'Grupo escuela 8–10 años', 'Precompetición 6–10 años', 'Escuela de pádel +11 años', 'Competición +11 años', 'Necesita prueba de nivel'],
+  DE: ['Baby Padel (4–6 Jahre)', 'Schulgruppe 6–8 Jahre', 'Schulgruppe 8–10 Jahre', 'Vorwettkampf 6–10 Jahre', 'Padelschule 11+ Jahre', 'Wettkampf 11+ Jahre', 'Niveau-Einstufung nötig'],
+  FR: ['Baby Padel (4–6 ans)', 'Groupe école 6–8 ans', 'Groupe école 8–10 ans', 'Pré-compétition 6–10 ans', 'École de padel 11 ans et +', 'Compétition 11 ans et +', 'Évaluation du niveau nécessaire'],
+  IT: ['Baby Padel (4–6 anni)', 'Gruppo scuola 6–8 anni', 'Gruppo scuola 8–10 anni', 'Pre-agonistica 6–10 anni', 'Scuola di padel 11+ anni', 'Agonistica 11+ anni', 'Serve una valutazione del livello'],
 };
-const PROGRAMME_ORDER = ['baby_padel', 'mini_padel', 'padel_school', 'junior_development', 'junior_pre_competition', 'competition_team', 'level_assessment'];
+const PROGRAMME_ORDER = ['baby_padel', 'mini_padel', 'padel_school', 'junior_pre_competition', 'junior_development', 'competition_team', 'level_assessment'];
 
 const experience = {
   EN: ['No experience', 'Less than one year', 'One to two years', 'More than two years', 'Plays or played competitions'],
@@ -87,7 +87,7 @@ const strings = {
     child: 'Child', addSibling: 'Add a sibling', removeChild: 'Remove', savedChild: 'Saved child', newChild: 'New child',
     firstName: 'First name', lastName: 'Last name', dateOfBirth: 'Date of birth', age: 'Age', years: 'years', school: 'School',
     experience: 'Padel experience', otherSports: 'Other sports or remarks', programme: 'Training programme',
-    ageWarning: 'The age does not match this programme. The academy will check it.', preferredDays: 'Preferred days (optional)',
+    ageWarning: 'The age the child turns this year does not match this programme. The academy will check it.', preferredDays: 'Preferred days (optional)',
     preferredHelp: 'The academy decides days and time.', duration: 'Duration', daysPerWeek: 'Days a week', minutes: 'min',
     medical: 'Medical or important information', medicalDetails: 'Please describe', photoVideo: 'Photos and videos of the child allowed',
     yes: 'Yes', no: 'No', choose: 'Please choose', conditions: 'Conditions',
@@ -115,7 +115,7 @@ const strings = {
     child: 'Niño/a', addSibling: 'Añadir un hermano/a', removeChild: 'Quitar', savedChild: 'Niño/a guardado', newChild: 'Niño/a nuevo',
     firstName: 'Nombre', lastName: 'Apellidos', dateOfBirth: 'Fecha de nacimiento', age: 'Edad', years: 'años', school: 'Colegio',
     experience: 'Experiencia en pádel', otherSports: 'Otros deportes u observaciones', programme: 'Programa de entrenamiento',
-    ageWarning: 'La edad no coincide con este programa. La academia lo revisará.', preferredDays: 'Días preferidos (opcional)',
+    ageWarning: 'La edad que cumple este año no coincide con este programa. La academia lo revisará.', preferredDays: 'Días preferidos (opcional)',
     preferredHelp: 'La academia decide los días y el horario.', duration: 'Duración', daysPerWeek: 'Días a la semana', minutes: 'min',
     medical: 'Información médica o importante', medicalDetails: 'Descríbela, por favor', photoVideo: 'Se permiten fotos y vídeos del niño/a',
     yes: 'Sí', no: 'No', choose: 'Elige una opción', conditions: 'Condiciones',
@@ -143,7 +143,7 @@ const strings = {
     child: 'Kind', addSibling: 'Geschwister hinzufügen', removeChild: 'Entfernen', savedChild: 'Gespeichertes Kind', newChild: 'Neues Kind',
     firstName: 'Vorname', lastName: 'Nachname', dateOfBirth: 'Geburtsdatum', age: 'Alter', years: 'Jahre', school: 'Schule',
     experience: 'Padel-Erfahrung', otherSports: 'Andere Sportarten oder Bemerkungen', programme: 'Trainingsprogramm',
-    ageWarning: 'Das Alter passt nicht zu diesem Programm. Die Academy prüft es.', preferredDays: 'Bevorzugte Tage (freiwillig)',
+    ageWarning: 'Das Alter, das das Kind dieses Jahr erreicht, passt nicht zu diesem Programm. Die Academy prüft es.', preferredDays: 'Bevorzugte Tage (freiwillig)',
     preferredHelp: 'Die Academy bestimmt Tage und Zeit.', duration: 'Dauer', daysPerWeek: 'Tage pro Woche', minutes: 'Min.',
     medical: 'Medizinische oder wichtige Angaben', medicalDetails: 'Bitte beschreiben', photoVideo: 'Fotos und Videos des Kindes erlaubt',
     yes: 'Ja', no: 'Nein', choose: 'Bitte wählen', conditions: 'Bedingungen',
@@ -171,7 +171,7 @@ const strings = {
     child: 'Enfant', addSibling: 'Ajouter un frère ou une sœur', removeChild: 'Retirer', savedChild: 'Enfant enregistré', newChild: 'Nouvel enfant',
     firstName: 'Prénom', lastName: 'Nom', dateOfBirth: 'Date de naissance', age: 'Âge', years: 'ans', school: 'École',
     experience: 'Expérience du padel', otherSports: 'Autres sports ou remarques', programme: "Programme d'entraînement",
-    ageWarning: "L'âge ne correspond pas à ce programme. L'académie vérifiera.", preferredDays: 'Jours préférés (facultatif)',
+    ageWarning: "L'âge atteint cette année ne correspond pas à ce programme. L'académie vérifiera.", preferredDays: 'Jours préférés (facultatif)',
     preferredHelp: "L'académie décide des jours et de l'horaire.", duration: 'Durée', daysPerWeek: 'Jours par semaine', minutes: 'min',
     medical: 'Informations médicales ou importantes', medicalDetails: 'Merci de préciser', photoVideo: "Photos et vidéos de l'enfant autorisées",
     yes: 'Oui', no: 'Non', choose: 'Veuillez choisir', conditions: 'Conditions',
@@ -199,7 +199,7 @@ const strings = {
     child: 'Bambino/a', addSibling: 'Aggiungi un fratello o una sorella', removeChild: 'Rimuovi', savedChild: 'Bambino/a salvato', newChild: 'Nuovo bambino/a',
     firstName: 'Nome', lastName: 'Cognome', dateOfBirth: 'Data di nascita', age: 'Età', years: 'anni', school: 'Scuola',
     experience: 'Esperienza di padel', otherSports: 'Altri sport o osservazioni', programme: 'Programma di allenamento',
-    ageWarning: "L'età non corrisponde a questo programma. L'accademia verificherà.", preferredDays: 'Giorni preferiti (facoltativo)',
+    ageWarning: "L'età compiuta quest'anno non corrisponde a questo programma. L'accademia verificherà.", preferredDays: 'Giorni preferiti (facoltativo)',
     preferredHelp: "L'accademia decide giorni e orario.", duration: 'Durata', daysPerWeek: 'Giorni a settimana', minutes: 'min',
     medical: 'Informazioni mediche o importanti', medicalDetails: 'Descriva, per favore', photoVideo: 'Foto e video del bambino/a consentiti',
     yes: 'Sì', no: 'No', choose: 'Scelga', conditions: 'Condizioni',
