@@ -376,4 +376,9 @@ export const UI_STRINGS = {
   'Date': ['Fecha', 'Datum', 'Date', 'Data'],
   'Time': ['Hora', 'Zeit', 'Heure', 'Orario'],
   'Not provided': ['No indicado', 'Nicht angegeben', 'Non indiqué', 'Non indicato'],
+  // Contact
+  'Message sent': ['Mensaje enviado', 'Nachricht gesendet', 'Message envoyé', 'Messaggio inviato'],
+  'Thank you for contacting us. We have received your message successfully.': ['Gracias por escribirnos. Hemos recibido tu mensaje.', 'Danke für deine Nachricht. Wir haben sie erhalten.', 'Merci de nous avoir écrit. Nous avons bien reçu ton message.', 'Grazie per averci scritto. Abbiamo ricevuto il tuo messaggio.'],
+  'There was a problem sending your message. Please try again.': ['No se ha podido enviar el mensaje. Inténtalo de nuevo.', 'Die Nachricht konnte nicht gesendet werden. Bitte versuche es erneut.', "Le message n’a pas pu être envoyé. Réessaie, s’il te plaît.", 'Non è stato possibile inviare il messaggio. Riprova.'],
+  'Send message': ['Enviar mensaje', 'Nachricht senden', 'Envoyer le message', 'Invia messaggio'],
 };
