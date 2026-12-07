@@ -23,7 +23,8 @@ const NewChildrenPage = () => {
   const [removeBusy, setRemoveBusy] = useState(false);
 
   const refresh = async () => {
-    setChildren(await listChildren());
+    // Own children only: an Admin can read every child.
+    setChildren(await listChildren({ parentId: user?.id }));
   };
 
   useEffect(() => {

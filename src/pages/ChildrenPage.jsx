@@ -24,7 +24,8 @@ const ChildrenPage = () => {
   const [removeBusy, setRemoveBusy] = useState(false);
 
   const refresh = async () => {
-    const rows = await listChildren();
+    // Own children only: an Admin can read every child.
+    const rows = await listChildren({ parentId: user?.id });
     setChildren(rows);
   };
 
