@@ -124,7 +124,7 @@ export const TERMS = {
       {
         title: '8. Adult trial lessons',
         blocks: [
-          { p: 'The first trial lesson costs **CHF 60** and can be taken **only once per person**. It does not give a fixed place in a group. The Academy lends a racket for the trial lesson.' },
+          { p: 'A trial lesson in a group costs **CHF 70** and can be taken **only once per person**. A trial as a private lesson, alone or with friends, costs the normal price of that lesson. It does not give a fixed place in a group. The Academy lends a racket for the trial lesson.' },
         ],
       },
       {
@@ -326,7 +326,7 @@ export const TERMS = {
       {
         title: '8. Clases de prueba de adultos',
         blocks: [
-          { p: 'La primera clase de prueba cuesta **CHF 60** y se puede hacer **una sola vez por persona**. No da plaza fija en un grupo. La Academia presta la raqueta en la clase de prueba.' },
+          { p: 'La clase de prueba en grupo cuesta **CHF 70** y se puede hacer **una sola vez por persona**. Si la prueba es una clase privada, solo o con amigos, cuesta el precio normal de esa clase. No da plaza fija en un grupo. La Academia presta la raqueta en la clase de prueba.' },
         ],
       },
       {
@@ -528,7 +528,7 @@ export const TERMS = {
       {
         title: '8. Probelektionen für Erwachsene',
         blocks: [
-          { p: 'Die erste Probelektion kostet **CHF 60** und ist **nur einmal pro Person** möglich. Sie gibt keinen festen Platz in einer Gruppe. Die Academy leiht für die Probelektion ein Racket aus.' },
+          { p: 'Eine Probelektion in der Gruppe kostet **CHF 70** und ist **nur einmal pro Person** möglich. Eine Probelektion als Privatlektion, allein oder mit Freunden, kostet den normalen Preis dieser Lektion. Sie gibt keinen festen Platz in einer Gruppe. Die Academy leiht für die Probelektion ein Racket aus.' },
         ],
       },
       {
@@ -730,7 +730,7 @@ export const TERMS = {
       {
         title: '8. Cours d’essai adultes',
         blocks: [
-          { p: 'Le premier cours d’essai coûte **CHF 60** et n’est possible **qu’une seule fois par personne**. Il ne donne pas de place fixe dans un groupe. L’Académie prête une raquette pour le cours d’essai.' },
+          { p: 'Un cours d’essai en groupe coûte **CHF 70** et n’est possible **qu’une seule fois par personne**. Un essai en cours privé, seul ou entre amis, coûte le prix normal de ce cours. Il ne donne pas de place fixe dans un groupe. L’Académie prête une raquette pour le cours d’essai.' },
         ],
       },
       {
@@ -932,7 +932,7 @@ export const TERMS = {
       {
         title: '8. Lezioni di prova adulti',
         blocks: [
-          { p: 'La prima lezione di prova costa **CHF 60** e si può fare **una sola volta per persona**. Non dà un posto fisso in un gruppo. L’Accademia presta la racchetta per la lezione di prova.' },
+          { p: 'Una lezione di prova in gruppo costa **CHF 70** e si può fare **una sola volta per persona**. Una prova come lezione privata, da soli o con amici, costa il prezzo normale di quella lezione. Non dà un posto fisso in un gruppo. L’Accademia presta la racchetta per la lezione di prova.' },
         ],
       },
       {

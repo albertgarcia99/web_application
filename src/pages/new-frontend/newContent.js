@@ -108,6 +108,16 @@ const EN = {
       },
       {
         title: 'Levels and groups',
+        intro: 'Groups by age:',
+        table: {
+          head: ['Ages', 'Group'],
+          rows: [
+            ['4 to 6 years', 'Baby Padel'],
+            ['6 to 8 years', 'Padel school or pre-competition'],
+            ['8 to 10 years', 'Padel school or pre-competition'],
+            ['11 years and older', 'Padel school or competition'],
+          ],
+        },
         text: ['Coaches place each child in a group by age and level. If a child is ready to move up, the coach changes the group.'],
       },
       {
@@ -157,7 +167,7 @@ const EN = {
       },
       {
         title: 'Trial lesson',
-        text: ['New to AGC? Your first trial lesson costs **CHF 60** (once per person), and we lend you a racket. After that, bring your own or rent one at the club.'],
+        text: ['New to AGC? A trial lesson **in a group** costs **CHF 70** (once per person), and we lend you a racket. A trial as a **private lesson**, alone or with friends, costs the normal price of that lesson. After that, bring your own or rent one at the club.'],
         cta: 'Ask for a trial',
       },
     ],
@@ -273,6 +283,16 @@ const ES = {
       },
       {
         title: 'Niveles y grupos',
+        intro: 'Grupos por edad:',
+        table: {
+          head: ['Edad', 'Grupo'],
+          rows: [
+            ['De 4 a 6 años', 'Baby Pádel'],
+            ['De 6 a 8 años', 'Escuela o precompetición'],
+            ['De 8 a 10 años', 'Escuela o precompetición'],
+            ['11 años o más', 'Escuela de pádel o competición'],
+          ],
+        },
         text: ['Los entrenadores colocan a cada niño en un grupo según su edad y su nivel. Cuando un niño está listo para subir, el entrenador le cambia de grupo.'],
       },
       {
@@ -322,7 +342,7 @@ const ES = {
       },
       {
         title: 'Clase de prueba',
-        text: ['¿Nuevo en AGC? Tu primera clase de prueba cuesta **CHF 60** (una vez por persona) y te prestamos raqueta. Después, trae la tuya o alquílala en el club.'],
+        text: ['¿Nuevo en AGC? La clase de prueba **en grupo** cuesta **CHF 70** (una vez por persona) y te prestamos raqueta. Si la prueba es una **clase privada**, solo o con amigos, cuesta el precio normal de esa clase. Después, trae la tuya o alquílala en el club.'],
         cta: 'Pide una clase de prueba',
       },
     ],
@@ -438,6 +458,16 @@ const DE = {
       },
       {
         title: 'Niveaus und Gruppen',
+        intro: 'Gruppen nach Alter:',
+        table: {
+          head: ['Alter', 'Gruppe'],
+          rows: [
+            ['4 bis 6 Jahre', 'Baby Padel'],
+            ['6 bis 8 Jahre', 'Padelschule oder Vorwettkampf'],
+            ['8 bis 10 Jahre', 'Padelschule oder Vorwettkampf'],
+            ['Ab 11 Jahren', 'Padelschule oder Wettkampf'],
+          ],
+        },
         text: ['Die Coaches teilen jedes Kind nach Alter und Niveau einer Gruppe zu. Ist ein Kind bereit für den nächsten Schritt, wechselt der Coach die Gruppe.'],
       },
       {
@@ -487,7 +517,7 @@ const DE = {
       },
       {
         title: 'Probelektion',
-        text: ['Neu bei AGC? Ihre erste Probelektion kostet **CHF 60** (einmal pro Person), und wir leihen Ihnen einen Schläger. Danach bringen Sie Ihren eigenen mit oder mieten einen im Club.'],
+        text: ['Neu bei AGC? Eine Probelektion **in der Gruppe** kostet **CHF 70** (einmal pro Person), und wir leihen Ihnen einen Schläger. Eine Probelektion als **Privatlektion**, allein oder mit Freunden, kostet den normalen Preis dieser Lektion. Danach bringen Sie Ihren eigenen mit oder mieten einen im Club.'],
         cta: 'Probelektion anfragen',
       },
     ],
@@ -603,6 +633,16 @@ const FR = {
       },
       {
         title: 'Niveaux et groupes',
+        intro: 'Groupes par âge :',
+        table: {
+          head: ['Âge', 'Groupe'],
+          rows: [
+            ['De 4 à 6 ans', 'Baby Padel'],
+            ['De 6 à 8 ans', 'École ou pré-compétition'],
+            ['De 8 à 10 ans', 'École ou pré-compétition'],
+            ['11 ans et plus', 'École de padel ou compétition'],
+          ],
+        },
         text: ['Les coachs placent chaque enfant dans un groupe selon son âge et son niveau. Quand un enfant est prêt à progresser, le coach le change de groupe.'],
       },
       {
@@ -652,7 +692,7 @@ const FR = {
       },
       {
         title: 'Cours d’essai',
-        text: ['Nouveau chez AGC ? Votre premier cours d’essai coûte **CHF 60** (une fois par personne), et nous vous prêtons une raquette. Ensuite, apportez la vôtre ou louez-en une au club.'],
+        text: ['Nouveau chez AGC ? Un cours d’essai **en groupe** coûte **CHF 70** (une fois par personne), et nous vous prêtons une raquette. Un essai en **cours privé**, seul ou entre amis, coûte le prix normal de ce cours. Ensuite, apportez la vôtre ou louez-en une au club.'],
         cta: 'Demander un cours d’essai',
       },
     ],
@@ -768,6 +808,16 @@ const IT = {
       },
       {
         title: 'Livelli e gruppi',
+        intro: 'Gruppi per età:',
+        table: {
+          head: ['Età', 'Gruppo'],
+          rows: [
+            ['Da 4 a 6 anni', 'Baby Padel'],
+            ['Da 6 a 8 anni', 'Scuola o pre-agonistica'],
+            ['Da 8 a 10 anni', 'Scuola o pre-agonistica'],
+            ['11 anni e oltre', 'Scuola di padel o agonistica'],
+          ],
+        },
         text: ['I coach assegnano ogni bambino a un gruppo in base all’età e al livello. Quando un bambino è pronto a salire, il coach cambia il suo gruppo.'],
       },
       {
@@ -817,7 +867,7 @@ const IT = {
       },
       {
         title: 'Lezione di prova',
-        text: ['Nuovo in AGC? La tua prima lezione di prova costa **CHF 60** (una volta per persona) e ti prestiamo una racchetta. Dopo, porta la tua o noleggiala al club.'],
+        text: ['Nuovo in AGC? Una lezione di prova **in gruppo** costa **CHF 70** (una volta per persona) e ti prestiamo una racchetta. Una prova come **lezione privata**, da solo o con amici, costa il prezzo normale di quella lezione. Dopo, porta la tua o noleggiala al club.'],
         cta: 'Chiedi una lezione di prova',
       },
     ],
