@@ -80,6 +80,22 @@ const NewHomePage = () => {
     const view = doc?.defaultView;
     if (!doc || !view || !doc.body) return;
 
+    // No moving "AGC PADEL ACADEMY" title: keep the slogan, a little larger,
+    // between the top bar and the photos.
+    doc.querySelectorAll('.agc-v25-marquee').forEach((marquee) => marquee.remove());
+    const slogan = doc.createElement('style');
+    slogan.textContent = [
+      'html body #home .agc-v25-marquee { display: none !important; }',
+      'html body #home .agc-v23-kicker {',
+      '  font-size: clamp(13px, 1.5vw, 20px) !important;',
+      '  letter-spacing: 0.16em !important;',
+      '  line-height: 1.5 !important;',
+      '  margin: 0 !important;',
+      '  padding: 0 5vw 6px !important;',
+      '}',
+    ].join('\n');
+    doc.head.appendChild(slogan);
+
     if (!TOURNAMENTS_ENABLED) {
       doc.querySelectorAll('a[href="/new/tournaments"]').forEach((link) => link.remove());
       const threeCards = doc.createElement('style');

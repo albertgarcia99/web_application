@@ -41,8 +41,6 @@ const EN = {
     admin: 'Admin',
     signOut: 'Sign Out',
     language: 'Language',
-    themeToLight: 'Switch to light theme',
-    themeToDark: 'Switch to dark theme',
   },
   footer: {
     country: 'Switzerland',
@@ -207,8 +205,6 @@ const ES = {
     admin: 'Admin',
     signOut: 'Salir',
     language: 'Idioma',
-    themeToLight: 'Cambiar a tema claro',
-    themeToDark: 'Cambiar a tema oscuro',
   },
   footer: {
     country: 'Suiza',
@@ -373,8 +369,6 @@ const DE = {
     admin: 'Admin',
     signOut: 'Abmelden',
     language: 'Sprache',
-    themeToLight: 'Zum hellen Design wechseln',
-    themeToDark: 'Zum dunklen Design wechseln',
   },
   footer: {
     country: 'Schweiz',
@@ -539,8 +533,6 @@ const FR = {
     admin: 'Admin',
     signOut: 'Déconnexion',
     language: 'Langue',
-    themeToLight: 'Passer au thème clair',
-    themeToDark: 'Passer au thème sombre',
   },
   footer: {
     country: 'Suisse',
@@ -705,8 +697,6 @@ const IT = {
     admin: 'Admin',
     signOut: 'Esci',
     language: 'Lingua',
-    themeToLight: 'Passa al tema chiaro',
-    themeToDark: 'Passa al tema scuro',
   },
   footer: {
     country: 'Svizzera',

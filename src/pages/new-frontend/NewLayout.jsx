@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Moon, Sun, Menu, User } from 'lucide-react';
+import { Menu, User } from 'lucide-react';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { Button } from '@/components/ui/button';
 import {
@@ -126,37 +126,17 @@ const AccountLinks = ({ onNavigate, className }) => {
   );
 };
 
-const THEME_KEY = 'agc-new-theme';
-
-const readTheme = () => {
-  try {
-    return window.localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
-  } catch {
-    return 'dark';
-  }
-};
-
 const NewLayoutShell = () => {
   const { pathname } = useLocation();
   const { user, loading } = useAuth();
   const { code, setCode, t } = useNewLanguage();
   const isHome = pathname === '/new';
-  const [theme, setTheme] = useState(readTheme);
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    try {
-      window.localStorage.setItem(THEME_KEY, next);
-    } catch {
-      // Private mode: the choice lasts for this visit only.
-    }
-  };
   const language = LANGUAGES.find((lang) => lang.code === code) || LANGUAGES[0];
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
 
   return (
-    <div className={`nf ${isHome ? 'nf-home' : 'nf-inner'} flex flex-col flex-grow`} data-theme={theme}>
+    <div className={`nf ${isHome ? 'nf-home' : 'nf-inner'} flex flex-col flex-grow`}>
       <Helmet>
         <title>AGC Padel Academy — New</title>
         <meta name="description" content="AGC Padel Academy new frontend concept." />
@@ -208,23 +188,6 @@ const NewLayoutShell = () => {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="nf-icon-btn group h-10 w-10 hover:bg-white/10"
-            aria-label={theme === 'dark' ? t.nav.themeToLight : t.nav.themeToDark}
-            aria-pressed={theme === 'light'}
-            onClick={toggleTheme}
-          >
-            <span className="inline-flex origin-center transition-transform duration-200 group-hover:scale-110 group-active:scale-95">
-              {theme === 'dark' ? (
-                <Sun key="sun" className="h-4 w-4 animate-in fade-in duration-200" />
-              ) : (
-                <Moon key="moon" className="h-4 w-4 animate-in fade-in duration-200" />
-              )}
-            </span>
-          </Button>
           {loading ? null : user ? (
             <div className="nf-account">
               <button
