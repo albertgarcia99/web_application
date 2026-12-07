@@ -13,6 +13,7 @@ import {
 import { TOURNAMENTS_ENABLED } from '@/lib/featureFlags';
 import LanguageFlag from './LanguageFlag';
 import NewLogo from './NewLogo';
+import WhatsAppBubble from './NewWhatsApp';
 import { LANGUAGES } from './newContent';
 import { NewLanguageProvider, useNewLanguage } from './newLanguage';
 import './new-shell.css';
@@ -250,6 +251,7 @@ const NewLayoutShell = () => {
         </div>
         <div className="nf-legal">© {new Date().getFullYear()} AGC Padel Academy. {t.footer.rights}</div>
       </footer>
+      <WhatsAppBubble />
       <OverlayScrollbar />
     </div>
   );
