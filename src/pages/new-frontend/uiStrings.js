@@ -210,6 +210,11 @@ export const UI_STRINGS = {
   'Profile image (optional)': ['Imagen de perfil (opcional)', 'Profilbild (optional)', 'Image de profil (facultatif)', 'Immagine del profilo (facoltativa)'],
   'Save child': ['Guardar', 'Kind speichern', 'Enregistrer l’enfant', 'Salva'],
 
+  // Photos
+  'Little ones playing with their coach at AGC': ['Los más pequeños jugando con su entrenador en AGC', 'Die Kleinsten spielen mit ihrem Coach bei AGC', 'Les plus petits jouent avec leur coach chez AGC', 'I più piccoli giocano con il loro coach da AGC'],
+  'A kids group with their rackets up': ['Un grupo de niños con las palas en alto', 'Eine Kindergruppe mit erhobenen Schlägern', 'Un groupe d’enfants, raquettes en l’air', 'Un gruppo di bambini con le racchette in alto'],
+  'Juniors with their coach on court': ['Juniors con su entrenador en la pista', 'Juniors mit ihrem Coach auf dem Platz', 'Des juniors avec leur coach sur le court', 'Juniores con il loro coach in campo'],
+
   // Camps
   'Registration closed': ['Inscripción cerrada', 'Anmeldung geschlossen', 'Inscriptions fermées', 'Iscrizioni chiuse'],
   'Registration open': ['Inscripción abierta', 'Anmeldung offen', 'Inscriptions ouvertes', 'Iscrizioni aperte'],
