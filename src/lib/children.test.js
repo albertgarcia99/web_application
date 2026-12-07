@@ -29,6 +29,7 @@ import {
   createChild,
   dobInputToIso,
   dobIsoToInput,
+  listChildren,
   removeChild,
   splitEmergencyPhone,
   uploadChildAvatar,
@@ -159,5 +160,21 @@ describe('error mapping', () => {
     mockSupabase.from.mockReturnValue(chain);
     await expect(createChild({ first_name: 'Mia', last_name: 'P' }, 'p1'))
       .rejects.toThrow('This client profile is inactive. Contact the academy.');
+  });
+});
+
+describe('listChildren', () => {
+  it('filters by parent when asked (an Admin can read every child)', async () => {
+    const chain = makeChain({ data: [{ id: 'c1' }], error: null });
+    mockSupabase.from.mockReturnValue(chain);
+    await listChildren({ parentId: 'p1' });
+    expect(chain.eq).toHaveBeenCalledWith('parent_id', 'p1');
+  });
+
+  it('keeps the old behaviour without a parent', async () => {
+    const chain = makeChain({ data: [], error: null });
+    mockSupabase.from.mockReturnValue(chain);
+    await listChildren();
+    expect(chain.eq).not.toHaveBeenCalled();
   });
 });

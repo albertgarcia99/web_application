@@ -4,6 +4,7 @@ import KidsRegistrationForm from '@/components/kids/KidsRegistrationForm';
 import KidsPurchaseStep from '@/components/kids/KidsPurchaseStep';
 import { kidsUi } from '@/components/kids/kidsCopy';
 import { listChildren } from '@/lib/children';
+import { useAuth } from '@/contexts/SupabaseAuthContext';
 
 /**
  * Kids flow (spec 013 US1): step 1 registration form → success with PDF link → Next → step 2.
@@ -12,17 +13,20 @@ import { listChildren } from '@/lib/children';
  */
 const KidsRegisterFlow = ({ language = 'EN', profile = {}, resume = null, onFinished }) => {
   const t = useMemo(() => kidsUi(language), [language]);
+  const { user } = useAuth();
+  const userId = user?.id;
   const [step, setStep] = useState(resume ? 'purchase' : 'form');
   const [savedChildren, setSavedChildren] = useState([]);
   const [submitted, setSubmitted] = useState(resume ? { registration_id: resume.registrationId, pdf_url: null } : null);
   const [children, setChildren] = useState(resume?.children ?? []);
 
   useEffect(() => {
-    if (resume) return undefined;
+    if (resume || !userId) return undefined;
     let alive = true;
-    listChildren().then((rows) => alive && setSavedChildren((rows ?? []).filter((c) => !c.archived_at))).catch(() => {});
+    // Only the signed-in parent's children: an Admin can read all, but the server accepts only their own.
+    listChildren({ parentId: userId }).then((rows) => alive && setSavedChildren((rows ?? []).filter((c) => !c.archived_at))).catch(() => {});
     return () => { alive = false; };
-  }, [resume]);
+  }, [resume, userId]);
 
   const onSubmitted = (response, form) => {
     setSubmitted(response);

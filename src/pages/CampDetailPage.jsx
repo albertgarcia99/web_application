@@ -68,7 +68,7 @@ const CampDetailPage = () => {
 
   useEffect(() => {
     if (!user) return;
-    listChildren().then(setChildren).catch(() => setChildren([]));
+    listChildren({ parentId: user.id }).then(setChildren).catch(() => setChildren([]));
   }, [user]);
 
   // Restore a preserved draft (terms navigation), then
