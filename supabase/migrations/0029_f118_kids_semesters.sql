@@ -12,7 +12,7 @@
 --   4. private bucket kids-registrations
 --   5. calendar and pricing functions (one pricing engine: kids_quote)
 --   6. parent RPCs: kids_quote_preview, kids_purchase, kids_set_continuation
---   7. service-role RPCs used by the kids-admin Edge Function
+--   7. service-role RPCs used by the kids-submit-registration and kids-admin Edge Functions
 --   8. Admin-only export view
 --   9. seeded semesters from the Schule Villmergen Ferienplan (03.08.2026)
 -- No Bexio call, no email. Billing columns come in 0030.
@@ -1092,10 +1092,92 @@ BEGIN
 END;
 $$;
 
+-- Registration form (kids-submit-registration, service role): children and registration in one transaction.
+CREATE OR REPLACE FUNCTION public.kids_submit_registration(p_parent uuid, p_payload jsonb)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  g jsonb := p_payload->'guardian';
+  em jsonb := p_payload->'emergency';
+  c jsonb;
+  child uuid;
+  reg uuid;
+  n integer;
+  out_children jsonb := '[]'::jsonb;
+BEGIN
+  IF p_parent IS NULL OR NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = p_parent AND p.is_active) THEN
+    RAISE EXCEPTION 'client_inactive' USING ERRCODE = '42501';
+  END IF;
+  n := coalesce(jsonb_array_length(p_payload->'children'), 0);
+  IF n < 1 OR n > 3 THEN
+    RAISE EXCEPTION 'invalid_registration' USING ERRCODE = 'P0001';
+  END IF;
+
+  INSERT INTO public.kids_registrations (
+    parent_id, language, guardian_name, guardian_relationship, address, postal_code_city, phone, email,
+    billing_address, emergency_name, emergency_relationship, emergency_phone,
+    accepted_correct_and_authorised, accepted_conditions, accepted_photo_choice, conditions_version,
+    signed_name, signed_place, signed_at
+  ) VALUES (
+    p_parent, p_payload->>'language', g->>'name', g->>'relationship', g->>'address', g->>'postal_code_city',
+    g->>'phone', g->>'email', nullif(btrim(coalesce(g->>'billing_address', '')), ''),
+    em->>'name', em->>'relationship', em->>'phone',
+    coalesce((p_payload->'accepted'->>'correct_and_authorised')::boolean, false),
+    coalesce((p_payload->'accepted'->>'conditions')::boolean, false),
+    coalesce((p_payload->'accepted'->>'photo_choice')::boolean, false),
+    p_payload->>'conditions_version', p_payload->'signature'->>'name', p_payload->'signature'->>'place', now()
+  )
+  RETURNING id INTO reg;
+
+  FOR c IN SELECT * FROM jsonb_array_elements(p_payload->'children') LOOP
+    IF NOT public.kids_product_allowed(c->>'programme', (c->>'duration_minutes')::integer, (c->>'days_per_week')::integer) THEN
+      RAISE EXCEPTION 'product_not_allowed' USING ERRCODE = 'P0001';
+    END IF;
+    child := nullif(c->>'child_id', '')::uuid;
+    IF child IS NOT NULL THEN
+      UPDATE public.children
+         SET first_name = c->>'first_name', last_name = c->>'last_name', date_of_birth = (c->>'date_of_birth')::date,
+             emergency_contact_name = em->>'name', emergency_contact_phone = em->>'phone', updated_at = now()
+       WHERE id = child AND parent_id = p_parent AND archived_at IS NULL;
+      IF NOT FOUND THEN
+        RAISE EXCEPTION 'child_not_owned' USING ERRCODE = '42501';
+      END IF;
+    ELSE
+      INSERT INTO public.children (parent_id, first_name, last_name, date_of_birth, emergency_contact_name, emergency_contact_phone)
+      VALUES (p_parent, c->>'first_name', c->>'last_name', (c->>'date_of_birth')::date, em->>'name', em->>'phone')
+      RETURNING id INTO child;
+    END IF;
+
+    INSERT INTO public.kids_registration_children (
+      registration_id, child_id, first_name, last_name, date_of_birth, school, experience, other_sports,
+      programme, preferred_weekdays, duration_minutes, days_per_week, has_medical_info, medical_details,
+      photo_video_consent
+    ) VALUES (
+      reg, child, c->>'first_name', c->>'last_name', (c->>'date_of_birth')::date,
+      nullif(btrim(coalesce(c->>'school', '')), ''), c->>'experience', nullif(btrim(coalesce(c->>'other_sports', '')), ''),
+      c->>'programme',
+      coalesce((SELECT array_agg(DISTINCT x::smallint ORDER BY x::smallint) FROM jsonb_array_elements_text(c->'preferred_weekdays') x), '{}'),
+      (c->>'duration_minutes')::smallint, (c->>'days_per_week')::smallint,
+      (c->>'has_medical_info')::boolean,
+      CASE WHEN (c->>'has_medical_info')::boolean THEN c->>'medical_details' ELSE NULL END,
+      (c->>'photo_video_consent')::boolean
+    );
+    out_children := out_children || jsonb_build_object('child_id', child);
+  END LOOP;
+
+  RETURN jsonb_build_object('registration_id', reg, 'children', out_children,
+                            'signed_at', (SELECT signed_at FROM public.kids_registrations WHERE id = reg));
+END;
+$$;
+
 -- 12. Function privileges -------------------------------------------------------------------
 
 REVOKE EXECUTE ON FUNCTION public.kids_build_purchase(uuid, uuid, uuid, jsonb) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.kids_check_groups(integer, integer, uuid[]) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.kids_submit_registration(uuid, jsonb) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.kids_admin_assign(uuid, uuid[], uuid) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.kids_admin_reassign(uuid, uuid[], text, uuid) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.kids_admin_change_product(uuid, text, integer, integer, text, uuid) FROM PUBLIC, anon, authenticated;
@@ -1122,6 +1204,7 @@ GRANT EXECUTE ON FUNCTION public.kids_product_allowed(text, integer, integer) TO
 
 GRANT EXECUTE ON FUNCTION public.kids_build_purchase(uuid, uuid, uuid, jsonb) TO service_role;
 GRANT EXECUTE ON FUNCTION public.kids_check_groups(integer, integer, uuid[]) TO service_role;
+GRANT EXECUTE ON FUNCTION public.kids_submit_registration(uuid, jsonb) TO service_role;
 GRANT EXECUTE ON FUNCTION public.kids_admin_assign(uuid, uuid[], uuid) TO service_role;
 GRANT EXECUTE ON FUNCTION public.kids_admin_reassign(uuid, uuid[], text, uuid) TO service_role;
 GRANT EXECUTE ON FUNCTION public.kids_admin_change_product(uuid, text, integer, integer, text, uuid) TO service_role;

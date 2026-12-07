@@ -351,3 +351,80 @@ BEGIN
   RAISE NOTICE '0029 behaviour checks passed';
 END $$;
 ROLLBACK;
+
+-- Registration submission (service role RPC, rolled back) --------------------
+
+SELECT NOT has_function_privilege('authenticated', 'public.kids_submit_registration(uuid, jsonb)', 'EXECUTE')
+   AS submit_registration_service_role_only;
+
+BEGIN;
+DO $$
+DECLARE
+  parent_a uuid;
+  parent_b uuid;
+  other_child uuid;
+  payload jsonb;
+  res jsonb;
+BEGIN
+  SELECT id INTO parent_a FROM public.profiles WHERE is_active AND role IS DISTINCT FROM 'admin' ORDER BY id LIMIT 1;
+  SELECT id INTO parent_b FROM public.profiles WHERE is_active AND role IS DISTINCT FROM 'admin' AND id <> parent_a ORDER BY id LIMIT 1;
+  IF parent_a IS NULL OR parent_b IS NULL THEN
+    RAISE NOTICE 'need two clients; registration checks skipped';
+    RETURN;
+  END IF;
+  INSERT INTO public.children (parent_id, first_name, last_name, date_of_birth)
+  VALUES (parent_b, 'Other', 'Family', '2016-01-01') RETURNING id INTO other_child;
+
+  payload := jsonb_build_object(
+    'language', 'IT',
+    'guardian', jsonb_build_object('name', 'Test Parent', 'relationship', 'father', 'address', 'Via 1',
+      'postal_code_city', '6900 Lugano', 'phone', '+41 79 0', 'email', 'p@example.invalid', 'billing_address', ''),
+    'emergency', jsonb_build_object('name', 'Nonna', 'relationship', 'nonna', 'phone', '+41 79 1'),
+    'children', jsonb_build_array(
+      jsonb_build_object('child_id', null, 'first_name', 'Luca', 'last_name', 'Test', 'date_of_birth', '2018-05-04',
+        'experience', 'none', 'programme', 'padel_school', 'preferred_weekdays', jsonb_build_array(3, 1, 3),
+        'duration_minutes', 60, 'days_per_week', 1, 'has_medical_info', false, 'photo_video_consent', true),
+      jsonb_build_object('child_id', null, 'first_name', 'Sara', 'last_name', 'Test', 'date_of_birth', '2012-05-04',
+        'experience', 'competitions', 'programme', 'competition_team', 'preferred_weekdays', jsonb_build_array(),
+        'duration_minutes', 90, 'days_per_week', 3, 'has_medical_info', true, 'medical_details', 'allergia',
+        'photo_video_consent', false)),
+    'accepted', jsonb_build_object('correct_and_authorised', true, 'conditions', true, 'photo_choice', true),
+    'conditions_version', 'kids-2027-spring-v1',
+    'signature', jsonb_build_object('name', 'Test Parent', 'place', 'Lugano'));
+
+  res := public.kids_submit_registration(parent_a, payload);
+  IF jsonb_array_length(res->'children') <> 2 THEN RAISE EXCEPTION 'expected two children: %', res; END IF;
+  IF (SELECT language FROM public.kids_registrations WHERE id = (res->>'registration_id')::uuid) <> 'IT'
+     OR (SELECT billing_address FROM public.kids_registrations WHERE id = (res->>'registration_id')::uuid) IS NOT NULL THEN
+    RAISE EXCEPTION 'registration fields not stored as expected';
+  END IF;
+  IF (SELECT preferred_weekdays FROM public.kids_registration_children
+      WHERE registration_id = (res->>'registration_id')::uuid AND first_name = 'Luca') <> ARRAY[1, 3]::smallint[] THEN
+    RAISE EXCEPTION 'preferred days not normalised';
+  END IF;
+
+  -- Another family's child is refused.
+  BEGIN
+    PERFORM public.kids_submit_registration(parent_a, jsonb_set(payload, '{children,0,child_id}', to_jsonb(other_child)));
+    RAISE EXCEPTION 'other family child accepted';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+
+  -- Padel School with 90 minutes is refused.
+  BEGIN
+    PERFORM public.kids_submit_registration(parent_a, jsonb_set(payload, '{children,0,duration_minutes}', '90'));
+    RAISE EXCEPTION 'padel_school 90 accepted';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'product_not_allowed' THEN RAISE; END IF;
+  END;
+
+  -- A missing acceptance is refused by the table check.
+  BEGIN
+    PERFORM public.kids_submit_registration(parent_a, jsonb_set(payload, '{accepted,conditions}', 'false'));
+    RAISE EXCEPTION 'missing acceptance accepted';
+  EXCEPTION WHEN check_violation THEN NULL;
+  END;
+
+  RAISE NOTICE '0029 registration checks passed';
+END $$;
+ROLLBACK;
