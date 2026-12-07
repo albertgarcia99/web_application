@@ -10,6 +10,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { useProfile } from '@/hooks/useProfile';
 import { profileToFormData } from '@/lib/profileService';
 import CountrySelect from '@/components/profile/CountrySelect';
+import { useNavigate } from 'react-router-dom';
+import KidsEnrolmentsSection from '@/components/kids/KidsEnrolmentsSection';
 import { cancelMyMembership, fetchMyMemberships, MEMBERSHIP_STATUS_LABELS, NO_GROUP_LABEL } from '@/lib/memberships';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -117,6 +119,7 @@ const EMPTY_FORM = {
 
 const ProfileManagementPage = () => {
   const { user, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
   const { toast } = useToast();
   const { profile, isActive, loading: profileLoading, error: profileError, saveProfile } = useProfile();
 
@@ -366,6 +369,7 @@ const ProfileManagementPage = () => {
           </CardFooter>
         </Card>
         {user?.id ? <MyMembershipSection userId={user.id} /> : null}
+        {user?.id ? <KidsEnrolmentsSection language="EN" onRegister={() => navigate('/kids/register')} /> : null}
       </div>
     </div>
   );
