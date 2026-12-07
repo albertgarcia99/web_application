@@ -17,6 +17,7 @@ import MembershipCollectionSection from '@/components/payments/MembershipCollect
 import NewMasthead from './NewMasthead';
 import NewDialog from './NewDialog';
 import NewInvoiceDialog from './NewInvoiceDialog';
+import { useTx } from './newLanguage';
 
 const badgeLabel = {
   paid: 'Paid',
@@ -25,6 +26,7 @@ const badgeLabel = {
 };
 
 const NewPaymentsPage = () => {
+  const tx = useTx();
   const { user } = useAuth();
   const { toast } = useToast();
   const [bookings, setBookings] = useState([]);
@@ -65,7 +67,7 @@ const NewPaymentsPage = () => {
       }
     } catch (error) {
       console.error('Fetch error:', error);
-      toast({ title: 'Error', description: 'Failed to load payments data.', variant: 'destructive' });
+      toast({ title: tx('Error'), description: tx('Failed to load payments data.'), variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -93,7 +95,7 @@ const NewPaymentsPage = () => {
       setPreview({ bookingId: booking.id, invoiceUrl: data?.url || null });
       fetchData();
     } catch (error) {
-      toast({ title: 'Error', description: error.message || 'Could not generate the invoice.', variant: 'destructive' });
+      toast({ title: tx('Error'), description: error.message || tx('Could not generate the invoice.'), variant: 'destructive' });
     } finally {
       setInvoiceLoadingId(null);
     }
@@ -104,11 +106,11 @@ const NewPaymentsPage = () => {
       setCancelLoadingId(campToCancel.id);
       try {
         await cancelCampRegistration(campToCancel.id);
-        toast({ title: 'Registration cancelled', description: 'The unpaid camp invoice was cancelled.' });
+        toast({ title: tx('Registration cancelled'), description: tx('The unpaid camp invoice was cancelled.') });
         setCampToCancel(null);
         await fetchData();
       } catch (error) {
-        toast({ title: 'Could not cancel', description: error.message, variant: 'destructive' });
+        toast({ title: tx('Could not cancel'), description: error.message, variant: 'destructive' });
       } finally {
         setCancelLoadingId(null);
       }
@@ -118,17 +120,17 @@ const NewPaymentsPage = () => {
     setCancelLoadingId(bookingToCancel.id);
     try {
       await cancelBooking(bookingToCancel.id);
-      toast({ title: 'Booking cancelled', description: 'The unpaid invoice was cancelled.' });
+      toast({ title: tx('Booking cancelled'), description: tx('The unpaid invoice was cancelled.') });
       setBookingToCancel(null);
       await fetchData();
     } catch (error) {
       if (/queued for retry/i.test(error.message || '')) {
-        toast({ title: 'Booking cancelled', description: 'The invoice cancel will retry automatically.' });
+        toast({ title: tx('Booking cancelled'), description: tx('The invoice cancel will retry automatically.') });
         setBookingToCancel(null);
         await fetchData();
         return;
       }
-      toast({ title: 'Could not cancel', description: error.message, variant: 'destructive' });
+      toast({ title: tx('Could not cancel'), description: error.message, variant: 'destructive' });
     } finally {
       setCancelLoadingId(null);
     }
@@ -141,11 +143,11 @@ const NewPaymentsPage = () => {
       <Helmet>
         <title>My Payments | AGC Padel Academy</title>
       </Helmet>
-      <NewMasthead title="My Payments" lead="Invoices for lessons and camp registrations. Pay with the QR slip." />
+      <NewMasthead title={tx('My Payments')} lead={tx('Invoices for lessons and camp registrations. Pay with the QR slip.')} />
       <section className="nf-page nf-skin">
         <MembershipCollectionSection />
-        {loading && <p className="nf-lead">Loading payments…</p>}
-        {!loading && items.length === 0 && <p className="nf-lead">You haven&apos;t made any bookings or camp registrations yet.</p>}
+        {loading && <p className="nf-lead">{tx('Loading payments…')}</p>}
+        {!loading && items.length === 0 && <p className="nf-lead">{tx('You have not made any bookings or camp registrations yet.')}</p>}
         <div className="nf-stack">
           {items.map((item) => (
             item.kind === 'camp' ? (
@@ -179,7 +181,7 @@ const NewPaymentsPage = () => {
       />
       <NewDialog
         open={Boolean(cancelTarget)}
-        title={campToCancel ? 'Cancel registration?' : 'Cancel booking?'}
+        title={campToCancel ? tx('Cancel registration?') : tx('Cancel booking?')}
         onClose={() => {
           if (cancelLoadingId) return;
           setBookingToCancel(null);
@@ -191,11 +193,11 @@ const NewPaymentsPage = () => {
             ? campPaymentTitle(campToCancel)
             : bookingToCancel?.lesson_name}
         </p>
-        <p>This cancels the unpaid invoice. Paid invoices cannot be cancelled here.</p>
+        <p>{tx('This cancels the unpaid invoice. Paid invoices cannot be cancelled here.')}</p>
         <div className="nf-row">
-          <button type="button" className="nf-pill is-quiet" disabled={Boolean(cancelLoadingId)} onClick={() => { setBookingToCancel(null); setCampToCancel(null); }}>Keep it</button>
+          <button type="button" className="nf-pill is-quiet" disabled={Boolean(cancelLoadingId)} onClick={() => { setBookingToCancel(null); setCampToCancel(null); }}>{tx('Keep it')}</button>
           <button type="button" className="nf-pill border-0" disabled={Boolean(cancelLoadingId)} onClick={confirmCancel}>
-            {cancelLoadingId ? 'Cancelling…' : 'Confirm cancel'}
+            {cancelLoadingId ? tx('Cancelling…') : tx('Confirm cancel')}
           </button>
         </div>
       </NewDialog>
@@ -204,6 +206,7 @@ const NewPaymentsPage = () => {
 };
 
 const LessonCard = ({ booking, invoiceLoadingId, cancelLoadingId, onInvoice, onCancel }) => {
+  const tx = useTx();
   const state = paymentInvoiceState(booking);
   const doc = documentOf(booking);
   const canViewInvoice = Boolean(booking.receipt_url || doc || state === 'pending');
@@ -211,24 +214,25 @@ const LessonCard = ({ booking, invoiceLoadingId, cancelLoadingId, onInvoice, onC
     <article className="nf-card">
       <h3>{booking.lesson_name}</h3>
       <p>{paymentCardDate(booking)} · {booking.price}{doc?.document_nr ? ` · ${doc.document_nr}` : ''}</p>
-      <span className={`nf-badge is-${state}`}>{badgeLabel[state] || state}</span>
+      <span className={`nf-badge is-${state}`}>{tx(badgeLabel[state] || state)}</span>
       <div className="nf-row">
         {canViewInvoice && state !== 'cancelled' && (
           <button type="button" className="nf-pill border-0" disabled={invoiceLoadingId === booking.id} onClick={onInvoice}>
-            {invoiceLoadingId === booking.id ? 'Opening…' : (booking.receipt_url || doc ? 'Invoice (PDF)' : 'Get invoice')}
+            {invoiceLoadingId === booking.id ? tx('Opening…') : (booking.receipt_url || doc ? tx('Invoice (PDF)') : tx('Get invoice'))}
           </button>
         )}
         {state === 'pending' && (
-          <button type="button" className="nf-text-btn" disabled={cancelLoadingId === booking.id} onClick={onCancel}>Cancel booking</button>
+          <button type="button" className="nf-text-btn" disabled={cancelLoadingId === booking.id} onClick={onCancel}>{tx('Cancel booking')}</button>
         )}
       </div>
-      {state === 'pending' && <p>Pay with the QR slip on the invoice. This booking is confirmed automatically after the bank transfer is recorded in Bexio. You can cancel it while it is still unpaid.</p>}
-      {state === 'paid' && <p>This invoice is paid. Cancellation after payment is not available here yet.</p>}
+      {state === 'pending' && <p>{tx('Pay with the QR slip on the invoice. This booking is confirmed automatically after the bank transfer is recorded in Bexio. You can cancel it while it is still unpaid.')}</p>}
+      {state === 'paid' && <p>{tx('This invoice is paid. Cancellation after payment is not available here yet.')}</p>}
     </article>
   );
 };
 
 const CampCard = ({ registration, invoiceLoadingId, cancelLoadingId, onInvoice, onCancel }) => {
+  const tx = useTx();
   const state = paymentInvoiceState(registration);
   const doc = documentOf(registration);
   const unpaid = registration.status === 'pending_payment' && registration.payment_status !== 'confirmed';
@@ -237,17 +241,17 @@ const CampCard = ({ registration, invoiceLoadingId, cancelLoadingId, onInvoice, 
     <article className="nf-card">
       <h3>{campPaymentTitle(registration)}</h3>
       <p>{paymentCardDate(registration)}{amount ? ` · ${amount}` : ''}{doc?.document_nr ? ` · ${doc.document_nr}` : ''}</p>
-      <span className={`nf-badge is-${state}`}>{badgeLabel[state] || state}</span>
+      <span className={`nf-badge is-${state}`}>{tx(badgeLabel[state] || state)}</span>
       <div className="nf-row">
         {state !== 'cancelled' && (
-          <button type="button" className="nf-pill border-0" disabled={invoiceLoadingId === registration.id} onClick={onInvoice}>Invoice (PDF)</button>
+          <button type="button" className="nf-pill border-0" disabled={invoiceLoadingId === registration.id} onClick={onInvoice}>{tx('Invoice (PDF)')}</button>
         )}
         {unpaid && (
-          <button type="button" className="nf-text-btn" disabled={cancelLoadingId === registration.id} onClick={onCancel}>Cancel registration</button>
+          <button type="button" className="nf-text-btn" disabled={cancelLoadingId === registration.id} onClick={onCancel}>{tx('Cancel registration')}</button>
         )}
       </div>
-      {state === 'pending' && <p>Pay with the QR slip on the invoice. This camp registration is confirmed automatically after the bank transfer is recorded in Bexio. You can cancel it while it is still unpaid.</p>}
-      {state === 'paid' && <p>This invoice is paid. Cancellation after payment is not available here yet.</p>}
+      {state === 'pending' && <p>{tx('Pay with the QR slip on the invoice. This camp registration is confirmed automatically after the bank transfer is recorded in Bexio. You can cancel it while it is still unpaid.')}</p>}
+      {state === 'paid' && <p>{tx('This invoice is paid. Cancellation after payment is not available here yet.')}</p>}
     </article>
   );
 };

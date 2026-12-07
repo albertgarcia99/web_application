@@ -11,10 +11,12 @@ import { useProfile } from '@/hooks/useProfile';
 import { profileToFormData } from '@/lib/profileService';
 import CountrySelect from '@/components/profile/CountrySelect';
 import { cancelMyMembership, fetchMyMemberships, MEMBERSHIP_STATUS_LABELS, NO_GROUP_LABEL } from '@/lib/memberships';
+import { useTx } from '@/pages/new-frontend/newLanguage';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 export function MyMembershipSection({ userId }) {
+  const tx = useTx();
   const { toast } = useToast();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,7 +32,7 @@ export function MyMembershipSection({ userId }) {
       })
       .catch((loadError) => {
         if (!cancelled) {
-          toast({ title: 'Could not load memberships', description: loadError.message, variant: 'destructive' });
+          toast({ title: tx('Could not load memberships'), description: loadError.message, variant: 'destructive' });
         }
       })
       .finally(() => {
@@ -42,15 +44,15 @@ export function MyMembershipSection({ userId }) {
   }, [toast, userId]);
 
   const onCancel = async (membershipId) => {
-    if (!window.confirm('Cancel this membership? The end date follows the 20th cutoff.')) return;
+    if (!window.confirm(tx('Cancel this membership? The end date follows the 20th cutoff.'))) return;
     setCancellingId(membershipId);
     try {
       await cancelMyMembership(membershipId);
       const memberships = await fetchMyMemberships();
       setRows(memberships);
-      toast({ title: 'Membership cancelled' });
+      toast({ title: tx('Membership cancelled') });
     } catch (cancelError) {
-      toast({ title: 'Cancel failed', description: cancelError.message, variant: 'destructive' });
+      toast({ title: tx('Cancel failed'), description: cancelError.message, variant: 'destructive' });
     } finally {
       setCancellingId('');
     }
@@ -59,28 +61,28 @@ export function MyMembershipSection({ userId }) {
   return (
     <Card className="bg-gray-900 border-gray-800 text-white mt-8">
       <CardHeader>
-        <CardTitle>My membership</CardTitle>
-        <CardDescription className="text-gray-400">Your adult group membership and monthly price.</CardDescription>
+        <CardTitle>{tx('My membership')}</CardTitle>
+        <CardDescription className="text-gray-400">{tx('Your adult group membership and monthly price.')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        {loading ? <p className="text-gray-400">Loading memberships…</p> : null}
-        {!loading && rows.length === 0 ? <p className="text-gray-400">You have no membership.</p> : null}
+        {loading ? <p className="text-gray-400">{tx('Loading memberships…')}</p> : null}
+        {!loading && rows.length === 0 ? <p className="text-gray-400">{tx('You have no membership.')}</p> : null}
         {rows.map((membership) => {
           const group = membership.groups;
           const canCancel = ['pending_payment', 'active', 'paused'].includes(membership.status);
           return (
             <div key={membership.id} className="rounded-lg border border-gray-800 p-4">
-              <p className="font-medium">{group?.name || NO_GROUP_LABEL}</p>
+              <p className="font-medium">{group?.name || tx(NO_GROUP_LABEL)}</p>
               {group ? (
                 <p className="text-sm text-gray-400">
-                  {WEEKDAYS[group.weekday] || ''} {group.start_time}–{group.end_time}
+                  {tx(WEEKDAYS[group.weekday] || '')} {group.start_time}–{group.end_time}
                 </p>
               ) : null}
               <p className="text-sm text-gray-300">
-                {MEMBERSHIP_STATUS_LABELS[membership.status] || membership.status}
+                {tx(MEMBERSHIP_STATUS_LABELS[membership.status] || membership.status)}
                 {' · CHF '}
                 {membership.monthly_price_amount}
-                {membership.cancellation_effective_on ? ` · through ${membership.cancellation_effective_on}` : ''}
+                {membership.cancellation_effective_on ? ` · ${tx('through {date}', { date: membership.cancellation_effective_on })}` : ''}
               </p>
               {canCancel ? (
                 <Button
@@ -90,7 +92,7 @@ export function MyMembershipSection({ userId }) {
                   disabled={cancellingId === membership.id}
                   onClick={() => onCancel(membership.id)}
                 >
-                  Cancel membership
+                  {tx('Cancel membership')}
                 </Button>
               ) : null}
             </div>

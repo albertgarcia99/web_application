@@ -27,8 +27,10 @@ import {
 import NewMasthead from './NewMasthead';
 import NewInvoiceDialog from './NewInvoiceDialog';
 import NewProfileDialog from './NewProfileDialog';
+import { useTx } from './newLanguage';
 
 const NewCampDetailPage = () => {
+  const tx = useTx();
   const { slug } = useParams();
   const navigate = useNavigate();
   const { user, isActive } = useAuth();
@@ -52,13 +54,13 @@ const NewCampDetailPage = () => {
     setCampLoadError('');
     fetchPublicCamp(slug).then((row) => {
       if (!row) {
-        setCampLoadError('This camp is not published or does not exist.');
+        setCampLoadError(tx('This camp is not published or does not exist.'));
         return;
       }
       setCamp(row);
       if (row.id) trackCampFunnelEvent(FUNNEL_EVENTS.STARTED, row.id);
     }).catch((error) => {
-      setCampLoadError(error.message || 'Camp unavailable');
+      setCampLoadError(error.message || tx('Camp unavailable'));
     });
   }, [slug]);
 
@@ -110,7 +112,7 @@ const NewCampDetailPage = () => {
     }
     const profile = await fetchProfile(user.id);
     if (profile?.is_active === false || isActive === false) {
-      toast({ title: 'Registration unavailable', description: 'This client profile is inactive. Contact the academy.', variant: 'destructive' });
+      toast({ title: tx('Registration unavailable'), description: tx('This client profile is inactive. Contact the academy.'), variant: 'destructive' });
       return false;
     }
     if (!isProfileComplete(profile)) {
@@ -128,11 +130,11 @@ const NewCampDetailPage = () => {
     event.preventDefault();
     if (!(await ensureReady())) return;
     if (!childId) {
-      toast({ title: 'Select a child', variant: 'destructive' });
+      toast({ title: tx('Select a child'), variant: 'destructive' });
       return;
     }
     if (!termsAccepted) {
-      toast({ title: 'Please accept the terms', variant: 'destructive' });
+      toast({ title: tx('Please accept the terms'), variant: 'destructive' });
       return;
     }
     setSubmitting(true);
@@ -151,17 +153,17 @@ const NewCampDetailPage = () => {
         setPreviewRegistrationId(preview.campRegistrationId);
         setInvoiceOpen(true);
         toast({
-          title: 'Registration submitted',
+          title: tx('Registration submitted'),
           description: preview.documentReady
-            ? 'Review the invoice and scan the QR code to pay.'
-            : 'Your invoice is being prepared. You can reopen it from My Payments.',
+            ? tx('Review the invoice and scan the QR code to pay.')
+            : tx('Your invoice is being prepared. You can reopen it from My Payments.'),
         });
       } else {
-        toast({ title: 'Registration submitted', description: 'Your invoice will appear under My Payments.' });
+        toast({ title: tx('Registration submitted'), description: tx('Your invoice will appear under My Payments.') });
         navigate('/new/payments');
       }
     } catch (error) {
-      toast({ title: 'Registration failed', description: mapCampError(error.message), variant: 'destructive' });
+      toast({ title: tx('Registration failed'), description: mapCampError(error.message), variant: 'destructive' });
     } finally {
       setSubmitting(false);
     }
@@ -171,14 +173,14 @@ const NewCampDetailPage = () => {
     event.preventDefault();
     if (!(await ensureReady())) return;
     if (!childId) {
-      toast({ title: 'Select a child for the waitlist', variant: 'destructive' });
+      toast({ title: tx('Select a child for the waitlist'), variant: 'destructive' });
       return;
     }
     try {
       await joinCampWaitlist({ campId: camp.id, childId, parentId: user.id });
-      toast({ title: 'Added to the waitlist' });
+      toast({ title: tx('Added to the waitlist') });
     } catch (error) {
-      toast({ title: 'Waitlist failed', description: mapCampError(error.message), variant: 'destructive' });
+      toast({ title: tx('Waitlist failed'), description: mapCampError(error.message), variant: 'destructive' });
     }
   };
 
@@ -186,13 +188,13 @@ const NewCampDetailPage = () => {
     return (
       <section className="nf-page">
         <p className="nf-error">{campLoadError}</p>
-        <Link to="/new/kids" className="nf-pill">All camps</Link>
+        <Link to="/new/kids" className="nf-pill">{tx('All camps')}</Link>
       </section>
     );
   }
 
   if (!camp) {
-    return <p className="nf-lead" style={{ padding: '48px 8%' }}>Loading camp…</p>;
+    return <p className="nf-lead" style={{ padding: '48px 8%' }}>{tx('Loading camp…')}</p>;
   }
 
   return (
@@ -202,33 +204,33 @@ const NewCampDetailPage = () => {
       </Helmet>
       <NewMasthead title={camp.name} lead={`${camp.start_date} → ${camp.end_date}`} />
       <section className="nf-page">
-        <Link to="/new/kids" className="nf-back">All camps</Link>
+        <Link to="/new/kids" className="nf-back">{tx('All camps')}</Link>
         {camp.schedule_text && <p>{camp.schedule_text}</p>}
         {(camp.min_age != null || camp.max_age != null) && <p>Ages {camp.min_age ?? '—'}–{camp.max_age ?? '—'}</p>}
         {camp.eligibility_text && <p>{camp.eligibility_text}</p>}
         {camp.description && <p className="nf-lead">{camp.description}</p>}
         <p className={`nf-camp-status is-${status}`}>
-          {status === 'full' ? CAMP_FULL_LABEL : status === 'open' ? 'Registration open' : 'Registration closed'}
+          {status === 'full' ? CAMP_FULL_LABEL : status === 'open' ? tx('Registration open') : tx('Registration closed')}
         </p>
 
-        {status === 'closed' && <button type="button" className="nf-pill" disabled>Registration closed</button>}
+        {status === 'closed' && <button type="button" className="nf-pill" disabled>{tx('Registration closed')}</button>}
 
         {(status === 'open' || status === 'full') && (
           <form className="nf-card nf-form" onSubmit={status === 'open' ? submit : joinWaitlist}>
             {!user && (
-              <button type="button" className="nf-pill border-0" onClick={ensureReady}>Sign in to register</button>
+              <button type="button" className="nf-pill border-0" onClick={ensureReady}>{tx('Sign in to register')}</button>
             )}
             {user && (
               <>
-                <label htmlFor="nf-camp-child">Child</label>
+                <label htmlFor="nf-camp-child">{tx('Child')}</label>
                 <select id="nf-camp-child" value={childId} onChange={(event) => setChildId(event.target.value)}>
-                  <option value="">Select a saved child</option>
+                  <option value="">{tx('Select a saved child')}</option>
                   {children.map((child) => (
                     <option key={child.id} value={child.id}>{child.first_name} {child.last_name}</option>
                   ))}
                 </select>
                 {status === 'open' && (
-                  <Link to={`/new/children?return_to=${encodeURIComponent(here)}`} className="nf-pill is-quiet">Add a child</Link>
+                  <Link to={`/new/children?return_to=${encodeURIComponent(here)}`} className="nf-pill is-quiet">{tx('Add a child')}</Link>
                 )}
               </>
             )}
@@ -244,7 +246,7 @@ const NewCampDetailPage = () => {
 
             {user && status === 'open' && extras.length > 0 && (
               <div>
-                <p className="nf-kicker">Extras</p>
+                <p className="nf-kicker">{tx('Extras')}</p>
                 {extras.map((extra) => {
                   const choice = formatCampExtraChoice(extra, camp.currency);
                   return (
@@ -268,14 +270,14 @@ const NewCampDetailPage = () => {
               <label className="nf-check">
                 <input type="checkbox" checked={termsAccepted} onChange={(event) => setTermsAccepted(event.target.checked)} />
                 <span>
-                  I accept the <Link to={`/new/terms?return_to=${encodeURIComponent(here)}`}>terms and conditions</Link> (version {CAMPS_TERMS_VERSION}).
+                  {tx('I accept the')} <Link to={`/new/terms?return_to=${encodeURIComponent(here)}`}>{tx('terms and conditions')}</Link> {tx('(version {version}).', { version: CAMPS_TERMS_VERSION })}
                 </span>
               </label>
             )}
 
             {user && status === 'open' && (
               <button type="submit" className="nf-pill border-0" disabled={submitting}>
-                {submitting ? 'Sending…' : 'Submit registration'}
+                {submitting ? tx('Sending…') : tx('Submit registration')}
               </button>
             )}
             {user && status === 'full' && camp.waitlist_enabled && (

@@ -15,24 +15,24 @@ import {
 } from '@/lib/camps';
 import NewMasthead from './NewMasthead';
 import NewInfoSection from './NewInfoSection';
-import { useNewLanguage } from './newLanguage';
+import { useNewLanguage, useTx } from './newLanguage';
 
-const statusCopy = (camp, status) => {
+const statusCopy = (camp, status, tx) => {
   if (status === 'full') return CAMP_FULL_LABEL;
-  if (status === 'closed') return 'Registration closed';
-  const places = camp.places_remaining != null ? ` · ${camp.places_remaining} places left` : '';
-  return `Registration open${places}`;
+  if (status === 'closed') return tx('Registration closed');
+  const places = camp.places_remaining != null ? ` · ${tx('{count} places left', { count: camp.places_remaining })}` : '';
+  return `${tx('Registration open')}${places}`;
 };
 
-const campAction = (camp, status) => {
+const campAction = (camp, status, tx) => {
   if (status === 'full') {
     return camp.waitlist_enabled
-      ? { href: `/new/kids/${camp.slug}`, label: 'Join waitlist', quiet: true }
+      ? { href: `/new/kids/${camp.slug}`, label: tx('Join waitlist'), quiet: true }
       : { disabled: true, label: CAMP_FULL_LABEL };
   }
   return {
     href: `/new/kids/${camp.slug}`,
-    label: status === 'open' ? 'View & register' : 'View camp',
+    label: status === 'open' ? tx('View & register') : tx('View camp'),
     quiet: status !== 'open',
   };
 };
@@ -60,6 +60,7 @@ const CampPhoto = ({ camp }) => {
 
 const NewKidsPage = () => {
   const { code, t } = useNewLanguage();
+  const tx = useTx();
   const [camps, setCamps] = useState([]);
   const [error, setError] = useState('');
   const [typeFilter, setTypeFilter] = useState(null);
@@ -68,7 +69,7 @@ const NewKidsPage = () => {
     trackCampFunnelEvent(FUNNEL_EVENTS.PAGE_VIEW);
     fetchPublicCamps()
       .then(setCamps)
-      .catch((err) => setError(err.message || 'Could not load camps.'));
+      .catch((err) => setError(err.message || tx('Could not load camps.')));
   }, []);
 
   const types = useMemo(() => distinctCampTypes(camps), [camps]);
@@ -97,9 +98,9 @@ const NewKidsPage = () => {
           <p className="nf-lead">{t.kids.campsText}</p>
         </section>
         {types.length > 0 && (
-          <div className="nf-filters" role="group" aria-label="Filter camps by type">
+          <div className="nf-filters" role="group" aria-label={tx('Filter camps by type')}>
             <button type="button" className={!typeFilter ? 'is-on' : undefined} onClick={() => setTypeFilter(null)}>
-              All camps
+              {tx('All camps')}
             </button>
             {types.map((type) => (
               <button
@@ -114,14 +115,14 @@ const NewKidsPage = () => {
           </div>
         )}
         {error && <p className="nf-error">{error}</p>}
-        {!error && camps.length === 0 && <p className="nf-lead">No published camps right now. Check back soon.</p>}
+        {!error && camps.length === 0 && <p className="nf-lead">{tx('No published camps right now. Check back soon.')}</p>}
         {!error && camps.length > 0 && visible.length === 0 && (
-          <p className="nf-lead">No published camps of this type.</p>
+          <p className="nf-lead">{tx('No published camps of this type.')}</p>
         )}
         <div className="nf-camp-list">
           {visible.map((camp) => {
             const status = deriveCampStatus(camp);
-            const action = campAction(camp, status);
+            const action = campAction(camp, status, tx);
             return (
               <article key={camp.id} className="nf-card nf-camp">
                 <div className="nf-camp-photo">
@@ -133,10 +134,10 @@ const NewKidsPage = () => {
                   <p className="nf-camp-meta">{camp.start_date} → {camp.end_date}</p>
                   {camp.schedule_text && <p className="nf-camp-meta">{camp.schedule_text}</p>}
                   {(camp.min_age != null || camp.max_age != null) && (
-                    <p className="nf-camp-meta">Ages {camp.min_age ?? '—'}–{camp.max_age ?? '—'}</p>
+                    <p className="nf-camp-meta">{tx('Ages')} {camp.min_age ?? '—'}–{camp.max_age ?? '—'}</p>
                   )}
                   {camp.eligibility_text && <p className="nf-camp-meta">{camp.eligibility_text}</p>}
-                  <p className={`nf-camp-status is-${status}`}>{statusCopy(camp, status)}</p>
+                  <p className={`nf-camp-status is-${status}`}>{statusCopy(camp, status, tx)}</p>
                   {action.disabled ? (
                     <button type="button" className="nf-pill" disabled>{action.label}</button>
                   ) : (

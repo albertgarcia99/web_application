@@ -6,10 +6,12 @@ import { useToast } from '@/components/ui/use-toast';
 import PasswordField from '@/components/auth/PasswordField';
 import NewMasthead from './NewMasthead';
 import { newAuthCallbackUrl, newResetUrl, safeNewPath } from './newPaths';
+import { useTx } from './newLanguage';
 
 const phoneDigitCount = (value) => value.replace(/\D/g, '').length;
 
 const NewLoginPage = () => {
+  const tx = useTx();
   const [searchParams] = useSearchParams();
   const returnTo = safeNewPath(searchParams.get('return_to'), '/new');
   const navigate = useNavigate();
@@ -34,7 +36,7 @@ const NewLoginPage = () => {
     try {
       const { error } = await signIn(loginEmail, loginPassword);
       if (!error) {
-        toast({ title: 'Welcome back!', description: 'You have successfully signed in.' });
+        toast({ title: tx('Welcome back!'), description: tx('You have successfully signed in.') });
         navigate(returnTo);
       }
     } finally {
@@ -45,12 +47,12 @@ const NewLoginPage = () => {
   const handleRegister = async (event) => {
     event.preventDefault();
     if (!acceptTerms) {
-      toast({ title: 'Terms not accepted', description: 'You must accept the terms and privacy policy.', variant: 'destructive' });
+      toast({ title: tx('Terms not accepted'), description: tx('You must accept the terms and privacy policy.'), variant: 'destructive' });
       return;
     }
     const normalizedPhone = registerPhone.trim();
     if (phoneDigitCount(normalizedPhone) < 9) {
-      toast({ title: 'Invalid phone number', description: 'Enter at least 9 digits (country code optional).', variant: 'destructive' });
+      toast({ title: tx('Invalid phone number'), description: tx('Enter at least 9 digits (country code optional).'), variant: 'destructive' });
       return;
     }
     setLoading(true);
@@ -70,7 +72,7 @@ const NewLoginPage = () => {
       }
       navigate(returnTo);
     } catch (err) {
-      toast({ title: 'Registration failed', description: err.message, variant: 'destructive' });
+      toast({ title: tx('Registration failed'), description: err.message, variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -103,59 +105,59 @@ const NewLoginPage = () => {
       <Helmet>
         <title>AGC Padel Academy — Login</title>
       </Helmet>
-      <NewMasthead title="Login" lead="Sign in or register to continue a booking or a camp registration." />
+      <NewMasthead title={tx('Login')} lead={tx('Sign in or register to continue a booking or a camp registration.')} />
       <section className="nf-page">
         <div className="nf-card nf-form" style={{ maxWidth: 480, margin: '0 auto' }}>
           {mode === 'reset' && (
             <form onSubmit={sendReset}>
-              <h3>Forgot password</h3>
-              <p>Enter your account email and we will send you a link to reset your password.</p>
-              <label htmlFor="nf-reset-email">Email</label>
+              <h3>{tx('Forgot password')}</h3>
+              <p>{tx('Enter your account email and we will send you a link to reset your password.')}</p>
+              <label htmlFor="nf-reset-email">{tx('Email')}</label>
               <input id="nf-reset-email" type="email" required value={resetEmail} onChange={(event) => setResetEmail(event.target.value)} />
-              <button type="submit" className="nf-pill border-0" disabled={loading}>Send reset link</button>
-              <button type="button" className="nf-text-btn" onClick={() => setMode('auth')}>Back to sign in</button>
+              <button type="submit" className="nf-pill border-0" disabled={loading}>{tx('Send reset link')}</button>
+              <button type="button" className="nf-text-btn" onClick={() => setMode('auth')}>{tx('Back to sign in')}</button>
             </form>
           )}
           {mode === 'resend' && (
             <form onSubmit={sendResend}>
-              <h3>Resend confirmation</h3>
-              <p>Only for new accounts that have not confirmed their email yet.</p>
-              <label htmlFor="nf-resend-email">Email</label>
+              <h3>{tx('Resend confirmation')}</h3>
+              <p>{tx('Only for new accounts that have not confirmed their email yet.')}</p>
+              <label htmlFor="nf-resend-email">{tx('Email')}</label>
               <input id="nf-resend-email" type="email" required value={resendEmail} onChange={(event) => setResendEmail(event.target.value)} />
-              <button type="submit" className="nf-pill border-0" disabled={loading}>Resend email</button>
-              <button type="button" className="nf-text-btn" onClick={() => { setResetEmail(resendEmail); setMode('reset'); }}>Forgot password</button>
-              <button type="button" className="nf-text-btn" onClick={() => setMode('auth')}>Back to sign in</button>
+              <button type="submit" className="nf-pill border-0" disabled={loading}>{tx('Resend email')}</button>
+              <button type="button" className="nf-text-btn" onClick={() => { setResetEmail(resendEmail); setMode('reset'); }}>{tx('Forgot password')}</button>
+              <button type="button" className="nf-text-btn" onClick={() => setMode('auth')}>{tx('Back to sign in')}</button>
             </form>
           )}
           {mode === 'auth' && (
             <>
               <div className="nf-filters" role="tablist">
-                <button type="button" className={tab === 'login' ? 'is-on' : undefined} onClick={() => setTab('login')}>Sign in</button>
-                <button type="button" className={tab === 'register' ? 'is-on' : undefined} onClick={() => setTab('register')}>Sign up</button>
+                <button type="button" className={tab === 'login' ? 'is-on' : undefined} onClick={() => setTab('login')}>{tx('Sign in')}</button>
+                <button type="button" className={tab === 'register' ? 'is-on' : undefined} onClick={() => setTab('register')}>{tx('Sign up')}</button>
               </div>
               {tab === 'login' ? (
                 <form onSubmit={handleLogin}>
-                  <label htmlFor="nf-login-email">Email</label>
+                  <label htmlFor="nf-login-email">{tx('Email')}</label>
                   <input id="nf-login-email" type="email" required value={loginEmail} onChange={(event) => setLoginEmail(event.target.value)} />
-                  <PasswordField id="nf-login-password" label="Password" value={loginPassword} onChange={(event) => setLoginPassword(event.target.value)} required />
-                  <button type="submit" className="nf-pill border-0" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</button>
-                  <button type="button" className="nf-text-btn" onClick={() => { setResetEmail(loginEmail); setMode('reset'); }}>Forgot password?</button>
-                  <button type="button" className="nf-text-btn" onClick={() => { setResendEmail(loginEmail); setMode('resend'); }}>Resend sign-up confirmation (new accounts only)</button>
+                  <PasswordField id="nf-login-password" label={tx('Password')} value={loginPassword} onChange={(event) => setLoginPassword(event.target.value)} required />
+                  <button type="submit" className="nf-pill border-0" disabled={loading}>{loading ? tx('Signing in…') : tx('Sign in')}</button>
+                  <button type="button" className="nf-text-btn" onClick={() => { setResetEmail(loginEmail); setMode('reset'); }}>{tx('Forgot password?')}</button>
+                  <button type="button" className="nf-text-btn" onClick={() => { setResendEmail(loginEmail); setMode('resend'); }}>{tx('Resend sign-up confirmation (new accounts only)')}</button>
                 </form>
               ) : (
                 <form onSubmit={handleRegister}>
-                  <label htmlFor="nf-reg-name">Full name</label>
+                  <label htmlFor="nf-reg-name">{tx('Full name')}</label>
                   <input id="nf-reg-name" required value={registerName} onChange={(event) => setRegisterName(event.target.value)} />
-                  <label htmlFor="nf-reg-email">Email</label>
+                  <label htmlFor="nf-reg-email">{tx('Email')}</label>
                   <input id="nf-reg-email" type="email" required value={registerEmail} onChange={(event) => setRegisterEmail(event.target.value)} />
-                  <label htmlFor="nf-reg-phone">Phone</label>
+                  <label htmlFor="nf-reg-phone">{tx('Phone')}</label>
                   <input id="nf-reg-phone" type="tel" required value={registerPhone} onChange={(event) => setRegisterPhone(event.target.value)} />
-                  <PasswordField id="nf-reg-password" label="Password" value={registerPassword} onChange={(event) => setRegisterPassword(event.target.value)} required />
+                  <PasswordField id="nf-reg-password" label={tx('Password')} value={registerPassword} onChange={(event) => setRegisterPassword(event.target.value)} required />
                   <label className="nf-check">
                     <input type="checkbox" checked={acceptTerms} onChange={(event) => setAcceptTerms(event.target.checked)} />
-                    <span>I accept the <Link to="/new/terms">terms and privacy policy</Link>.</span>
+                    <span>{tx('I accept the')} <Link to="/new/terms">{tx('terms and privacy policy')}</Link>.</span>
                   </label>
-                  <button type="submit" className="nf-pill border-0" disabled={loading}>{loading ? 'Creating account…' : 'Sign up'}</button>
+                  <button type="submit" className="nf-pill border-0" disabled={loading}>{loading ? tx('Creating account…') : tx('Sign up')}</button>
                 </form>
               )}
             </>
