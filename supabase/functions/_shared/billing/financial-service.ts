@@ -16,6 +16,7 @@ import {
   type AccountingProvider,
   type ContactInput,
   type ExternalContactRef,
+  type InvoiceInput,
 } from './accounting-provider.ts';
 import {
   bookingToInvoiceInput,
@@ -35,6 +36,15 @@ import {
   membershipPeriodToInvoiceInput,
   type MembershipPeriodIntentRow,
 } from './membership-mapper.ts';
+import {
+  billingAddressContactInput,
+  kidsEnrolmentToInvoiceInput,
+  kidsInvoiceApiReference,
+  kidsLateFeeAmount,
+  kidsLateFeeApiReference,
+  kidsLateFeeToInvoiceInput,
+  type KidsEnrolmentBillingRow,
+} from './kids-mapper.ts';
 
 export class BookingNotBillableError extends Error {
   override readonly name = 'BookingNotBillableError';
@@ -60,6 +70,7 @@ export interface BillingDocumentRow {
   booking_id?: string | null;
   camp_registration_id?: string | null;
   membership_period_intent_id?: string | null;
+  kids_enrolment_id?: string | null;
   provider: string;
   external_id: string;
   document_nr: string | null;
@@ -75,6 +86,7 @@ export interface BillingOperationRow {
   booking_id?: string | null;
   camp_registration_id?: string | null;
   membership_period_intent_id?: string | null;
+  kids_enrolment_id?: string | null;
   billing_document_id?: string | null;
   status: string;
   attempts: number;
@@ -947,6 +959,330 @@ export function createMembershipInvoiceRepo(supabaseUrl: string, serviceRoleKey:
         },
       );
       if (!res.ok) throw new Error(`db mark membership intent invoiced failed: ${res.status}`);
+    },
+  };
+}
+
+// --- Kids semester enrolment (feature 013, contracts/backend.md §6) ----------
+
+export class KidsNotBillableError extends Error {
+  override readonly name = 'KidsNotBillableError';
+}
+
+export interface KidsInvoiceRepo {
+  getKidsEnrolment(enrolmentId: string): Promise<KidsEnrolmentBillingRow | null>;
+  findKidsDocument(apiReference: string): Promise<BillingDocumentRow | null>;
+  insertKidsDocument(row: BillingDocumentRow & { kids_enrolment_id: string }): Promise<BillingDocumentRow>;
+  findOperation(idempotencyKey: string): Promise<BillingOperationRow | null>;
+  upsertOperation(row: BillingOperationRow): Promise<void>;
+  getProfile(userId: string): Promise<AgcProfileRow | null>;
+  findContactByUser(userId: string): Promise<{ external_id: string; email_snapshot: string } | null>;
+  upsertContact(row: { user_id: string; provider: string; external_id: string; email_snapshot: string }): Promise<void>;
+  setRegistrationBillingContact(registrationId: string, externalId: string): Promise<void>;
+  markInvoiceIssued(enrolmentId: string, documentId: string): Promise<void>;
+  markLateFee(enrolmentId: string, documentId: string, amount: number): Promise<void>;
+  insertEvent(event: {
+    event_type: string;
+    kids_enrolment_id: string;
+    billing_document_id?: string | null;
+    details?: Record<string, unknown>;
+  }): Promise<void>;
+}
+
+export interface KidsInvoiceDeps {
+  provider: AccountingProvider;
+  repo: KidsInvoiceRepo;
+  config: BexioConfig;
+  now?: () => Date;
+}
+
+export interface KidsIssueResult extends IssueInvoiceResult {
+  enrolment: KidsEnrolmentBillingRow;
+}
+
+/**
+ * Contact for Kids invoices (R15): a different billing address gets its own
+ * Bexio contact, created once and stored on the registration; otherwise the
+ * parent's usual contact, as for camps.
+ */
+async function kidsContact(deps: KidsInvoiceDeps, e: KidsEnrolmentBillingRow): Promise<ExternalContactRef> {
+  const { provider, repo, config } = deps;
+  if (e.billing_address) {
+    if (e.billing_contact_external_id) return { externalId: e.billing_contact_external_id };
+    const input = billingAddressContactInput(e);
+    const countryId = resolveBexioCountryId('CH', config.countries);
+    if (countryId) input.countryId = countryId;
+    const ref = await provider.createContact(input);
+    await repo.setRegistrationBillingContact(e.registration_id, ref.externalId);
+    await repo.insertEvent({
+      event_type: 'contact.linked',
+      kids_enrolment_id: e.id,
+      details: { provider: provider.name, billing_address: true },
+    });
+    return ref;
+  }
+  const profile = await repo.getProfile(e.parent_id);
+  if (!profile?.email) throw new KidsNotBillableError(`kids enrolment ${e.id} has no billable profile`);
+  const stored = await repo.findContactByUser(e.parent_id);
+  if (stored) return { externalId: stored.external_id };
+  let ref = await provider.findContactByEmail(profile.email);
+  if (!ref) ref = await provider.createContact(billingContactInput(profile, config));
+  await repo.upsertContact({
+    user_id: e.parent_id,
+    provider: provider.name,
+    external_id: ref.externalId,
+    email_snapshot: profile.email,
+  });
+  await repo.insertEvent({ event_type: 'contact.linked', kids_enrolment_id: e.id, details: { provider: provider.name } });
+  return ref;
+}
+
+async function issueKidsDocument(
+  deps: KidsInvoiceDeps,
+  e: KidsEnrolmentBillingRow,
+  opts: {
+    kind: 'kids_invoice_issue' | 'kids_late_fee_issue';
+    idempotencyKey: string;
+    apiReference: string;
+    eventType: string;
+    build: (contact: ExternalContactRef, now: Date) => InvoiceInput;
+    record: (documentId: string) => Promise<void>;
+  },
+): Promise<IssueInvoiceResult> {
+  const { provider, repo } = deps;
+  const now = deps.now?.() ?? new Date();
+  const existingOp = await repo.findOperation(opts.idempotencyKey);
+  try {
+    const contact = await kidsContact(deps, e);
+    let invoice = await provider.findInvoiceByApiReference(opts.apiReference);
+    if (!invoice) {
+      const draft = await provider.createInvoice(opts.build(contact, now));
+      invoice = await provider.issueInvoice({ externalId: draft.externalId });
+    }
+    const document = await repo.insertKidsDocument({
+      kids_enrolment_id: e.id,
+      booking_id: null,
+      camp_registration_id: null,
+      membership_period_intent_id: null,
+      provider: provider.name,
+      external_id: invoice.externalId,
+      document_nr: invoice.documentNr,
+      api_reference: opts.apiReference,
+      status: invoice.status === 'unknown' || invoice.status === 'draft' ? 'issued' : invoice.status,
+      total: invoice.total,
+      currency: 'CHF',
+    });
+    await opts.record(document.id!);
+    await repo.upsertOperation({
+      kind: opts.kind,
+      idempotency_key: opts.idempotencyKey,
+      kids_enrolment_id: e.id,
+      billing_document_id: document.id ?? null,
+      status: 'succeeded',
+      attempts: (existingOp?.attempts ?? 0) + 1,
+      next_retry_at: null,
+      last_error: null,
+    });
+    await repo.insertEvent({
+      event_type: opts.eventType,
+      kids_enrolment_id: e.id,
+      billing_document_id: document.id ?? null,
+      details: { provider: provider.name, document_nr: invoice.documentNr, total: invoice.total },
+    });
+    log({ event: opts.eventType, enrolmentId: e.id, documentNr: invoice.documentNr });
+    return { document, reused: false };
+  } catch (err) {
+    if (err instanceof ProviderAuthError || err instanceof ProviderUnavailableError) {
+      const attempts = (existingOp?.attempts ?? 0) + 1;
+      await repo.upsertOperation({
+        kind: opts.kind,
+        idempotency_key: opts.idempotencyKey,
+        kids_enrolment_id: e.id,
+        status: 'pending',
+        attempts,
+        next_retry_at: nextRetryAt(attempts, now),
+        last_error: err.name,
+      });
+      log({ event: `${opts.kind}_enqueued`, enrolmentId: e.id, error: err.name, attempts });
+    }
+    throw err;
+  }
+}
+
+/** Semester invoice for an enrolment with days assigned. Idempotent. */
+export async function issueInvoiceForKidsEnrolment(
+  deps: KidsInvoiceDeps,
+  enrolmentId: string,
+): Promise<KidsIssueResult> {
+  const { repo, config } = deps;
+  const apiReference = kidsInvoiceApiReference(enrolmentId);
+  const e = await repo.getKidsEnrolment(enrolmentId);
+  if (!e) throw new KidsNotBillableError(`kids enrolment ${enrolmentId} was not found`);
+
+  const existing = await repo.findKidsDocument(apiReference);
+  if (existing) {
+    if (!e.invoice_document_id) await repo.markInvoiceIssued(enrolmentId, existing.id!);
+    return { document: existing, reused: true, enrolment: e };
+  }
+  if (e.status !== 'waiting_payment' || e.sessions == null || e.total_amount == null) {
+    throw new KidsNotBillableError(`kids enrolment ${enrolmentId} is not waiting for payment`);
+  }
+  const result = await issueKidsDocument(deps, e, {
+    kind: 'kids_invoice_issue',
+    idempotencyKey: `kids-enrolment:${enrolmentId}:invoice:v1`,
+    apiReference,
+    eventType: 'kids.invoice.issued',
+    build: (contact, now) => kidsEnrolmentToInvoiceInput(e, contact, config, now),
+    record: (documentId) => repo.markInvoiceIssued(enrolmentId, documentId),
+  });
+  return { ...result, enrolment: e };
+}
+
+/** Late-fee invoice, once, same contact as the semester invoice. */
+export async function issueKidsLateFee(
+  deps: KidsInvoiceDeps,
+  enrolmentId: string,
+): Promise<KidsIssueResult & { amount: number }> {
+  const { repo, config } = deps;
+  const apiReference = kidsLateFeeApiReference(enrolmentId);
+  const e = await repo.getKidsEnrolment(enrolmentId);
+  if (!e) throw new KidsNotBillableError(`kids enrolment ${enrolmentId} was not found`);
+  const amount = kidsLateFeeAmount(e);
+
+  const existing = await repo.findKidsDocument(apiReference);
+  if (existing) {
+    if (!e.late_fee_document_id) await repo.markLateFee(enrolmentId, existing.id!, Number(existing.total));
+    return { document: existing, reused: true, enrolment: e, amount: Number(existing.total) };
+  }
+  if (e.status !== 'waiting_payment' || !e.invoice_document_id || amount <= 0) {
+    throw new KidsNotBillableError(`kids enrolment ${enrolmentId} cannot get a late fee`);
+  }
+  const result = await issueKidsDocument(deps, e, {
+    kind: 'kids_late_fee_issue',
+    idempotencyKey: `kids-enrolment:${enrolmentId}:late-fee:v1`,
+    apiReference,
+    eventType: 'kids.late_fee.issued',
+    build: (contact, now) => kidsLateFeeToInvoiceInput(e, contact, config, now),
+    record: (documentId) => repo.markLateFee(enrolmentId, documentId, amount),
+  });
+  return { ...result, enrolment: e, amount };
+}
+
+const KIDS_DOC_SELECT =
+  'id,kids_enrolment_id,provider,external_id,document_nr,api_reference,status,total,currency';
+
+export function createPostgrestKidsInvoiceRepo(supabaseUrl: string, serviceRoleKey: string): KidsInvoiceRepo {
+  const headers = {
+    apikey: serviceRoleKey,
+    Authorization: `Bearer ${serviceRoleKey}`,
+    'Content-Type': 'application/json',
+  };
+
+  async function selectOne<T>(table: string, query: string): Promise<T | null> {
+    const res = await fetch(`${supabaseUrl}/rest/v1/${table}?${query}`, { headers });
+    if (!res.ok) throw new Error(`db select ${table} failed: ${res.status}`);
+    const rows = (await res.json()) as T[];
+    return rows[0] ?? null;
+  }
+
+  async function send(method: string, path: string, body: unknown, what: string): Promise<Response> {
+    const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
+      method,
+      headers: { ...headers, Prefer: 'return=minimal' },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) throw new Error(`db ${what} failed: ${res.status}`);
+    return res;
+  }
+
+  const one = <T>(v: T | T[] | null | undefined): T | null => (Array.isArray(v) ? v[0] ?? null : v ?? null);
+
+  return {
+    getKidsEnrolment: async (id) => {
+      const row = await selectOne<Record<string, unknown>>(
+        'kids_enrolments',
+        `id=eq.${id}&select=id,parent_id,registration_id,status,duration_minutes,days_per_week,start_week,sessions,` +
+          'price_per_session,base_amount,sibling_pct,sibling_amount,manual_adjustment,manual_adjustment_reason,' +
+          'total_amount,invoice_document_id,late_fee_document_id,' +
+          'semester:kids_semesters(name),child:children(first_name,last_name),' +
+          'registration:kids_registrations(language,guardian_name,email,phone,billing_address,billing_contact_external_id),' +
+          'invoice:billing_documents!kids_enrolments_invoice_document_id_fkey(document_nr)',
+      );
+      if (!row) return null;
+      const settings = await selectOne<{ late_fee_pct: string }>('kids_pricing_settings', 'id=is.true&select=late_fee_pct');
+      const semester = one(row.semester as { name: string });
+      const child = one(row.child as { first_name: string; last_name: string });
+      const reg = one<Record<string, string | null>>(row.registration as Record<string, string | null>);
+      const invoice = one(row.invoice as { document_nr: string | null });
+      return {
+        ...(row as unknown as KidsEnrolmentBillingRow),
+        semester_name: semester?.name ?? '',
+        child_first_name: child?.first_name ?? '',
+        child_last_name: child?.last_name ?? '',
+        language: reg?.language ?? 'EN',
+        guardian_name: reg?.guardian_name ?? '',
+        email: reg?.email ?? '',
+        phone: reg?.phone ?? null,
+        billing_address: reg?.billing_address ?? null,
+        billing_contact_external_id: reg?.billing_contact_external_id ?? null,
+        invoice_document_nr: invoice?.document_nr ?? null,
+        late_fee_pct: settings?.late_fee_pct ?? '10',
+      };
+    },
+    findKidsDocument: (apiReference) =>
+      selectOne('billing_documents', `api_reference=eq.${encodeURIComponent(apiReference)}&kids_enrolment_id=not.is.null&select=${KIDS_DOC_SELECT}`),
+    insertKidsDocument: async (row) => {
+      await send('POST', 'billing_documents', row, 'insert billing_documents');
+      const saved = await selectOne<BillingDocumentRow>(
+        'billing_documents',
+        `api_reference=eq.${encodeURIComponent(row.api_reference)}&kids_enrolment_id=not.is.null&select=${KIDS_DOC_SELECT}`,
+      );
+      return saved ?? row;
+    },
+    findOperation: (key) =>
+      selectOne(
+        'billing_operations',
+        `idempotency_key=eq.${encodeURIComponent(key)}&select=kind,idempotency_key,kids_enrolment_id,billing_document_id,status,attempts,next_retry_at,last_error`,
+      ),
+    upsertOperation: async (row) => {
+      const res = await fetch(`${supabaseUrl}/rest/v1/billing_operations?on_conflict=idempotency_key`, {
+        method: 'POST',
+        headers: { ...headers, Prefer: 'resolution=merge-duplicates' },
+        body: JSON.stringify(row),
+      });
+      if (!res.ok) throw new Error(`db upsert billing_operations failed: ${res.status}`);
+    },
+    getProfile: (userId) =>
+      selectOne(
+        'profiles',
+        `id=eq.${userId}&select=id,full_name,first_name,last_name,email,phone,address,postal_code,city,country,country_code`,
+      ),
+    findContactByUser: (userId) =>
+      selectOne('billing_contacts', `user_id=eq.${userId}&select=external_id,email_snapshot`),
+    upsertContact: async (row) => {
+      const res = await fetch(`${supabaseUrl}/rest/v1/billing_contacts?on_conflict=user_id`, {
+        method: 'POST',
+        headers: { ...headers, Prefer: 'resolution=merge-duplicates' },
+        body: JSON.stringify(row),
+      });
+      if (!res.ok) throw new Error(`db upsert billing_contacts failed: ${res.status}`);
+    },
+    setRegistrationBillingContact: async (registrationId, externalId) => {
+      await send(
+        'PATCH',
+        `kids_registrations?id=eq.${registrationId}&billing_contact_external_id=is.null`,
+        { billing_contact_external_id: externalId },
+        'set kids billing contact',
+      );
+    },
+    markInvoiceIssued: async (enrolmentId, documentId) => {
+      await send('POST', 'rpc/kids_mark_invoice_issued', { p_enrolment_id: enrolmentId, p_document_id: documentId }, 'kids_mark_invoice_issued');
+    },
+    markLateFee: async (enrolmentId, documentId, amount) => {
+      await send('POST', 'rpc/kids_mark_late_fee', { p_enrolment_id: enrolmentId, p_document_id: documentId, p_amount: amount }, 'kids_mark_late_fee');
+    },
+    insertEvent: async (event) => {
+      await send('POST', 'billing_events', { details: {}, ...event }, 'insert billing_events');
     },
   };
 }

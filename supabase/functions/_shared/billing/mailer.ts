@@ -4,6 +4,13 @@
  * Secrets: SENDGRID_API_KEY / RESEND_API_KEY. From: no-reply@agcpadelacademy.com
  */
 
+import {
+  kidsCopy,
+  type AssignedEmail as KidsAssignedEmail,
+  type LateFeeEmail as KidsLateFeeEmail,
+  type ReminderEmail as KidsReminderEmail,
+} from '../kids/kids-copy.ts';
+
 const FROM_EMAIL = 'no-reply@agcpadelacademy.com';
 const FROM_NAME = 'AGC Padel Academy';
 
@@ -171,4 +178,27 @@ Sie können die Rechnung auch jederzeit unter «My Payments» in der AGC Padel A
 
 Thank you / Vielen Dank,
 AGC Padel Academy`;
+}
+
+// --- Kids semester enrolment emails (feature 013, contracts/backend.md §7) ---
+// Texts live in _shared/kids/kids-copy.ts, in the registration language.
+
+export interface RenderedEmail {
+  subject: string;
+  html: string;
+}
+
+export function kidsAssignedEmail(language: string, p: KidsAssignedEmail): RenderedEmail {
+  const c = kidsCopy(language).email;
+  return { subject: c.assignedSubject(p.child, p.semester), html: c.assignedHtml(p) };
+}
+
+export function kidsReminderEmail(language: string, p: KidsReminderEmail): RenderedEmail {
+  const c = kidsCopy(language).email;
+  return { subject: c.reminderSubject(p.documentNr), html: c.reminderHtml(p) };
+}
+
+export function kidsLateFeeEmail(language: string, p: KidsLateFeeEmail): RenderedEmail {
+  const c = kidsCopy(language).email;
+  return { subject: c.lateFeeSubject(p.documentNr), html: c.lateFeeHtml(p) };
 }
