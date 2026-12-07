@@ -1,38 +1,49 @@
 # UI contracts — 013 Kids semester enrolment
 
-Texts in English first (spec assumption); the `/new` five-language texts are added for the visible labels that `newContent.js` already covers. No purchase on the current website (FR-018).
+All parent-facing texts in the five `/new` languages (EN, ES, DE, FR, IT), chosen automatically from the language the parent is reading the website in (`useNewLanguage`). No purchase on the current website (FR-018).
 
 ## Parent — new website (`/new`, needs Track B)
 
 ### Kids page `/new/kids`
-- Existing semester / prices / missed-sessions sections stay. Add the sibling discount line (5 % with two children, 10 % with three or more; a sibling who joins later gets it on their own price).
+- Existing semester / prices / missed-sessions sections stay; the missed-sessions text says: no 48-hour rule, make-up only with a doctor's certificate, same semester.
+- Add the sibling discount line (5 % with two children bought together, 10 % with three or more; a sibling who joins later gets it on their own price).
+- "First class free" becomes: "New to the academy? The first trial class is free — contact us (contact page or WhatsApp) to arrange it."
 - Button **Register** → `/new/kids/register` (sign in first, then come back).
 
-### `/new/kids/register` — two steps, one page
-**Step 1 — Registration form** (component `KidsRegistrationForm`)
-- Parent/guardian: name and email (read-only from profile), phone, address — pre-filled.
-- Emergency contact: name, phone (country prefix first, as in `ChildForm`).
-- Children, 1 to 3 ("Add another child"): pick an existing child (pre-filled) or a new one; first name, last name, date of birth (DD.MM.YYYY), padel experience, training notes (helper text: "The academy chooses days and group"), allergies / medical / important information, photo/video consent (Yes / No, no default), and one terms checkbox for the whole form.
-- **Submit** → shows "Registration sent to the academy", then **Next**.
-- Field list to be matched against the Junior Academy form (research R6).
+### `/new/kids/register` — two steps
+**Step 1 — Registration form** (`KidsRegistrationForm`)
 
-**Step 2 — Choose the semester package** (component `KidsPurchaseStep`)
+1. *Parent or legal guardian*: full name, relationship (father / mother / legal guardian), address, postcode and city, phone, email (pre-filled from profile), billing address if different (optional).
+2. *Emergency contact*: full name, relationship to the child, phone (country prefix first, as in `ChildForm`).
+3. *Child* (repeated by **Add a sibling**, up to 3; a saved child can be picked and is pre-filled):
+   - full name, date of birth (DD.MM.YYYY), age (shown, computed), school attended;
+   - padel experience (none · under one year · one to two years · over two years · plays or played competitions), other sports or remarks;
+   - training programme (Baby Padel 3–5 · Mini Padel 5–7 · Padel School 7–9 · Junior Development 10–12 · Junior Pre-Competition 13–16 · Competition Team 10–16 · level assessment needed); soft warning if the age does not match;
+   - preferred days Monday–Friday (optional; helper text "The academy decides days and time");
+   - duration (60 / 90 min) and days a week (1 / 2 / 3) — 90 min and 3 days only shown for Pre-Competition and Competition Team;
+   - medical or important information: No / Yes + details (required choice);
+   - photo/video: Yes / No (required, no default).
+4. *Conditions* (full text visible; versioned per semester): whole-semester commitment, no refund, no cancellation once bought, no 48-hour rule, make-up only with a doctor's certificate in the same semester, group placement by the academy, use of data. Three required boxes: "The information is correct and I am authorised to register the child(ren)", "I accept the registration, payment and attendance conditions", "I have stated the photo/video choice for each child".
+5. *Signature*: full name and place (typed). Date shown, recorded by the server.
+- **Submit** → "Registration sent. A copy (PDF) is on its way to your email." with a link to the PDF, then **Next**.
+
+**Step 2 — Semester and start week** (`KidsPurchaseStep`)
 - Semester picker (open semesters only).
-- Per child: duration (60 / 90 min), days a week (1 / 2 / 3), start week (list of counting weeks with dates; first = next week not started).
-- Summary from `kids_quote_preview`: sessions (estimate), price per session, first class free, sibling discount, total per child, total of the purchase, and the note "Exact amount on the invoice, after the academy assigns the days; public holidays on those days are deducted."
-- Rules box: fixed days chosen by the academy; missed sessions are not made up (except doctor's certificate, same semester); no refund and no cancellation once bought.
-- **Confirm** → `kids_purchase` → "Done. We will send you the days and the invoice."
-- Leaving after step 1: the profile shows "Registration sent — choose package" for those children.
+- Per child (product from step 1, read-only): start week list with dates (first = next week not started).
+- Summary from `kids_quote_preview`: estimated sessions, price per session, sibling discount, total per child and for the purchase; note "Exact amount on the invoice once the academy assigns the days; school-free days on those days are not charged."
+- Rules box (same as conditions, short).
+- **Confirm** → `kids_purchase` → "Done. We will send you the days, times and the invoice."
+- Leaving after step 1: the profile shows "Registered — choose start week".
 
-### Profile `/new/profile` and `/new/children`
-- Section **Kids Academy** (component `KidsEnrolmentsSection`): one card per child: semester, product, start week, status (`Waiting for group`, `Waiting for payment`, `Active`, `Ended`, `Cancelled`), group and weekdays/times once assigned, sessions, total, invoice link (existing invoice dialog).
-- Switch "Continues next semester" (US5) with the explanation that the current semester cannot be cancelled.
-- Button "Enrol for <next semester>" for children that continue, going to step 2 directly.
-- Shown on the same profile as the adult membership section (FR-025).
+### Profile `/new/profile` and `/new/children` (`KidsEnrolmentsSection`)
+- One card per child: semester, programme, product, start week, status (Waiting for group / Waiting for payment / Active / Ended / Cancelled), group(s) with weekday and time once assigned, sessions, total, invoice link, registration PDF link, "reminder sent" / "late fee" notes when they exist.
+- Switch "Continues next semester" with the explanation that the current semester cannot be cancelled.
+- Button "Enrol for <next semester>" (goes to step 2; asks to confirm the form answers are still correct).
+- On the same profile as the adult membership section.
 
 ## Admin — existing Admin dashboard, new tab **Kids** (`KidsAdminPanel`, reused by `/new/admin`)
 
-1. **Semesters**: list; create/edit name and dates; closures as date ranges with reason; live preview of sessions per weekday and excluded dates; status Draft / Open / Closed.
+1. **Semesters**: list; create/edit name and dates; closures as date ranges with reason; live preview of sessions per weekday and excluded dates; Draft / Open / Closed. Seeded drafts for spring and autumn 2027 to review and open.
 2. **Kids groups**: list/create/edit (name, weekday, time from–to, capacity, active).
-3. **Enrolments**: filter by semester and status; columns child, parent, product, start week, estimate/total, status, invoice; actions Assign (pick N groups of the right duration on different weekdays, see final price before confirming), Reassign (reason), Adjust (reason), Cancel (reason), Retry invoice; "Not continuing" flag visible.
-4. **Registrations**: list with link to details (incl. medical notes), "email not sent" flag.
+3. **Enrolments**: filter by semester and status; columns child, age, programme, experience, preferred days, product, start week, estimate/total, status, invoice, reminder, late fee, "not continuing"; actions Assign (N groups of the right duration on different weekdays; final price shown before confirming), Change product, Reassign, Adjust, Cancel, Retry invoice. Medical information shown in the detail view only.
+4. **Registrations**: list with date, parent, children, language, email status; **Download PDF** per registration; **Download spreadsheet** (semester or year) → CSV for Excel with one row per child.

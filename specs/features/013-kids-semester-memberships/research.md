@@ -25,14 +25,15 @@ All findings checked against `origin/main` at `be71c5a` (PR #4, feature 012, mer
 
 ## R4. Where prices are computed
 
-- **Decision**: one Postgres function `kids_quote(...)` is the only pricing engine (FR-005–FR-009, FR-012). It returns, per child: sessions, rate, base, first-class deduction, sibling percentage and amount, total, Club and Academy shares. The purchase RPC stores its result on the enrolment (snapshot, FR-004); the assignment step calls it again with the real weekdays to fix the final amount. The screens only display what it returns.
+- **Decision**: one Postgres function `kids_quote(...)` is the only pricing engine (FR-005–FR-009). It returns, per child: sessions, rate, base, sibling percentage and amount, total, Club and Academy shares. The purchase RPC stores its result on the enrolment (snapshot, FR-004); the assignment step calls it again with the real weekdays to fix the final amount. The screens only display what it returns.
 - **Rationale**: issue #25 forbids a second pricing engine in the UI; `numeric` arithmetic in SQL is exact to the cent; `tests/sql` can assert the examples (17 × 22.50 = 382.50, autumn 2026 = 17 sessions).
 - **Rules encoded** (from the spec):
   - chargeable sessions = dates of the child's weekdays with `date ≥ start_week` and `≤ semester end`, minus closure dates;
   - estimate before assignment = sum of the N largest weekday counts from the start week (so final ≤ estimate);
-  - first free class = one session's price off, only if the child has no earlier non-cancelled Kids enrolment;
   - sibling percentage for the children of one purchase = `pct(k + m)` where `k` = siblings already live in that semester and `m` = children in this purchase; `pct(1)=0`, `pct(2)=5`, `pct(≥3)=10`; existing enrolments never change. This gives "5 % / 10 % on the total" when bought together and "only the newcomer" when one joins later;
-  - discount applied after the first-class deduction, rounded to the cent (half up) per child.
+  - no free-class deduction (spec decision 20: the trial class is arranged outside the website);
+  - discount rounded to the cent (half up) per child;
+  - allowed products depend on the programme: 90 min and 3 days only for `junior_pre_competition` and `competition_team` (FR-005a), checked in the database, not only in the form.
 
 ## R5. Calendar
 
@@ -43,7 +44,7 @@ All findings checked against `origin/main` at `be71c5a` (PR #4, feature 012, mer
 
 - **Finding**: children already hold name, date of birth, padel level, allergies, emergency contact, avatar (`0014`, `0016`). The Junior Academy form itself is not in the repository.
 - **Decision**: Edge Function `kids-submit-registration` (JWT, owner checks like camps) upserts the parent's children, writes one `kids_registrations` row and one `kids_registration_children` row per child (snapshot incl. medical notes, photo/video consent, terms acceptance with timestamp), and emails the academy a summary. Recipient: env `KIDS_REGISTRATION_EMAIL`, falling back to `info@agcpadel.com` (the address already printed on invoices by `generate-invoice-pdf`). Setting the env var is a separate step that needs the person's permission.
-- **Open item for the person**: send the Junior Academy form so the field list in `contracts/ui.md` can be matched one by one.
+- **Resolved 2026-12-07**: the paper form was shared; fields in R11, PDF in R13, language in R12.
 
 ## R7. Purchase
 
@@ -51,15 +52,51 @@ All findings checked against `origin/main` at `be71c5a` (PR #4, feature 012, mer
 
 ## R8. Assignment, invoice, activation
 
-- **Decision**: Edge Function `kids-admin` (admin only) with actions `assign` (set groups/weekdays → final quote → status `waiting_payment` → issue invoice → email the parent days, group and invoice PDF), `reassign` (audited, no price change; any money difference is a manual adjustment), `adjust` (FR-010), `cancel` (only before invoice; after invoice the Admin cancels in Bexio first). Activation happens in `bexio-reconcile` (R3). `ended` is derived from the semester end date in the read views, not written by a job.
+- **Decision**: Edge Function `kids-admin` (admin only) with actions `assign` (set groups/weekdays → final quote → status `waiting_payment` → issue invoice → email the parent days, group and invoice PDF), `reassign` (audited, no price change; any money difference is a manual adjustment), `change_product` (programme, duration, days; recomputes the price only before the invoice, FR-010a), `adjust` (FR-010), `cancel` (only before invoice; after invoice the Admin cancels in Bexio first). Activation happens in `bexio-reconcile` (R3). `ended` is derived from the semester end date in the read views, not written by a job.
 
 ## R9. Migrations and order
 
 - Production head is `0028`. This feature adds:
-  - `0029_f118_kids_semesters.sql` — semesters, closures, `groups.program`, price rules and settings, registrations, enrolments, enrolment groups, state events, calendar and pricing functions, purchase RPCs, RLS.
-  - `0030_f118_kids_billing.sql` — `kids_enrolment_id` on billing tables, checks, operation kind, `activate_kids_enrolment`.
+  - `0029_f118_kids_semesters.sql` — semesters, closures, `groups.program`, price rules and settings, registrations, enrolments, enrolment groups, state events, calendar and pricing functions, purchase RPCs, export view, private bucket `kids-registrations`, draft semesters with closures (R17), RLS.
+  - `0030_f118_kids_billing.sql` — `kids_enrolment_id` on billing tables, checks, operation kinds (`kids_invoice_issue`, `kids_late_fee_issue`), reminder/fee columns, `activate_kids_enrolment`, daily `pg_cron` job calling `kids-collection-run`.
 - Each is applied separately with the person's explicit yes, after `supabase migration list`, followed by its `tests/sql` assertions.
 
 ## R10. Deadline
 
 - Today 2026-12-07; the person is away 19–27 December; spring 2027 must be on sale early January. Proposed order: Track A user stories by ~16 December (backend + Admin panel usable on the current Admin page), migrations applied with permission before the 19th, Track B (new website on `main`) in parallel, parent screens mounted on `/new` right after Track B. The Admin can create spring 2027 and its Kids groups before the 19th.
+
+## R11. Registration fields (paper form, 2026-12-07)
+
+- **Finding**: the academy's paper form "Anmeldeformular – ein Kind" (German, August–December 2026) has: guardian (name, relationship father/mother/legal guardian, address, postcode/city, phone, email, billing address if different), emergency contact (name, relationship, phone), child (name, date of birth, age, school, padel experience in 5 options, other sports/remarks, programme in 7 options, training days, time/group, frequency, medical yes/no + details), photo/video yes/no, conditions with 11 boxes, signature with name, place, date.
+- **Decision**: same questions on the website (spec FR-028) with these changes from the product owner: training days become optional **preferred days**, no time/group field, duration added, programme limits the products (FR-005a), conditions rewritten (no 48-hour rule), 11 boxes reduced to 3, typed name instead of drawn signature. The filled form the product owner shared contains a real family's data; it was not copied anywhere.
+
+## R12. Language
+
+- **Finding**: `/new` stores the visitor's language in `localStorage` (`agc-new-language`), codes `EN`, `ES`, `DE`, `FR`, `IT` (`newLanguage.jsx`, `newContent.js`).
+- **Decision**: the form labels and conditions live in `newContent.js` (five languages, like the rest of `/new`). The browser sends the current code with the registration; it is stored on `kids_registrations.language` and used for the PDF, the parent's emails (registration copy, days assigned, reminder) and the late-fee notice. Edge Function texts live in `_shared/kids/kids-copy.ts` in the same five languages. The academy's copy uses the same PDF.
+
+## R13. Registration PDF and storage
+
+- **Finding**: PDFs are already produced in Edge Functions with `pdf-lib@1.17.1` (`generate-invoice-pdf`); the constitution keeps PDF generation server-side.
+- **Decision**: `kids-submit-registration` builds the PDF with `pdf-lib`, stores it in a new **private** Storage bucket `kids-registrations` at `{parent_id}/{registration_id}.pdf` (owner-path-or-admin policies like `child-avatars` in `0016`), and attaches it to both emails. The Admin panel lists all registrations with a download link (signed URL). This is "the folder" the product owner asked for; the email is the second copy.
+
+## R14. Spreadsheet of registered children
+
+- **Decision**: Admin button "Download spreadsheet" in the Kids panel. It calls the read-only view `kids_registration_export` (Admin only) and builds a CSV in the browser: UTF-8 with BOM, semicolon separator, so Swiss Excel opens it with accents and umlauts. One row per child: every form field, registration date, language, semester, product, start week, status, groups/days, sessions, total, invoice number and payment state. Generated on demand, so it always contains every registration so far; nothing to maintain.
+- **Alternatives rejected**: a file that grows on each registration (can get out of step, needs storage writes and locking); a Google Sheet (new external service and credentials); `.xlsx` (needs a new library; CSV is enough for now).
+
+## R15. Billing address different from the home address
+
+- **Finding**: Bexio invoices take their address from the Bexio contact; one contact per user is stored today (`billing_contacts`, filled from `profiles`).
+- **Decision**: when a registration has a different billing address, `issueInvoiceForKidsEnrolment` creates (once) a second Bexio contact for that address, stores its id on the registration (`billing_contact_external_id`), and uses it for that family's Kids invoices of that registration. The parent's main contact and adult invoices are not touched.
+
+## R16. Reminder and late fee
+
+- **Finding**: adults (F1.26) send one reminder on the 20th and F1.09 creates a 10 % cancel fee invoiced through the same path; jobs run with `pg_cron` + `net.http_post` (`0025`).
+- **Decision**: new scheduled Edge Function `kids-collection-run`, daily at 08:00 Europe/Zurich: (1) semester invoices issued ≥ 20 days ago, not fully paid, no reminder yet → one reminder email (parent's language) and `reminder_sent_at`; (2) issued ≥ 30 days ago, not fully paid, no fee yet → one late-fee invoice of 10 % (configuration `late_fee_pct`) through the Bexio path with idempotency key `kids-enrolment:<id>:late-fee:v1`, `late_fee_document_id` set. Nothing else is ever sent. Missed runs catch up once.
+- **Open for the product owner**: the fee percentage (assumed 10 %, as adults).
+
+## R17. Calendar data
+
+- **Finding**: official sources read on 2026-12-07: Schule Villmergen "Ferienplan" (version 03.08.2026, school years 2026/27–2029/30, plus the yearly school-free days) and the Aargau "Merkblatt Gesetzliche Feiertage" (Bezirk Bremgarten: New Year, Good Friday, Ascension, Corpus Christi, 1 August, Assumption, All Saints, Christmas, St Stephen; no Easter Monday, no Whit Monday). The school list is wider and is the one that rules (spec D9).
+- **Decision**: `0029` inserts **draft** semesters Spring 2027 and Autumn 2027 with their closures from the spec's *Calendar data*, and Autumn 2026 as `closed` (for the 17-session check). The Admin reviews and opens them; nothing is hard-coded in functions.

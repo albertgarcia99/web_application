@@ -6,10 +6,18 @@ Money is `numeric(10,2)`, CHF only. Dates are `date` in Europe/Zurich. Weekday n
 
 | Table | Use here | Change |
 |---|---|---|
-| `profiles` | parent (client), role, billing data | none |
-| `children` (`0014`, `0016`) | the child | none (registration updates its fields through the owner) |
+| `profiles` | parent (client), role, address, billing data | none |
+| `children` (`0014`, `0016`) | the child | none (registration updates its fields for the owner) |
 | `groups` (`0024`) | Kids groups, one weekday each | **add** `program text NOT NULL DEFAULT 'adults' CHECK (program IN ('adults','kids'))` |
-| `billing_documents`, `billing_operations`, `billing_events`, `notifications_log` | invoice, retries, audit, emails | **add** `kids_enrolment_id uuid` + extend exactly-one checks and operation kinds (`0030`) |
+| `billing_documents`, `billing_operations`, `billing_events`, `notifications_log` | invoices, retries, audit, emails | **add** `kids_enrolment_id uuid` (not unique on `billing_documents`: semester invoice + optional late-fee invoice) and extend exactly-one checks and operation kinds (`0030`) |
+
+## Enumerations (CHECK constraints)
+
+- `programme`: `baby_padel` (3–5), `mini_padel` (5–7), `padel_school` (7–9), `junior_development` (10–12), `junior_pre_competition` (13–16), `competition_team` (10–16), `level_assessment`.
+- `experience`: `none`, `under_1_year`, `1_to_2_years`, `over_2_years`, `competitions`.
+- `relationship` (guardian): `father`, `mother`, `legal_guardian`.
+- `language`: `EN`, `ES`, `DE`, `FR`, `IT`.
+- Allowed products (FR-005a): every programme → 60 min with 1 or 2 days; `junior_pre_competition` and `competition_team` → also 90 min and 3 days. Enforced by `kids_product_allowed(programme, duration, days)` used in RPCs and table checks.
 
 ## New tables (`0029`)
 
@@ -17,134 +25,126 @@ Money is `numeric(10,2)`, CHF only. Dates are `date` in Europe/Zurich. Weekday n
 | Column | Type | Rule |
 |---|---|---|
 | id | uuid PK | |
-| name | text | 1–80 chars, unique (e.g. "Spring 2027") |
+| name | text | unique, e.g. "Spring 2027" |
 | starts_on, ends_on | date | `ends_on > starts_on` |
 | status | text | `draft` → `open` → `closed` (Admin only) |
 | created_at, updated_at, updated_by | | |
 
-Only one semester sells at a time is **not** enforced: two may be `open` (current and next).
+Seeded (R17): Autumn 2026 `closed`, Spring 2027 `draft`, Autumn 2027 `draft`, with closures.
 
 ### `kids_semester_closures`
-| Column | Type | Rule |
-|---|---|---|
-| id | uuid PK | |
-| semester_id | uuid FK | |
-| starts_on, ends_on | date | `ends_on ≥ starts_on`, inside the semester |
-| reason_type | text | `school_holiday`, `public_holiday`, `academy_closure`, `other` |
-| note | text | optional, e.g. "Herbstferien Villmergen" |
-
-Overlapping closures exclude a date once (the calendar function uses `DISTINCT`).
+`id`, `semester_id`, `starts_on`, `ends_on` (≥ starts_on, inside the semester), `reason_type` (`school_holiday`, `school_free_day`, `public_holiday`, `academy_closure`, `other`), `note` (e.g. "Herbstferien Schule Villmergen"). Overlaps exclude a date once.
 
 ### `kids_price_rules`
-Six seeded rows; configuration, never edited in screens by parents.
-
-| Column | Type |
-|---|---|
-| id | uuid PK |
-| duration_minutes | smallint (60, 90) |
-| days_per_week | smallint (1–3) |
-| price_per_session | numeric(10,2) |
-| club_share_per_session | numeric(10,2) |
-| valid_from | date |
-
-Seed (valid from 2026-08-01): 60/1 25.00 club 5.00 · 60/2 22.50 · 60/3 20.00 · 90/1 37.50 club 7.50 · 90/2 35.00 · 90/3 32.50.
+`id`, `duration_minutes` (60/90), `days_per_week` (1–3), `price_per_session`, `club_share_per_session`, `valid_from`. Seed from 2026-08-01: 60/1 25.00, 60/2 22.50, 60/3 20.00 (club 5.00); 90/1 37.50, 90/2 35.00, 90/3 32.50 (club 7.50).
 
 ### `kids_pricing_settings` (single row)
-`sibling_pct_second` 5.00 · `sibling_pct_third_plus` 10.00 · `free_first_class` true.
+`sibling_pct_second` 5.00 · `sibling_pct_third_plus` 10.00 · `late_fee_pct` 10.00 · `reminder_after_days` 20 · `late_fee_after_days` 30.
 
 ### `kids_registrations`
-One submission of the registration form.
+One submission of the form.
 
 | Column | Type | Rule |
 |---|---|---|
 | id | uuid PK | |
-| parent_id | uuid FK profiles | = `auth.uid()` |
-| guardian_snapshot | jsonb | name, phone, email, address at submit |
-| emergency_name, emergency_phone | text | required |
-| terms_accepted_at | timestamptz | required |
-| academy_emailed_at | timestamptz | null until the academy email is sent (retry if null) |
+| parent_id | uuid FK profiles | = caller |
+| language | text | enumeration |
+| guardian_name, guardian_relationship, address, postal_code_city, phone, email | text | required |
+| billing_address | text | optional; if set, invoices go there (R15) |
+| billing_contact_external_id | text | Bexio contact for `billing_address`, set on first invoice |
+| emergency_name, emergency_relationship, emergency_phone | text | required |
+| accepted_correct_and_authorised, accepted_conditions, accepted_photo_choice | boolean | all true |
+| conditions_version | text | which conditions text was shown |
+| signed_name, signed_place | text | required |
+| signed_at | timestamptz | server time |
+| pdf_path | text | `{parent_id}/{id}.pdf` in bucket `kids-registrations` |
+| academy_emailed_at, parent_emailed_at | timestamptz | null until sent; retried |
 | created_at | timestamptz | |
 
 ### `kids_registration_children`
 | Column | Type | Rule |
 |---|---|---|
-| registration_id | uuid FK | |
-| child_id | uuid FK children | child owned by `parent_id` |
-| child_snapshot | jsonb | name, date of birth, experience at submit |
-| training_notes | text | informative only |
-| medical_notes | text | Admin + owner only |
-| photo_video_consent | boolean | required yes/no |
+| registration_id, child_id | uuid FK | child owned by `parent_id` |
+| full_name, date_of_birth | snapshot | |
+| school | text | optional |
+| experience | text | enumeration |
+| other_sports | text | optional |
+| programme | text | enumeration |
+| preferred_weekdays | smallint[] | optional, 1–5 |
+| duration_minutes, days_per_week | smallint | allowed for the programme |
+| has_medical_info | boolean | required |
+| medical_details | text | required if `has_medical_info`; Admin + owner only |
+| photo_video_consent | boolean | required |
 
 1 to 3 rows per registration.
 
 ### `kids_enrolments`
-One child in one semester with one product.
-
 | Column | Type | Rule |
 |---|---|---|
 | id | uuid PK | |
-| semester_id | uuid FK | semester `open` at purchase |
-| child_id | uuid FK children ON DELETE RESTRICT | |
-| parent_id | uuid FK profiles | owner |
-| registration_id | uuid FK | consent and terms come from here |
-| purchase_id | uuid | same value for children bought together |
-| duration_minutes, days_per_week | smallint | the product |
+| semester_id, child_id, parent_id, registration_id | uuid FK | |
+| purchase_id | uuid | same for children bought together |
+| programme, duration_minutes, days_per_week | | from the registration; Admin may change (FR-010a) |
 | start_week | date | a Monday of a counting week |
-| price_rule_id | uuid FK | rule used |
-| price_per_session, club_share_per_session | numeric | snapshot |
-| estimated_sessions, estimated_total | numeric/int | at purchase |
-| sessions | int | final, set at assignment |
-| base_amount | numeric | sessions × price |
-| first_class_deduction | numeric | 0 or one session |
-| sibling_pct, sibling_amount | numeric | snapshot, with `sibling_basis` jsonb (which siblings counted) |
+| price_rule_id, price_per_session, club_share_per_session | | snapshot |
+| estimated_sessions, estimated_total | | at purchase |
+| sessions, base_amount | | final, at assignment |
+| sibling_pct, sibling_amount, sibling_basis (jsonb) | | snapshot at purchase |
 | manual_adjustment, manual_adjustment_reason, manual_adjusted_by | | FR-010 |
 | total_amount, club_share_amount, academy_share_amount | numeric | final, ≥ 0 |
 | status | text | see states |
-| continues_next_semester | boolean | default true; parent sets false (US5) |
+| invoice_document_id, invoice_issued_at | | semester invoice |
+| reminder_sent_at | timestamptz | FR-035 |
+| late_fee_document_id, late_fee_amount, late_fee_issued_at | | FR-036 |
+| continues_next_semester | boolean | default true |
 | created_at, updated_at | | |
 
-Unique: one live enrolment (`status <> 'cancelled'`) per `(child_id, semester_id)` (FR-016).
+Unique: one live enrolment (`status <> 'cancelled'`) per `(child_id, semester_id)`.
 
 ### `kids_enrolment_groups`
-`enrolment_id`, `group_id` (program `kids`, duration = enrolment duration), `weekday` (copied from the group). Unique `(enrolment_id, weekday)`. Count must equal `days_per_week` before leaving `waiting_group`.
+`enrolment_id`, `group_id` (program `kids`, same duration), `weekday` (copied). Unique `(enrolment_id, weekday)`; count = `days_per_week` before leaving `waiting_group`.
 
 ### `kids_enrolment_events`
-Audit: `enrolment_id`, `event` (`purchased`, `assigned`, `reassigned`, `invoice_issued`, `activated`, `adjusted`, `cancelled`, `not_continuing`, `continuing`), `actor` (user id or `system`), `reason`, `details` jsonb, `created_at`.
+`enrolment_id`, `event` (`purchased`, `assigned`, `reassigned`, `product_changed`, `invoice_issued`, `reminder_sent`, `late_fee_issued`, `activated`, `adjusted`, `cancelled`, `not_continuing`, `continuing`), `actor` (user id or `system`), `reason`, `details`, `created_at`.
+
+### View `kids_registration_export` (Admin only)
+One row per registration child with all registration fields, plus semester, product, start week, status, weekdays and group names, sessions, total, invoice number and paid state. Feeds the spreadsheet (R14).
 
 ## States
 
 ```mermaid
 stateDiagram-v2
   [*] --> waiting_group: purchase (parent)
-  waiting_group --> waiting_payment: Admin assigns days + invoice issued
+  waiting_group --> waiting_payment: Admin assigns days, invoice issued
   waiting_group --> cancelled: Admin cancels
-  waiting_payment --> active: invoice fully paid (reconciliation, once)
-  waiting_payment --> cancelled: Admin cancels (after cancelling the invoice in Bexio)
+  waiting_payment --> active: semester invoice fully paid (once)
+  waiting_payment --> cancelled: Admin cancels (invoice cancelled in Bexio first)
   active --> [*]
 ```
 
-`ended` is shown, not stored: an `active` enrolment whose semester `ends_on < today`. If the invoice cannot be created, the enrolment stays `waiting_payment` with a pending `kids_invoice_issue` operation that the reconciliation job retries; the Admin list shows it.
+`ended` is shown, not stored: `active` and semester `ends_on < today`. Reminder and late fee are flags on `waiting_payment` enrolments; they do not change the status.
 
-## Functions (`0029` unless noted)
+## Functions
 
-| Function | Who | Returns / does |
+| Function | Who | Does |
 |---|---|---|
-| `kids_semester_calendar(semester_id)` | anyone signed in, open semesters; Admin all | teaching dates per weekday, excluded dates with reason |
-| `kids_semester_weeks(semester_id)` | same | Mondays of counting weeks, with remaining-session counts |
-| `kids_quote(semester_id, items, weekdays?)` | internal | the pricing engine (research R4) |
-| `kids_quote_preview(semester_id, items)` | parent | estimate for own children, no write |
-| `kids_purchase(registration_id, semester_id, items)` | parent | creates enrolments in `waiting_group` |
+| `kids_product_allowed(programme, duration, days)` | all | FR-005a |
+| `kids_semester_calendar(semester_id)` | signed in (open), Admin (all) | teaching dates per weekday, excluded dates with reason |
+| `kids_semester_weeks(semester_id)` | same | counting weeks with remaining sessions |
+| `kids_quote(...)` | internal | pricing engine (R4) |
+| `kids_quote_preview(semester_id, items)` | parent | estimate, no write |
+| `kids_purchase(registration_id, semester_id, items)` | parent | enrolments in `waiting_group` |
 | `kids_set_continuation(enrolment_id, continues)` | parent | US5 |
-| `kids_admin_assign(enrolment_id, group_ids[])` | service role (via `kids-admin`) | checks, final quote, `waiting_payment` |
-| `activate_kids_enrolment(enrolment_id, now)` (`0030`) | service role | `waiting_payment` → `active`, once, audited |
+| `kids_admin_assign(enrolment_id, group_ids[])` | service role via `kids-admin` | checks, final quote, `waiting_payment` |
+| `activate_kids_enrolment(enrolment_id, now)` (`0030`) | service role | once, audited |
+| `kids_collection_due(now)` (`0030`) | service role | enrolments due for reminder or fee |
 
 ## Access (RLS)
 
-| Table | Parent | Admin | Coach |
+| Data | Parent | Admin | Coach |
 |---|---|---|---|
-| semesters, closures, price rules, settings | read open semesters, rules | all | read |
-| registrations, registration children | own rows (read, insert through Edge Function) | all | none |
-| enrolments, enrolment groups, events | own rows read only; writes only through RPCs | all | none in this feature |
-| groups with `program = 'kids'` | own assigned groups (existing member-read policy extended to Kids enrolments) | all | as today |
-
-Medical notes never leave `kids_registration_children` except in the academy email (R6).
+| semesters, closures, price rules, settings | read open semesters and rules | all | read |
+| registrations, registration children, PDFs | own (insert only through Edge Function) | all | none |
+| enrolments, enrolment groups, events | own, read only | all | none here |
+| export view | none | read | none |
+| Kids groups | own assigned groups | all | as today |
