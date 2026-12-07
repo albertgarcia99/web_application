@@ -1,8 +1,13 @@
 import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '@/contexts/SupabaseAuthContext';
+import { canSeeNewWeb } from '@/pages/new-frontend/newAccess';
 
 const FrontendSwitcher = () => {
   const { pathname } = useLocation();
+  const { role } = useAuth();
   const isNew = pathname === '/new' || pathname.startsWith('/new/');
+  // Hidden for the public on the live domain: the new website is not published yet.
+  if (!canSeeNewWeb({ hostname: window.location.hostname, role })) return null;
 
   return (
     <nav
