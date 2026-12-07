@@ -4,8 +4,9 @@ import { TOURNAMENTS_ENABLED } from '@/lib/featureFlags';
 import { COACH } from './newContent';
 import { useNewLanguage } from './newLanguage';
 
-// The chat link is added here when the academy sends it.
-const WHATSAPP_URL = '';
+// Opens a WhatsApp chat with the academy phone (+41 76 611 40 61):
+// the app on phones, WhatsApp Web or the desktop app on computers.
+const WHATSAPP_URL = 'https://wa.me/41766114061';
 const WHATSAPP_LABEL = 'Contact with us using WhatsApp';
 
 const WhatsAppMark = () => (
