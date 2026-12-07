@@ -1,12 +1,12 @@
 -- ============================================================================
--- Migration: 0029_f118_kids_semesters
+-- Migration: 0030_f118_kids_semesters
 -- Feature  : 013 Kids semester enrolment (specs/features/013-kids-semester-memberships)
 --
 -- Not applied until the person gives an explicit yes. Confirm with
--- `supabase migration list` that the remote head is 0028 before applying.
+-- `supabase migration list` that the remote head is 0029 (0029_f108_group_management) before applying.
 --
 -- Additive only:
---   1. groups.program ('adults' default, 'kids')
+--   1. check that 0029 (feature 014) added groups.program
 --   2. semesters, closures, price rules, pricing settings
 --   3. registrations, registration children, enrolments, enrolment groups, events
 --   4. private bucket kids-registrations
@@ -15,19 +15,22 @@
 --   7. service-role RPCs used by the kids-submit-registration and kids-admin Edge Functions
 --   8. Admin-only export view
 --   9. seeded semesters from the Schule Villmergen Ferienplan (03.08.2026)
--- No Bexio call, no email. Billing columns come in 0030.
+-- No Bexio call, no email. Billing columns come in 0031.
 -- ============================================================================
 
--- 1. Groups: programme ----------------------------------------------------------
+-- 1. Groups come from 0029_f108_group_management (feature 014) ---------------
+-- That migration owns groups.program ('adults' / 'kids'). Stop here, changing nothing,
+-- if it is not applied yet.
 
-ALTER TABLE public.groups
-  ADD COLUMN IF NOT EXISTS program text NOT NULL DEFAULT 'adults';
-
-ALTER TABLE public.groups
-  ADD CONSTRAINT groups_program_check CHECK (program IN ('adults', 'kids'));
-
-COMMENT ON COLUMN public.groups.program IS
-  'adults = F1.09 monthly memberships; kids = 013 Kids semester groups (one weekday each).';
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public' AND table_name = 'groups' AND column_name = 'program'
+  ) THEN
+    RAISE EXCEPTION 'apply 0029_f108_group_management first: groups.program is missing';
+  END IF;
+END $$;
 
 -- 2. Allowed products per programme (FR-005a) -----------------------------------
 

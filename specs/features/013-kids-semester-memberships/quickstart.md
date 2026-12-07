@@ -4,7 +4,7 @@
 
 - `npm run lint`, `npm test` (`src/lib/kids.js`, form validation incl. programme → allowed products, CSV export builder with accents and semicolons).
 - Deno tests in `supabase/functions/`: `kids-mapper` (lines, language, billing contact), `issueInvoiceForKidsEnrolment`, `issueKidsLateFee`, reconciliation branch, `kids-submit-registration` (ownership, validation, PDF built, email failure keeps the registration), `kids-admin`, `kids-collection-run` (day 19 nothing, day 20 one reminder, day 30 one fee, re-runs send nothing more, paid invoice gets nothing).
-- After each migration is applied (with permission): `tests/sql/0029_f118_kids_semesters.test.sql`, `tests/sql/0030_f118_kids_billing.test.sql`.
+- After each migration is applied (with permission): `tests/sql/0030_f118_kids_semesters.test.sql`, `tests/sql/0031_f118_kids_billing.test.sql`.
 
 SQL assertions must include:
 1. Autumn 2026 seed → 17 sessions Mon–Fri. Spring 2027 seed → 20 / 22 / 22 / 20 / 19. Autumn 2027 seed → 17 / 18 / 18 / 18 / 17.

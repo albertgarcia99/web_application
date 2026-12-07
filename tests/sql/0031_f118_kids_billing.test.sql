@@ -1,4 +1,4 @@
--- Assertions for 0030_f118_kids_billing (feature 013).
+-- Assertions for 0031_f118_kids_billing (feature 013).
 -- Run after the migration is applied, with a SQL client connected as postgres.
 -- Every SELECT must return true. The behaviour checks run inside a transaction
 -- that is rolled back, so they leave no data behind.
@@ -179,6 +179,6 @@ BEGIN
   SELECT count(*) INTO n FROM public.kids_collection_due(issued + interval '40 days') d WHERE d.enrolment_id = e1;
   IF n <> 0 THEN RAISE EXCEPTION 'paid enrolment still due'; END IF;
 
-  RAISE NOTICE '0030 behaviour checks passed';
+  RAISE NOTICE '0031 behaviour checks passed';
 END $$;
 ROLLBACK;

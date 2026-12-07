@@ -78,33 +78,6 @@ Deno.test('closure must be inside the semester', async () => {
   assertEquals(ok.status, 200);
 });
 
-Deno.test('a Kids group of 75 minutes is refused; 60 and 90 are accepted as program kids', async () => {
-  const { db } = setup();
-  const handler = createKidsAdminHandler({ db });
-  const bad = await handler(post({
-    action: 'group_save', group: { name: 'Mon', weekday: 1, start_time: '16:00', end_time: '17:15' },
-  }));
-  assertEquals(bad.status, 422);
-  assertEquals((await bad.json()).error, 'group_duration_invalid');
-  const ok = await handler(post({
-    action: 'group_save', group: { name: 'Wed 90', weekday: 3, start_time: '16:00', end_time: '17:30', capacity: 6 },
-  }));
-  assertEquals(ok.status, 200);
-  assertEquals((await ok.json()).group.program, 'kids');
-  const weekend = await handler(post({
-    action: 'group_save', group: { name: 'Sat', weekday: 6, start_time: '10:00', end_time: '11:00' },
-  }));
-  assertEquals(weekend.status, 422);
-});
-
-Deno.test('an adult group cannot be edited from the Kids panel', async () => {
-  const { db } = setup({}, { groups: [{ id: G1, program: 'adults' }] });
-  const res = await createKidsAdminHandler({ db })(post({
-    action: 'group_save', group: { id: G1, name: 'Adults', weekday: 1, start_time: '18:00', end_time: '19:00' },
-  }));
-  assertEquals(res.status, 409);
-});
-
 Deno.test('assign: wrong duration and same weekday come back as 422', async () => {
   for (const code of ['group_duration_mismatch', 'groups_same_weekday']) {
     const { db } = setup({ kids_admin_assign: () => { throw sqlError(code); } });

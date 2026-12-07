@@ -1,6 +1,6 @@
 /**
  * kids-collection-run (feature 013, T041). Run with: deno test --allow-env --allow-net=none
- * The due rules are modelled after kids_collection_due() (checked in tests/sql/0030).
+ * The due rules are modelled after kids_collection_due() (checked in tests/sql/0031).
  */
 
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';

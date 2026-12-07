@@ -20,7 +20,6 @@ export interface KidsAdminDeps {
 }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-const TIME = /^\d{2}:\d{2}(:\d{2})?$/;
 const SEMESTER_STATUSES = ['draft', 'open', 'closed'];
 const CLOSURE_REASONS = ['school_holiday', 'school_free_day', 'public_holiday', 'academy_closure', 'other'];
 
@@ -33,11 +32,6 @@ const SQL_CODES_409 = new Set([
   'enrolment_not_waiting_group', 'enrolment_not_assigned', 'invoice_already_issued', 'invoice_not_cancelled',
   'cannot_cancel', 'enrolment_cancelled',
 ]);
-
-function minutes(t: string): number {
-  const [h, m] = t.split(':').map(Number);
-  return h * 60 + m;
-}
 
 type Body = Record<string, unknown>;
 type Ctx = { actor: string; body: Body; deps: KidsAdminDeps };
@@ -111,45 +105,6 @@ async function closureDelete({ body, deps }: Ctx): Promise<Response> {
   if (!isUuid(body.closure_id)) return invalid(['closure_id']);
   await deps.db.remove('kids_semester_closures', `id=eq.${body.closure_id}`);
   return json({ deleted: true });
-}
-
-async function groupSave({ body, deps }: Ctx): Promise<Response> {
-  const g = (body.group ?? {}) as Body;
-  const bad: string[] = [];
-  const name = typeof g.name === 'string' ? g.name.trim() : '';
-  if (!name || name.length > 120) bad.push('name');
-  const weekday = Number(g.weekday);
-  if (!Number.isInteger(weekday) || weekday < 1 || weekday > 5) bad.push('weekday');
-  if (!TIME.test(String(g.start_time ?? ''))) bad.push('start_time');
-  if (!TIME.test(String(g.end_time ?? ''))) bad.push('end_time');
-  const capacity = g.capacity === null || g.capacity === undefined || g.capacity === '' ? null : Number(g.capacity);
-  if (capacity !== null && (!Number.isInteger(capacity) || capacity <= 0)) bad.push('capacity');
-  if (g.id !== undefined && g.id !== null && !isUuid(g.id)) bad.push('id');
-  if (bad.length) return invalid(bad);
-
-  const duration = minutes(String(g.end_time)) - minutes(String(g.start_time));
-  if (duration !== 60 && duration !== 90) {
-    return errorResponse('group_duration_invalid', 422, 'A Kids group lasts 60 or 90 minutes.');
-  }
-  const row = {
-    name,
-    weekday,
-    start_time: g.start_time,
-    end_time: g.end_time,
-    capacity,
-    is_active: g.is_active !== false,
-    program: 'kids',
-    updated_at: new Date().toISOString(),
-  };
-  if (g.id) {
-    const existing = await deps.db.select<{ program: string }>('groups', `id=eq.${g.id}&select=program`);
-    if (!existing.length) return errorResponse('not_found', 404);
-    if (existing[0].program !== 'kids') return errorResponse('not_a_kids_group', 409, 'Adult groups are edited elsewhere.');
-    const [saved] = await deps.db.update('groups', `id=eq.${g.id}`, row);
-    return json({ group: saved });
-  }
-  const [saved] = await deps.db.insert('groups', row);
-  return json({ group: saved });
 }
 
 function groupIds(body: Body): string[] | null {
@@ -243,7 +198,6 @@ const ACTIONS: Record<string, (ctx: Ctx) => Promise<Response>> = {
   semester_save: semesterSave,
   closure_save: closureSave,
   closure_delete: closureDelete,
-  group_save: groupSave,
   assign,
   reassign,
   change_product: changeProduct,

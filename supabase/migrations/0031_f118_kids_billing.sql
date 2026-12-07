@@ -1,8 +1,8 @@
 -- ============================================================================
--- Migration: 0030_f118_kids_billing
+-- Migration: 0031_f118_kids_billing
 -- Feature  : 013 Kids semester enrolment (specs/features/013-kids-semester-memberships)
 --
--- Not applied until the person gives an explicit yes. Needs 0029 applied first.
+-- Not applied until the person gives an explicit yes. Needs 0030 applied first.
 --
 -- Additive only:
 --   1. kids_enrolment_id on billing_documents, billing_operations, billing_events,

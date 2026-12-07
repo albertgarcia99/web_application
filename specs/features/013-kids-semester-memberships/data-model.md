@@ -9,7 +9,7 @@ Money is `numeric(10,2)`, CHF only. Dates are `date` in Europe/Zurich. Weekday n
 | `profiles` | parent (client), role, address, billing data | none |
 | `children` (`0014`, `0016`) | the child | none (registration updates its fields for the owner) |
 | `groups` (`0024`) | Kids groups, one weekday each | **add** `program text NOT NULL DEFAULT 'adults' CHECK (program IN ('adults','kids'))` |
-| `billing_documents`, `billing_operations`, `billing_events`, `notifications_log` | invoices, retries, audit, emails | **add** `kids_enrolment_id uuid` (not unique on `billing_documents`: semester invoice + optional late-fee invoice) and extend exactly-one checks and operation kinds (`0030`) |
+| `billing_documents`, `billing_operations`, `billing_events`, `notifications_log` | invoices, retries, audit, emails | **add** `kids_enrolment_id uuid` (not unique on `billing_documents`: semester invoice + optional late-fee invoice) and extend exactly-one checks and operation kinds (`0031`) |
 
 ## Enumerations (CHECK constraints)
 
@@ -19,7 +19,7 @@ Money is `numeric(10,2)`, CHF only. Dates are `date` in Europe/Zurich. Weekday n
 - `language`: `EN`, `ES`, `DE`, `FR`, `IT`.
 - Allowed products (FR-005a): every programme → 60 min with 1 or 2 days; `junior_pre_competition` and `competition_team` → also 90 min and 3 days. Enforced by `kids_product_allowed(programme, duration, days)` used in RPCs and table checks.
 
-## New tables (`0029`)
+## New tables (`0030`)
 
 ### `kids_semesters`
 | Column | Type | Rule |
@@ -136,8 +136,8 @@ stateDiagram-v2
 | `kids_purchase(registration_id, semester_id, items)` | parent | enrolments in `waiting_group` |
 | `kids_set_continuation(enrolment_id, continues)` | parent | US5 |
 | `kids_admin_assign(enrolment_id, group_ids[])` | service role via `kids-admin` | checks, final quote, `waiting_payment` |
-| `activate_kids_enrolment(enrolment_id, now)` (`0030`) | service role | once, audited |
-| `kids_collection_due(now)` (`0030`) | service role | enrolments due for reminder or fee |
+| `activate_kids_enrolment(enrolment_id, now)` (`0031`) | service role | once, audited |
+| `kids_collection_due(now)` (`0031`) | service role | enrolments due for reminder or fee |
 
 ## Access (RLS)
 

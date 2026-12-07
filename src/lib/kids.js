@@ -352,7 +352,6 @@ export const kidsAdmin = (action, body = {}) => invokeKidsFunction('kids-admin',
 export const saveSemester = (semester) => kidsAdmin('semester_save', { semester });
 export const saveClosure = (closure) => kidsAdmin('closure_save', { closure });
 export const deleteClosure = (closureId) => kidsAdmin('closure_delete', { closure_id: closureId });
-export const saveKidsGroup = (group) => kidsAdmin('group_save', { group });
 export const assignGroups = (enrolmentId, groupIds) => kidsAdmin('assign', { enrolment_id: enrolmentId, group_ids: groupIds });
 export const reassignGroups = (enrolmentId, groupIds, reason) =>
   kidsAdmin('reassign', { enrolment_id: enrolmentId, group_ids: groupIds, reason });

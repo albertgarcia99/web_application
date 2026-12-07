@@ -11,7 +11,7 @@ Parents fill in the Kids registration form on the new website (same questions as
 
 **Language/Version**: JavaScript (JSX) on Node 22 for the web app; TypeScript on Deno for Edge Functions (existing convention); SQL (Postgres 15, Supabase).
 **Primary Dependencies**: React 18, Vite 7, Tailwind 3, Radix, React Router 6, `@supabase/supabase-js`; Edge Functions reuse `_shared/billing` (Bexio adapter, financial service, reconciliation, mailer).
-**Storage**: Supabase Postgres + one private Storage bucket `kids-registrations` (PDFs). New tables, seeds and bucket in `0029`, billing columns and the daily job in `0030` ([data-model.md](./data-model.md)).
+**Storage**: Supabase Postgres + one private Storage bucket `kids-registrations` (PDFs). New tables, seeds and bucket in `0030`, billing columns and the daily job in `0031` ([data-model.md](./data-model.md)).
 **Testing**: Vitest (`npm test`), Deno tests for Edge Functions, `tests/sql` assertions per migration. Integration tests auto-skip here.
 **Target Platform**: Vercel (web), Supabase (DB, Edge Functions, scheduled `bexio-reconcile`).
 **Project Type**: web application (React SPA + Supabase backend), single repository.
@@ -27,7 +27,7 @@ Parents fill in the Kids registration form on the new website (same questions as
 | II. SDD | Pass | Spec approved with clarifications; this plan stops for approval before tasks. |
 | III. Incremental, backward-compatible | Pass | Additive tables/columns only; `groups.program` defaults to `adults`; existing checks extended, not removed; no change to the current website's purchase flows. |
 | IV. Security-first | Pass | RLS on every new table (owner or Admin); writes only through RPC/Edge Functions that check `auth.uid()` / `profiles.role`; Edge Functions `verify_jwt` + `auth.getUser(token)`; medical notes Admin + owner only. RLS verification checklist below. |
-| V. Data integrity & migrations | Pass | Two new numbered migrations `0029`, `0030` after production head `0028`; `numeric(10,2)`; CHECK constraints for statuses and reasons; prices snapshotted on each enrolment. |
+| V. Data integrity & migrations | Pass | Two new numbered migrations `0030`, `0031` after `0029_f108_group_management` (feature 014, owns `groups.program`); `numeric(10,2)`; CHECK constraints for statuses and reasons; prices snapshotted on each enrolment. |
 | VI. Documentation | Pass | Mermaid state diagram in data-model; assumptions marked in spec. |
 | VII. Simplicity | Pass with note | Minimal calendar (dates + closures), no session generator, no F1.21. One pricing function. Admin panel inside the existing dashboard. |
 | Stack | Pass | No new framework, no TypeScript in `src/`, PDF stays in Edge Functions/Bexio. |
@@ -66,11 +66,11 @@ specs/features/013-kids-semester-memberships/
 
 ```text
 supabase/migrations/
-├── 0029_f118_kids_semesters.sql
-└── 0030_f118_kids_billing.sql
+├── 0030_f118_kids_semesters.sql
+└── 0031_f118_kids_billing.sql
 tests/sql/
-├── 0029_f118_kids_semesters.test.sql
-└── 0030_f118_kids_billing.test.sql
+├── 0030_f118_kids_semesters.test.sql
+└── 0031_f118_kids_billing.test.sql
 supabase/functions/
 ├── kids-submit-registration/index.ts (+ index.test.ts)
 ├── kids-admin/index.ts (+ index.test.ts)
@@ -99,10 +99,10 @@ src/pages/new-frontend/                        # Track B only, after /new is on 
 
 | Step | What | Depends on | Visible to customers? |
 |---|---|---|---|
-| 1 | `0029` + pricing/calendar SQL tests | — | no |
+| 1 | `0030` + pricing/calendar SQL tests | — | no |
 | 2 | Admin: semesters, closures, Kids groups (US6) | 1 | Admin only |
 | 3 | Registration Edge Function + purchase RPCs + components (US1) | 1 | no (not mounted) |
-| 4 | `0030` + assignment, invoice, activation, reminder, late fee (US2, US3) | 1–3 | Admin only (first emails go out only when an Admin assigns) |
+| 4 | `0031` + assignment, invoice, activation, reminder, late fee (US2, US3) | 1–3 | Admin only (first emails go out only when an Admin assigns) |
 | 4b | Registrations list, PDFs and spreadsheet (US7) | 3 | Admin only |
 | 5 | Profile section + continuation (US4, US5) | 3 | no (not mounted) |
 | 6 | **Track B**: new website on `main` (separate PR) | — | yes, when merged |
@@ -112,8 +112,8 @@ Target: steps 1–5 ready and migrations applied (with permission) before 19 Dec
 
 ## Production steps that will need an explicit yes
 
-1. Apply `0029` (new tables and functions; additive; undo = compensating migration).
-2. Apply `0030` (billing columns and checks; additive).
+1. Apply `0030` (new tables and functions; additive; undo = compensating migration).
+2. Apply `0031` (billing columns and checks; additive).
 3. Deploy `kids-submit-registration`, `kids-admin`, `kids-collection-run` (new) and redeploy `bexio-reconcile`. Effect for customers: Kids invoices go out only when an Admin assigns days; reminders and late fees only for those invoices.
 4. Optional: set `KIDS_REGISTRATION_EMAIL` if the academy email is not `info@agcpadel.com`.
 

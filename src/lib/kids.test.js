@@ -27,6 +27,7 @@ vi.mock('@/lib/customSupabaseClient', () => ({ supabase: mockSupabase }));
 
 import {
   KidsError,
+  adjustEnrolment,
   ageOn,
   allowedProducts,
   buildKidsCsv,
@@ -45,7 +46,6 @@ import {
   programmeAgeMismatch,
   purchase,
   quotePreview,
-  saveKidsGroup,
   submitRegistration,
   summarizeCalendar,
   validateRegistration,
@@ -179,7 +179,7 @@ describe('server calls', () => {
       data: null,
       error: { message: 'non-2xx', context: { json: async () => ({ error: 'product_not_allowed', message: 'no' }) } },
     });
-    await expect(saveKidsGroup({})).rejects.toMatchObject({ code: 'product_not_allowed' });
+    await expect(adjustEnrolment('e1', 5, 'x')).rejects.toMatchObject({ code: 'product_not_allowed' });
   });
 
   it('lists only Kids groups', async () => {

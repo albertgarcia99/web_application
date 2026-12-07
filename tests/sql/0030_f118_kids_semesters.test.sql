@@ -1,4 +1,4 @@
--- Assertions for 0029_f118_kids_semesters (feature 013).
+-- Assertions for 0030_f118_kids_semesters (feature 013).
 -- Run after the migration is applied, with a SQL client connected as postgres.
 -- Every SELECT must return true. The behaviour checks run inside transactions
 -- that are rolled back, so they leave no data behind.
@@ -41,9 +41,11 @@ WHERE oid = 'public.kids_registration_export'::regclass
 
 SELECT EXISTS (SELECT 1 FROM storage.buckets WHERE id = 'kids-registrations' AND NOT public) AS private_bucket;
 
-SELECT count(*) = 0 AS existing_groups_are_adults
-FROM public.groups WHERE program <> 'adults' AND created_at < now() - interval '1 minute'
-  AND NOT EXISTS (SELECT 1 FROM public.kids_enrolment_groups eg WHERE eg.group_id = groups.id);
+-- groups.program comes from 0029_f108_group_management (feature 014).
+SELECT EXISTS (
+  SELECT 1 FROM information_schema.columns
+  WHERE table_schema = 'public' AND table_name = 'groups' AND column_name = 'program'
+) AS groups_program_from_0029;
 
 -- Programme → allowed products (FR-005a)
 SELECT public.kids_product_allowed('padel_school', 60, 1)
@@ -348,7 +350,7 @@ BEGIN
     RAISE EXCEPTION 'cancel failed';
   END IF;
 
-  RAISE NOTICE '0029 behaviour checks passed';
+  RAISE NOTICE '0030 behaviour checks passed';
 END $$;
 ROLLBACK;
 
@@ -425,6 +427,6 @@ BEGIN
   EXCEPTION WHEN check_violation THEN NULL;
   END;
 
-  RAISE NOTICE '0029 registration checks passed';
+  RAISE NOTICE '0030 registration checks passed';
 END $$;
 ROLLBACK;

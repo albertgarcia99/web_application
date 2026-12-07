@@ -1,7 +1,7 @@
 /**
  * kids-collection-run — production wiring (feature 013).
  * Deploy with verify_jwt off, like bexio-reconcile and membership-collection-run:
- * the daily pg_cron job (0030) sends x-scheduler-secret and no user JWT.
+ * the daily pg_cron job (0031) sends x-scheduler-secret and no user JWT.
  */
 
 import { createPostgrestKidsInvoiceRepo } from '../_shared/billing/financial-service.ts';

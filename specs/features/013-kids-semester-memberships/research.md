@@ -56,9 +56,9 @@ All findings checked against `origin/main` at `be71c5a` (PR #4, feature 012, mer
 
 ## R9. Migrations and order
 
-- Production head is `0028`. This feature adds:
-  - `0029_f118_kids_semesters.sql` — semesters, closures, `groups.program`, price rules and settings, registrations, enrolments, enrolment groups, state events, calendar and pricing functions, purchase RPCs, export view, private bucket `kids-registrations`, draft semesters with closures (R17), RLS.
-  - `0030_f118_kids_billing.sql` — `kids_enrolment_id` on billing tables, checks, operation kinds (`kids_invoice_issue`, `kids_late_fee_issue`), reminder/fee columns, `activate_kids_enrolment`, daily `pg_cron` job calling `kids-collection-run`.
+- Production head is `0028`; feature 014 takes `0029` (groups). This feature adds:
+  - `0030_f118_kids_semesters.sql` — semesters, closures, `groups.program`, price rules and settings, registrations, enrolments, enrolment groups, state events, calendar and pricing functions, purchase RPCs, export view, private bucket `kids-registrations`, draft semesters with closures (R17), RLS.
+  - `0031_f118_kids_billing.sql` — `kids_enrolment_id` on billing tables, checks, operation kinds (`kids_invoice_issue`, `kids_late_fee_issue`), reminder/fee columns, `activate_kids_enrolment`, daily `pg_cron` job calling `kids-collection-run`.
 - Each is applied separately with the person's explicit yes, after `supabase migration list`, followed by its `tests/sql` assertions.
 
 ## R10. Deadline
@@ -99,4 +99,4 @@ All findings checked against `origin/main` at `be71c5a` (PR #4, feature 012, mer
 ## R17. Calendar data
 
 - **Finding**: official sources read on 2026-12-07: Schule Villmergen "Ferienplan" (version 03.08.2026, school years 2026/27–2029/30, plus the yearly school-free days) and the Aargau "Merkblatt Gesetzliche Feiertage" (Bezirk Bremgarten: New Year, Good Friday, Ascension, Corpus Christi, 1 August, Assumption, All Saints, Christmas, St Stephen; no Easter Monday, no Whit Monday). The school list is wider and is the one that rules (spec D9).
-- **Decision**: `0029` inserts **draft** semesters Spring 2027 and Autumn 2027 with their closures from the spec's *Calendar data*, and Autumn 2026 as `closed` (for the 17-session check). The Admin reviews and opens them; nothing is hard-coded in functions.
+- **Decision**: `0030` inserts **draft** semesters Spring 2027 and Autumn 2027 with their closures from the spec's *Calendar data*, and Autumn 2026 as `closed` (for the 17-session check). The Admin reviews and opens them; nothing is hard-coded in functions.
