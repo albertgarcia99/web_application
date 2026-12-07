@@ -114,10 +114,10 @@
 **Goal**: Admin lists registrations, downloads each PDF and a spreadsheet of all registered children.
 **Independent test**: quickstart scenario 5.
 
-- [ ] T044 [P] [US7] Add `registration_pdf` action to `supabase/functions/kids-admin/index.ts` (signed URL) with a test in `index.test.ts`
-- [ ] T045 [P] [US7] Add `buildKidsCsv(rows)` to `src/lib/kids.js` (UTF-8 BOM, `;` separator, quoted fields, header in English and German) and `listRegistrations`, `fetchExportRows(semesterOrYear)`; tests in `src/lib/kids.test.js` (umlauts, semicolons inside text, line breaks)
-- [ ] T046 [US7] Add the Registrations sub-tab to `src/components/admin/KidsAdminPanel.jsx` (date, parent, children, language, email status, Download PDF, Download spreadsheet for a semester or year)
-- [ ] T047 [US7] Run lint and tests; commit "US7 Kids: inscripciones, PDF y Excel"
+- [X] T044 [P] [US7] Add `registration_pdf` action to `supabase/functions/kids-admin/index.ts` (signed URL) with a test in `index.test.ts`
+- [X] T045 [P] [US7] Add `buildKidsCsv(rows)` to `src/lib/kids.js` (UTF-8 BOM, `;` separator, quoted fields, header in English and German) and `listRegistrations`, `fetchExportRows(semesterOrYear)`; tests in `src/lib/kids.test.js` (umlauts, semicolons inside text, line breaks)
+- [X] T046 [US7] Add the Registrations sub-tab to `src/components/admin/KidsAdminPanel.jsx` (date, parent, children, language, email status, Download PDF, Download spreadsheet for a semester or year)
+- [X] T047 [US7] Run lint and tests; commit "US7 Kids: inscripciones, PDF y Excel"
 
 ---
 
