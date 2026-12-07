@@ -64,7 +64,8 @@ const NewCampDetailPage = () => {
 
   useEffect(() => {
     if (!user) return;
-    listChildren().then(setChildren).catch(() => setChildren([]));
+    // Only the signed-in parent's children: an Admin can read all, but may register only their own.
+    listChildren({ parentId: user.id }).then(setChildren).catch(() => setChildren([]));
   }, [user]);
 
   useEffect(() => {
