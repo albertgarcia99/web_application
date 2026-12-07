@@ -1,0 +1,1024 @@
+// Terms & Conditions of CAG Padel Academy GmbH, in the five site languages.
+// Approved by the academy on 7 December 2026 (draft v2).
+// Each section holds blocks: { lines } (one address-style paragraph),
+// { p } (a paragraph), { ul } or { ol } (lists; an item may be { text, items }).
+// Text between ** is shown in bold.
+
+const ADDRESS = 'Durisolstrasse 3, 5612 Villmergen';
+const PHONE = '+41 76 611 40 61';
+const EMAIL = 'agcpadelacademy@gmail.com';
+const UID = 'CHE-418.847.972';
+
+export const TERMS = {
+  EN: {
+    metaTitle: 'Terms & Conditions - AGC Padel Academy',
+    metaDescription: 'Terms and conditions, cancellations, refunds and privacy policy of CAG Padel Academy GmbH.',
+    title: 'Terms & Conditions',
+    lead: 'Legal notice, general terms, cancellations, refunds and privacy policy of CAG Padel Academy GmbH.',
+    backHome: 'Back to Home',
+    backRegistration: 'Back to registration',
+    updated: 'Last updated: December 2026',
+    print: 'Print / Download as PDF',
+    sections: [
+      {
+        title: '1. Legal notice (Impressum)',
+        blocks: [
+          {
+            lines: [
+              'CAG Padel Academy GmbH',
+              `${ADDRESS}, Switzerland`,
+              `Phone: ${PHONE} · Email: ${EMAIL}`,
+              'Legal representative: Albert García Costa',
+              `Company number (UID): ${UID}`,
+              'Registered in the Commercial Register of the Canton of Aargau.',
+              'The academy trades as “AGC Padel Academy”.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '2. Scope',
+        blocks: [
+          { p: 'These terms govern the relationship between CAG Padel Academy GmbH (“the Academy”) and anyone who books or buys lessons, memberships, kids programmes, camps, trips or any other service of the Academy, online or in person. For minors, the parent or legal guardian makes the contract and accepts these terms.' },
+        ],
+      },
+      {
+        title: '3. Services',
+        blocks: [
+          {
+            ul: [
+              '**Adult memberships:** a fixed place in a weekly group, paid monthly.',
+              '**Private lessons and single lessons:** paid per session.',
+              '**Junior Academy (kids):** a semester programme, paid once per semester.',
+              '**Holiday camps** and **trips**.',
+            ],
+          },
+          { p: 'Lessons are given in English, German or Spanish at Padel & Sports Villmergen (Durisolstrasse 3, Villmergen). Every booking depends on available places and on confirmation by the Academy. The Academy places each player in a group by level and, for kids, also by age.' },
+        ],
+      },
+      {
+        title: '4. Prices, invoices and payment',
+        blocks: [
+          {
+            ul: [
+              'All prices are in Swiss francs (CHF).',
+              'Everything is paid **by invoice from CAG Padel Academy GmbH**, by **bank transfer** using the QR code on the invoice. The Academy does not take card payments or use online payment platforms.',
+              'The invoice is sent by email when the booking or registration is confirmed.',
+              'Invoices other than memberships (single lessons, kids semesters, camps and trips) must be paid **within 30 days**. If they are still unpaid after that, a **10% surcharge** on the invoice amount is added.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '5. Adult memberships',
+        blocks: [
+          {
+            ol: [
+              'A membership gives a fixed place in a weekly group and renews automatically every month.',
+              'The invoice for each month is issued **on the 1st of that month**.',
+              '**Non-payment:** if the invoice is still unpaid on the 1st of the following month, a **10% surcharge** on that month’s price is added. The place is kept until the end of the unpaid month and no new month starts. The Academy may suspend the membership until it is paid.',
+              {
+                text: '**Cancelling:** you can cancel from your profile or by telling the Academy.',
+                items: [
+                  'If you cancel **on or before the 20th**, your place lasts until the end of the current month and the next month is **not charged**.',
+                  'If you cancel **after the 20th**, the next month **is charged** and your place lasts until the end of that month.',
+                ],
+              },
+              'Cancelling a single session does **not** cancel the membership.',
+              '**Public holidays and academy holidays:** public holidays of the Canton of Aargau and the Academy’s holiday days are **not charged**. They are taken off that month’s invoice.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '6. Missed adult sessions (make-ups)',
+        blocks: [
+          {
+            ol: [
+              'If you cancel a session **at least 48 hours** in advance (exactly 48 hours also counts), you **always get a make-up**.',
+              'If you cancel less than 48 hours in advance, you get a make-up only with a **medical certificate**. If you do not come and there is no medical certificate, there is no make-up.',
+              'A make-up expires **2 months after the date of the missed session**. The one that expires first is used first.',
+              'It can only be used for another session that suits your level and has a free place. It gives no priority over other players.',
+              'It can also be used for a **private lesson**, paying only the price difference.',
+              'It cannot be exchanged for money.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '7. Junior Academy (kids)',
+        blocks: [
+          {
+            ol: [
+              '**Semesters:** January to July and August to December. There is no Junior Academy in the summer holidays, only camps.',
+              'The child joins a **fixed group on fixed days** for the whole semester. The days cannot be changed during the semester.',
+              'You choose **1, 2 or 3 days a week**, in sessions of **60 or 90 minutes**.',
+              '**Price:** paid **once per semester**. The price is the price per session from the published rates, times the real sessions of the semester. The Villmergen school holidays (Sportferien, Frühlingsferien, Herbstferien and the others) and public holidays are **never charged**.',
+              'A child who joins **in the middle of a semester** pays only for the sessions left until the end of the semester.',
+              '**Missed lessons:** because the days are fixed, missed lessons are **not made up**. Only in exceptional cases, such as an illness with a medical certificate, the Academy may offer a make-up in the **same semester**, in a group of the same level. Nothing carries over to the next semester.',
+              '**Free first lesson:** each child’s first trial lesson is free. Only the first one.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '8. Adult trial lessons',
+        blocks: [
+          { p: 'A trial lesson in a group costs **CHF 70** and can be taken **only once per person**. A trial as a private lesson, alone or with friends, costs the normal price of that lesson. It does not give a fixed place in a group. The Academy lends a racket for the trial lesson.' },
+        ],
+      },
+      {
+        title: '9. Holiday camps',
+        blocks: [
+          {
+            ol: [
+              'Places are limited. When a camp is full, the child can join a **waiting list**, which does not reserve a place. If a place becomes free, the Academy contacts families in order of sign-up.',
+              'Registration creates an invoice.',
+              'While the invoice is unpaid, the parent can **cancel the registration** on the website and the place is released.',
+              '**Once paid, a camp is not refunded.** Only in exceptional cases, such as an illness with a medical certificate, the Academy may refund the **full amount**. There are never partial refunds.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '10. Trips',
+        blocks: [
+          {
+            ol: [
+              'The trip price includes **flight, hotel, rental car and all training sessions**. The dates and price of each trip are given at registration.',
+              '**Once registered, a trip cannot be cancelled and is not refunded.** Only in exceptional cases, such as an illness with a medical certificate, the Academy may refund the **full amount**. There are never partial refunds.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '11. Refunds',
+        blocks: [
+          { p: 'Except as stated in these terms (exceptional cases with a medical certificate for camps and trips), **no money is refunded**. Make-ups cannot be exchanged for money.' },
+        ],
+      },
+      {
+        title: '12. Schedules, groups and coaches',
+        blocks: [
+          { p: 'The Academy may change schedules, groups or coaches for organisational reasons and will give notice in advance whenever possible.' },
+        ],
+      },
+      {
+        title: '13. Behaviour and exclusion',
+        blocks: [
+          { p: 'The Academy may suspend or exclude a player for bad behaviour, non-payment or breach of these terms.' },
+        ],
+      },
+      {
+        title: '14. Liability and health',
+        blocks: [
+          { p: 'Players take part at their own risk. The Academy is liable only for damage caused by gross negligence or intent. Each player must have their own accident and liability insurance. Parents must tell the Academy about any health problem that affects sport.' },
+        ],
+      },
+      {
+        title: '15. Photos and videos',
+        blocks: [
+          { p: `By registering, adult players, and parents or guardians for children, agree that the Academy may take photos and videos at lessons, camps, tournaments and trips and publish them on its website and social media (for example Instagram). Anyone who does not want to appear, or does not want their child to appear, can ask at any time by email to ${EMAIL}: the Academy will publish no more images of them and will remove those already published on its own channels.` },
+        ],
+      },
+      {
+        title: '16. Privacy (Swiss nFADP)',
+        blocks: [
+          {
+            ul: [
+              `**Controller:** CAG Padel Academy GmbH, ${ADDRESS}. Email: ${EMAIL}.`,
+              '**Data we process:** name, email, phone, billing address, level, bookings, invoices and payments. For **children**, the data given by the parent or guardian: name, date of birth, level, optional profile photo and registrations. Health data, such as a medical certificate, only if the customer provides it and only for their case.',
+              '**Purpose:** managing bookings, groups, registrations, invoices and payments, and informing about changes.',
+              '**Legal basis:** the contract, legal obligations (for example accounting) and consent where needed.',
+              '**Service providers:** Supabase (database and accounts), Vercel (website hosting), Bexio (accounting and invoices) and an email delivery service. Some may process data outside Switzerland, with the safeguards the law requires.',
+              '**Retention:** data is kept for as long as the relationship lasts and as the law requires (for example 10 years for accounting).',
+              `**Your rights:** access, correction, restriction and deletion, by writing to ${EMAIL}.`,
+            ],
+          },
+        ],
+      },
+      {
+        title: '17. Acceptance',
+        blocks: [
+          { p: 'By confirming a booking, a membership or a registration on the website, the customer confirms that they have read and accept these terms, including the cancellation policy and the privacy policy.' },
+        ],
+      },
+      {
+        title: '18. Law and courts',
+        blocks: [
+          { p: 'Swiss law applies. Competent court: the court at the Academy’s registered office (Villmergen, Canton of Aargau).' },
+        ],
+      },
+    ],
+  },
+
+  ES: {
+    metaTitle: 'Condiciones - AGC Padel Academy',
+    metaDescription: 'Condiciones generales, cancelaciones, devoluciones y protección de datos de CAG Padel Academy GmbH.',
+    title: 'Condiciones',
+    lead: 'Datos legales, condiciones generales, cancelaciones, devoluciones y protección de datos de CAG Padel Academy GmbH.',
+    backHome: 'Volver al inicio',
+    backRegistration: 'Volver a la inscripción',
+    updated: 'Última actualización: diciembre de 2026',
+    print: 'Imprimir / Descargar en PDF',
+    sections: [
+      {
+        title: '1. Datos legales (Impressum)',
+        blocks: [
+          {
+            lines: [
+              'CAG Padel Academy GmbH',
+              `${ADDRESS}, Suiza`,
+              `Teléfono: ${PHONE} · Email: ${EMAIL}`,
+              'Representante legal: Albert García Costa',
+              `Número de empresa (UID): ${UID}`,
+              'Inscrita en el Registro Mercantil del cantón de Argovia.',
+              'La marca comercial de la academia es «AGC Padel Academy».',
+            ],
+          },
+        ],
+      },
+      {
+        title: '2. Ámbito',
+        blocks: [
+          { p: 'Estas condiciones regulan la relación entre CAG Padel Academy GmbH («la Academia») y toda persona que reserve o contrate clases, membresías, programas de niños, campus, viajes o cualquier otro servicio de la Academia, en la web o en persona. Para menores, contrata y acepta estas condiciones el padre, la madre o el tutor legal.' },
+        ],
+      },
+      {
+        title: '3. Servicios',
+        blocks: [
+          {
+            ul: [
+              '**Membresías de adultos:** plaza fija en un grupo semanal, con pago mensual.',
+              '**Clases privadas y clases sueltas:** pago por sesión.',
+              '**Junior Academy (niños):** programa por semestre, con pago único por semestre.',
+              '**Campus de vacaciones** y **viajes**.',
+            ],
+          },
+          { p: 'Las clases se dan en inglés, alemán o español, en Padel & Sports Villmergen (Durisolstrasse 3, Villmergen). Toda reserva depende de que haya plaza y de la confirmación de la Academia. La Academia asigna el grupo según el nivel y, en niños, también según la edad.' },
+        ],
+      },
+      {
+        title: '4. Precios, facturas y pagos',
+        blocks: [
+          {
+            ul: [
+              'Todos los precios están en francos suizos (CHF).',
+              'Todo se paga **por factura de CAG Padel Academy GmbH**, por **transferencia bancaria** con el código QR de la factura. La Academia no cobra con tarjeta ni con plataformas de pago online.',
+              'La factura se envía por email al confirmar la reserva o la inscripción.',
+              'Las facturas que no son de membresía (clases sueltas, semestre de niños, campus y viajes) se pagan en un **plazo de 30 días**. Si pasado ese plazo no están pagadas, se cobra un **recargo del 10 %** del importe de la factura.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '5. Membresías de adultos',
+        blocks: [
+          {
+            ol: [
+              'La membresía da una plaza fija en un grupo semanal y se renueva sola cada mes.',
+              '**El día 1 de cada mes** se emite la factura de ese mes.',
+              '**Impago:** si la factura sigue sin pagar el día 1 del mes siguiente, se cobra un **recargo del 10 %** del precio de ese mes. La plaza se mantiene hasta el final del mes impagado y no se abre un mes nuevo. La Academia puede suspender la membresía hasta que se pague.',
+              {
+                text: '**Baja:** puedes darte de baja desde tu perfil o avisando a la Academia.',
+                items: [
+                  'Si te das de baja **hasta el día 20 incluido**, la plaza dura hasta el final del mes en curso y el mes siguiente **no se cobra**.',
+                  'Si te das de baja **después del día 20**, el mes siguiente **sí se cobra** y la plaza dura hasta el final de ese mes.',
+                ],
+              },
+              'Cancelar una sesión suelta **no** da de baja la membresía.',
+              '**Festivos y vacaciones:** los días festivos del cantón de Argovia y los días de vacaciones de la Academia **no se cobran**: se descuentan de la factura de ese mes.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '6. Sesiones de adultos perdidas (recuperaciones)',
+        blocks: [
+          {
+            ol: [
+              'Si cancelas una sesión con **al menos 48 horas** de antelación (48 horas justas también valen), recibes **siempre una recuperación**.',
+              'Si cancelas con menos de 48 horas, solo recibes una recuperación si presentas un **certificado médico**. Si no te presentas y no hay certificado médico, no hay recuperación.',
+              'La recuperación caduca **2 meses después de la fecha de la sesión perdida**. Se usa primero la que caduca antes.',
+              'Solo sirve para otra sesión compatible con tu nivel y con plaza libre. No da prioridad sobre otros alumnos.',
+              'También se puede usar para una **clase privada**, pagando solo la diferencia de precio.',
+              'No se puede cambiar por dinero.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '7. Junior Academy (niños)',
+        blocks: [
+          {
+            ol: [
+              '**Semestres:** de enero a julio y de agosto a diciembre. En las vacaciones de verano no hay Junior Academy, solo campus.',
+              'El niño entra en un **grupo fijo, en días fijos**, para todo el semestre. Los días no se pueden cambiar durante el semestre.',
+              'Se elige **1, 2 o 3 días por semana**, en sesiones de **60 o 90 minutos**.',
+              '**Precio:** se paga **una sola vez por semestre**. El precio es el precio por sesión según la tarifa publicada, multiplicado por las sesiones reales del semestre. Las vacaciones escolares de Villmergen (Sportferien, Frühlingsferien, Herbstferien y las demás) y los festivos **no se cobran nunca**.',
+              'Si un niño entra **a mitad de semestre**, paga solo las sesiones que quedan hasta el final del semestre.',
+              '**Clases perdidas:** como los días son fijos, las clases perdidas **no se recuperan**. Solo en casos excepcionales, como una enfermedad con certificado médico, la Academia puede ofrecer una recuperación dentro del **mismo semestre**, en un grupo del mismo nivel. Nada pasa al semestre siguiente.',
+              '**Primera clase gratis:** la primera clase de prueba de cada niño es gratis. Solo la primera.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '8. Clases de prueba de adultos',
+        blocks: [
+          { p: 'La clase de prueba en grupo cuesta **CHF 70** y se puede hacer **una sola vez por persona**. Si la prueba es una clase privada, solo o con amigos, cuesta el precio normal de esa clase. No da plaza fija en un grupo. La Academia presta la raqueta en la clase de prueba.' },
+        ],
+      },
+      {
+        title: '9. Campus de vacaciones',
+        blocks: [
+          {
+            ol: [
+              'Las plazas son limitadas. Cuando un campus está lleno, se puede apuntar al niño a una **lista de espera**, que no reserva plaza. Si se libera una plaza, la Academia avisa por orden de llegada.',
+              'La inscripción genera una factura.',
+              'Mientras la factura no está pagada, el padre o la madre puede **cancelar la inscripción** desde la web y la plaza se libera.',
+              '**Una vez pagado, el campus no se devuelve.** Solo en casos excepcionales, como una enfermedad con certificado médico, la Academia puede devolver el **importe completo**. Nunca hay devoluciones parciales.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '10. Viajes',
+        blocks: [
+          {
+            ol: [
+              'El precio del viaje incluye **vuelo, hotel, coche de alquiler y todos los entrenos**. Las fechas y el precio de cada viaje se indican al inscribirse.',
+              '**Una vez hecha la inscripción, el viaje no se puede cancelar y el dinero no se devuelve.** Solo en casos excepcionales, como una enfermedad con certificado médico, la Academia puede devolver el **importe completo**. Nunca hay devoluciones parciales.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '11. Devoluciones',
+        blocks: [
+          { p: 'Salvo lo que dicen estas condiciones (casos excepcionales con certificado médico en campus y viajes), **no se devuelve dinero**. Las recuperaciones no se pueden cambiar por dinero.' },
+        ],
+      },
+      {
+        title: '12. Horarios, grupos y entrenadores',
+        blocks: [
+          { p: 'La Academia puede cambiar horarios, grupos o entrenadores por motivos de organización y avisará con antelación siempre que pueda.' },
+        ],
+      },
+      {
+        title: '13. Comportamiento y exclusión',
+        blocks: [
+          { p: 'La Academia puede suspender o excluir a un alumno en caso de mal comportamiento, impago o incumplimiento de estas condiciones.' },
+        ],
+      },
+      {
+        title: '14. Responsabilidad y salud',
+        blocks: [
+          { p: 'La participación es bajo la propia responsabilidad del alumno. La Academia solo responde de los daños causados con negligencia grave o intención. Cada alumno debe tener su propio seguro de accidentes y de responsabilidad civil. Los padres deben avisar a la Academia de cualquier problema de salud que afecte a la práctica del deporte.' },
+        ],
+      },
+      {
+        title: '15. Fotos y vídeos',
+        blocks: [
+          { p: `Al inscribirse, los alumnos adultos, y los padres o tutores en el caso de los niños, aceptan que la Academia haga fotos y vídeos en clases, campus, torneos y viajes y los publique en su web y en sus redes sociales (por ejemplo, Instagram). Quien no quiera aparecer, o no quiera que aparezca su hijo o hija, puede pedirlo en cualquier momento por email a ${EMAIL}: la Academia no publicará más imágenes suyas y retirará las publicadas en sus propios canales.` },
+        ],
+      },
+      {
+        title: '16. Protección de datos (nLPD suiza)',
+        blocks: [
+          {
+            ul: [
+              `**Responsable:** CAG Padel Academy GmbH, ${ADDRESS}. Email: ${EMAIL}.`,
+              '**Datos que tratamos:** nombre, email, teléfono, dirección de facturación, nivel, reservas, facturas y pagos. De los **niños**, los datos que da el padre, la madre o el tutor: nombre, fecha de nacimiento, nivel, foto de perfil opcional e inscripciones. Datos de salud, como un certificado médico, solo si los da el cliente y solo para su caso.',
+              '**Para qué:** gestionar reservas, grupos, inscripciones, facturas y cobros, y avisar de cambios.',
+              '**Base:** el contrato, las obligaciones legales (por ejemplo, contables) y el consentimiento cuando hace falta.',
+              '**Proveedores:** Supabase (base de datos y cuentas), Vercel (alojamiento de la web), Bexio (contabilidad y facturas) y un servicio de envío de emails. Algunos pueden tratar datos fuera de Suiza, con las garantías que exige la ley.',
+              '**Tiempo:** los datos se guardan mientras dura la relación y lo que exige la ley (por ejemplo, 10 años para la contabilidad).',
+              `**Derechos:** acceso, corrección, limitación y borrado, escribiendo a ${EMAIL}.`,
+            ],
+          },
+        ],
+      },
+      {
+        title: '17. Aceptación',
+        blocks: [
+          { p: 'Al confirmar una reserva, una membresía o una inscripción en la web, el cliente confirma que ha leído y acepta estas condiciones, incluida la política de cancelación y de protección de datos.' },
+        ],
+      },
+      {
+        title: '18. Ley y tribunales',
+        blocks: [
+          { p: 'Se aplica el derecho suizo. Tribunal competente: el del domicilio de la Academia (Villmergen, cantón de Argovia).' },
+        ],
+      },
+    ],
+  },
+
+  DE: {
+    metaTitle: 'AGB - AGC Padel Academy',
+    metaDescription: 'Allgemeine Geschäftsbedingungen, Absagen, Rückerstattungen und Datenschutz der CAG Padel Academy GmbH.',
+    title: 'Allgemeine Geschäftsbedingungen',
+    lead: 'Impressum, allgemeine Bedingungen, Absagen, Rückerstattungen und Datenschutz der CAG Padel Academy GmbH.',
+    backHome: 'Zurück zur Startseite',
+    backRegistration: 'Zurück zur Anmeldung',
+    updated: 'Zuletzt aktualisiert: Dezember 2026',
+    print: 'Drucken / Als PDF herunterladen',
+    sections: [
+      {
+        title: '1. Impressum',
+        blocks: [
+          {
+            lines: [
+              'CAG Padel Academy GmbH',
+              `${ADDRESS}, Schweiz`,
+              `Telefon: ${PHONE} · E-Mail: ${EMAIL}`,
+              'Vertretungsberechtigte Person: Albert García Costa',
+              `Unternehmens-Identifikationsnummer (UID): ${UID}`,
+              'Eingetragen im Handelsregister des Kantons Aargau.',
+              'Die Academy tritt unter der Marke «AGC Padel Academy» auf.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '2. Geltungsbereich',
+        blocks: [
+          { p: 'Diese Bedingungen regeln das Verhältnis zwischen der CAG Padel Academy GmbH («die Academy») und allen Personen, die Lektionen, Mitgliedschaften, Kinderprogramme, Camps, Reisen oder andere Leistungen der Academy online oder vor Ort buchen oder kaufen. Bei Minderjährigen schliessen die Eltern oder die gesetzliche Vertretung den Vertrag und akzeptieren diese Bedingungen.' },
+        ],
+      },
+      {
+        title: '3. Leistungen',
+        blocks: [
+          {
+            ul: [
+              '**Mitgliedschaften für Erwachsene:** fester Platz in einer wöchentlichen Gruppe, monatlich bezahlt.',
+              '**Privatlektionen und Einzellektionen:** Bezahlung pro Lektion.',
+              '**Junior Academy (Kinder):** Semesterprogramm, einmal pro Semester bezahlt.',
+              '**Ferien-Camps** und **Reisen**.',
+            ],
+          },
+          { p: 'Der Unterricht findet auf Englisch, Deutsch oder Spanisch bei Padel & Sports Villmergen (Durisolstrasse 3, Villmergen) statt. Jede Buchung hängt von freien Plätzen und der Bestätigung durch die Academy ab. Die Academy teilt die Gruppen nach Niveau und bei Kindern auch nach Alter ein.' },
+        ],
+      },
+      {
+        title: '4. Preise, Rechnungen und Zahlung',
+        blocks: [
+          {
+            ul: [
+              'Alle Preise sind in Schweizer Franken (CHF).',
+              'Alles wird **per Rechnung der CAG Padel Academy GmbH** bezahlt, per **Banküberweisung** mit dem QR-Code auf der Rechnung. Die Academy nimmt keine Kartenzahlungen an und nutzt keine Online-Zahlungsplattformen.',
+              'Die Rechnung wird bei Bestätigung der Buchung oder Anmeldung per E-Mail verschickt.',
+              'Rechnungen ausser Mitgliedschaften (Einzellektionen, Kindersemester, Camps und Reisen) sind **innert 30 Tagen** zu bezahlen. Sind sie danach noch offen, wird ein **Zuschlag von 10 %** des Rechnungsbetrags verrechnet.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '5. Mitgliedschaften für Erwachsene',
+        blocks: [
+          {
+            ol: [
+              'Die Mitgliedschaft gibt einen festen Platz in einer wöchentlichen Gruppe und verlängert sich jeden Monat automatisch.',
+              'Die Rechnung für jeden Monat wird **am 1. des Monats** ausgestellt.',
+              '**Nichtzahlung:** Ist die Rechnung am 1. des Folgemonats noch offen, wird ein **Zuschlag von 10 %** des Monatspreises verrechnet. Der Platz bleibt bis Ende des unbezahlten Monats, und es beginnt kein neuer Monat. Die Academy kann die Mitgliedschaft bis zur Zahlung sperren.',
+              {
+                text: '**Kündigung:** Sie können im Profil oder bei der Academy kündigen.',
+                items: [
+                  'Kündigen Sie **bis und mit dem 20.**, bleibt Ihr Platz bis Ende des laufenden Monats, und der nächste Monat wird **nicht verrechnet**.',
+                  'Kündigen Sie **nach dem 20.**, wird der nächste Monat **noch verrechnet**, und Ihr Platz bleibt bis zu dessen Ende.',
+                ],
+              },
+              'Die Absage einer einzelnen Lektion kündigt die Mitgliedschaft **nicht**.',
+              '**Feiertage und Ferien:** Feiertage des Kantons Aargau und Ferientage der Academy werden **nicht verrechnet**. Sie werden von der Rechnung des Monats abgezogen.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '6. Verpasste Lektionen für Erwachsene (Nachholen)',
+        blocks: [
+          {
+            ol: [
+              'Sagen Sie eine Lektion **mindestens 48 Stunden** vorher ab (genau 48 Stunden zählen auch), erhalten Sie **immer ein Nachholen**.',
+              'Sagen Sie weniger als 48 Stunden vorher ab, erhalten Sie ein Nachholen nur mit **Arztzeugnis**. Wer nicht erscheint und kein Arztzeugnis hat, kann nicht nachholen.',
+              'Ein Nachholen verfällt **2 Monate nach dem Datum der verpassten Lektion**. Das zuerst verfallende wird zuerst verwendet.',
+              'Es gilt nur für eine andere Lektion, die zu Ihrem Niveau passt und einen freien Platz hat. Es gibt keinen Vorrang vor anderen Spielerinnen und Spielern.',
+              'Es kann auch für eine **Privatlektion** genutzt werden; bezahlt wird nur die Preisdifferenz.',
+              'Es kann nicht in Geld umgetauscht werden.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '7. Junior Academy (Kinder)',
+        blocks: [
+          {
+            ol: [
+              '**Semester:** Januar bis Juli und August bis Dezember. In den Sommerferien gibt es keine Junior Academy, nur Camps.',
+              'Das Kind kommt für das ganze Semester in eine **feste Gruppe an festen Tagen**. Die Tage können während des Semesters nicht geändert werden.',
+              'Sie wählen **1, 2 oder 3 Tage pro Woche**, mit Lektionen von **60 oder 90 Minuten**.',
+              '**Preis:** wird **einmal pro Semester** bezahlt. Der Preis ist der Preis pro Lektion gemäss veröffentlichtem Tarif, mal die tatsächlichen Lektionen des Semesters. Die Schulferien von Villmergen (Sportferien, Frühlingsferien, Herbstferien und die übrigen) und Feiertage werden **nie verrechnet**.',
+              'Ein Kind, das **mitten im Semester** einsteigt, bezahlt nur die Lektionen bis zum Semesterende.',
+              '**Verpasste Lektionen:** Da die Tage fest sind, werden verpasste Lektionen **nicht nachgeholt**. Nur in Ausnahmefällen, etwa bei Krankheit mit Arztzeugnis, kann die Academy ein Nachholen im **selben Semester** in einer Gruppe des gleichen Niveaus anbieten. Nichts wird ins nächste Semester übertragen.',
+              '**Erste Lektion gratis:** Die erste Probelektion jedes Kindes ist gratis. Nur die erste.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '8. Probelektionen für Erwachsene',
+        blocks: [
+          { p: 'Eine Probelektion in der Gruppe kostet **CHF 70** und ist **nur einmal pro Person** möglich. Eine Probelektion als Privatlektion, allein oder mit Freunden, kostet den normalen Preis dieser Lektion. Sie gibt keinen festen Platz in einer Gruppe. Die Academy leiht für die Probelektion ein Racket aus.' },
+        ],
+      },
+      {
+        title: '9. Ferien-Camps',
+        blocks: [
+          {
+            ol: [
+              'Die Plätze sind beschränkt. Ist ein Camp voll, kann das Kind auf eine **Warteliste** gesetzt werden; diese reserviert keinen Platz. Wird ein Platz frei, meldet sich die Academy in der Reihenfolge der Anmeldungen.',
+              'Die Anmeldung erzeugt eine Rechnung.',
+              'Solange die Rechnung offen ist, können die Eltern die **Anmeldung** auf der Website **stornieren**, und der Platz wird frei.',
+              '**Nach der Zahlung wird ein Camp nicht zurückerstattet.** Nur in Ausnahmefällen, etwa bei Krankheit mit Arztzeugnis, kann die Academy den **ganzen Betrag** zurückerstatten. Teilrückerstattungen gibt es nie.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '10. Reisen',
+        blocks: [
+          {
+            ol: [
+              'Der Reisepreis umfasst **Flug, Hotel, Mietauto und alle Trainings**. Daten und Preis jeder Reise werden bei der Anmeldung angegeben.',
+              '**Nach der Anmeldung kann eine Reise nicht storniert werden und wird nicht zurückerstattet.** Nur in Ausnahmefällen, etwa bei Krankheit mit Arztzeugnis, kann die Academy den **ganzen Betrag** zurückerstatten. Teilrückerstattungen gibt es nie.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '11. Rückerstattungen',
+        blocks: [
+          { p: 'Ausser in den in diesen Bedingungen genannten Fällen (Ausnahmefälle mit Arztzeugnis bei Camps und Reisen) wird **kein Geld zurückerstattet**. Nachholen kann nicht in Geld umgetauscht werden.' },
+        ],
+      },
+      {
+        title: '12. Zeiten, Gruppen und Coaches',
+        blocks: [
+          { p: 'Die Academy kann Zeiten, Gruppen oder Coaches aus organisatorischen Gründen ändern und informiert wenn möglich im Voraus.' },
+        ],
+      },
+      {
+        title: '13. Verhalten und Ausschluss',
+        blocks: [
+          { p: 'Die Academy kann Spielerinnen und Spieler bei schlechtem Verhalten, Nichtzahlung oder Verstoss gegen diese Bedingungen sperren oder ausschliessen.' },
+        ],
+      },
+      {
+        title: '14. Haftung und Gesundheit',
+        blocks: [
+          { p: 'Die Teilnahme erfolgt auf eigene Verantwortung. Die Academy haftet nur für Schäden aus grober Fahrlässigkeit oder Absicht. Alle Teilnehmenden müssen selbst gegen Unfall und Haftpflicht versichert sein. Eltern müssen die Academy über gesundheitliche Probleme informieren, die den Sport betreffen.' },
+        ],
+      },
+      {
+        title: '15. Fotos und Videos',
+        blocks: [
+          { p: `Mit der Anmeldung sind erwachsene Teilnehmende und bei Kindern die Eltern oder die gesetzliche Vertretung einverstanden, dass die Academy in Lektionen, Camps, Turnieren und auf Reisen Fotos und Videos macht und auf ihrer Website und in den sozialen Medien (zum Beispiel Instagram) veröffentlicht. Wer nicht erscheinen möchte oder nicht möchte, dass das eigene Kind erscheint, kann dies jederzeit per E-Mail an ${EMAIL} mitteilen: Die Academy veröffentlicht dann keine weiteren Bilder und entfernt die bereits auf ihren eigenen Kanälen veröffentlichten.` },
+        ],
+      },
+      {
+        title: '16. Datenschutz (Schweizer revDSG)',
+        blocks: [
+          {
+            ul: [
+              `**Verantwortlich:** CAG Padel Academy GmbH, ${ADDRESS}. E-Mail: ${EMAIL}.`,
+              '**Welche Daten:** Name, E-Mail, Telefon, Rechnungsadresse, Niveau, Buchungen, Rechnungen und Zahlungen. Bei **Kindern** die Daten, die die Eltern oder die gesetzliche Vertretung angeben: Name, Geburtsdatum, Niveau, optionales Profilfoto und Anmeldungen. Gesundheitsdaten, etwa ein Arztzeugnis, nur wenn die Kundin oder der Kunde sie angibt und nur für den jeweiligen Fall.',
+              '**Zweck:** Verwaltung von Buchungen, Gruppen, Anmeldungen, Rechnungen und Zahlungen sowie Information über Änderungen.',
+              '**Rechtsgrundlage:** der Vertrag, gesetzliche Pflichten (zum Beispiel Buchhaltung) und, wo nötig, die Einwilligung.',
+              '**Dienstleister:** Supabase (Datenbank und Konten), Vercel (Hosting der Website), Bexio (Buchhaltung und Rechnungen) und ein E-Mail-Versanddienst. Einige können Daten ausserhalb der Schweiz bearbeiten, mit den gesetzlich verlangten Garantien.',
+              '**Aufbewahrung:** solange die Geschäftsbeziehung dauert und das Gesetz es verlangt (zum Beispiel 10 Jahre für die Buchhaltung).',
+              `**Ihre Rechte:** Auskunft, Berichtigung, Einschränkung und Löschung, per E-Mail an ${EMAIL}.`,
+            ],
+          },
+        ],
+      },
+      {
+        title: '17. Annahme',
+        blocks: [
+          { p: 'Mit der Bestätigung einer Buchung, einer Mitgliedschaft oder einer Anmeldung auf der Website bestätigt die Kundin oder der Kunde, diese Bedingungen einschliesslich der Absage- und der Datenschutzregeln gelesen zu haben und zu akzeptieren.' },
+        ],
+      },
+      {
+        title: '18. Recht und Gerichtsstand',
+        blocks: [
+          { p: 'Es gilt Schweizer Recht. Gerichtsstand ist der Sitz der Academy (Villmergen, Kanton Aargau).' },
+        ],
+      },
+    ],
+  },
+
+  FR: {
+    metaTitle: 'Conditions générales - AGC Padel Academy',
+    metaDescription: 'Conditions générales, annulations, remboursements et protection des données de CAG Padel Academy GmbH.',
+    title: 'Conditions générales',
+    lead: 'Mentions légales, conditions générales, annulations, remboursements et protection des données de CAG Padel Academy GmbH.',
+    backHome: 'Retour à l’accueil',
+    backRegistration: 'Retour à l’inscription',
+    updated: 'Dernière mise à jour : décembre 2026',
+    print: 'Imprimer / Télécharger en PDF',
+    sections: [
+      {
+        title: '1. Mentions légales (Impressum)',
+        blocks: [
+          {
+            lines: [
+              'CAG Padel Academy GmbH',
+              `${ADDRESS}, Suisse`,
+              `Téléphone : ${PHONE} · E-mail : ${EMAIL}`,
+              'Représentant légal : Albert García Costa',
+              `Numéro d’entreprise (IDE) : ${UID}`,
+              'Inscrite au registre du commerce du canton d’Argovie.',
+              'L’académie utilise la marque « AGC Padel Academy ».',
+            ],
+          },
+        ],
+      },
+      {
+        title: '2. Champ d’application',
+        blocks: [
+          { p: 'Ces conditions régissent la relation entre CAG Padel Academy GmbH (« l’Académie ») et toute personne qui réserve ou achète des cours, des abonnements, des programmes enfants, des camps, des voyages ou tout autre service de l’Académie, en ligne ou sur place. Pour les mineurs, le parent ou le représentant légal conclut le contrat et accepte ces conditions.' },
+        ],
+      },
+      {
+        title: '3. Services',
+        blocks: [
+          {
+            ul: [
+              '**Abonnements adultes :** une place fixe dans un groupe hebdomadaire, payée chaque mois.',
+              '**Cours privés et cours à l’unité :** paiement par séance.',
+              '**Junior Academy (enfants) :** programme semestriel, payé une fois par semestre.',
+              '**Camps de vacances** et **voyages**.',
+            ],
+          },
+          { p: 'Les cours sont donnés en anglais, en allemand ou en espagnol, à Padel & Sports Villmergen (Durisolstrasse 3, Villmergen). Chaque réservation dépend des places disponibles et de la confirmation de l’Académie. L’Académie attribue le groupe selon le niveau et, pour les enfants, aussi selon l’âge.' },
+        ],
+      },
+      {
+        title: '4. Prix, factures et paiement',
+        blocks: [
+          {
+            ul: [
+              'Tous les prix sont en francs suisses (CHF).',
+              'Tout se paie **sur facture de CAG Padel Academy GmbH**, par **virement bancaire** avec le code QR de la facture. L’Académie n’accepte pas les cartes et n’utilise pas de plateforme de paiement en ligne.',
+              'La facture est envoyée par e-mail à la confirmation de la réservation ou de l’inscription.',
+              'Les factures autres que les abonnements (cours à l’unité, semestres enfants, camps et voyages) se paient **dans les 30 jours**. Si elles ne sont pas payées après ce délai, une **majoration de 10 %** du montant de la facture s’ajoute.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '5. Abonnements adultes',
+        blocks: [
+          {
+            ol: [
+              'L’abonnement donne une place fixe dans un groupe hebdomadaire et se renouvelle automatiquement chaque mois.',
+              'La facture de chaque mois est émise **le 1er de ce mois**.',
+              '**Non-paiement :** si la facture n’est toujours pas payée le 1er du mois suivant, une **majoration de 10 %** du prix de ce mois s’ajoute. La place est gardée jusqu’à la fin du mois impayé et aucun nouveau mois ne commence. L’Académie peut suspendre l’abonnement jusqu’au paiement.',
+              {
+                text: '**Résiliation :** vous pouvez résilier depuis votre profil ou en prévenant l’Académie.',
+                items: [
+                  'Si vous résiliez **au plus tard le 20**, votre place dure jusqu’à la fin du mois en cours et le mois suivant **n’est pas facturé**.',
+                  'Si vous résiliez **après le 20**, le mois suivant **est facturé** et votre place dure jusqu’à la fin de ce mois.',
+                ],
+              },
+              'Annuler une séance **ne** résilie **pas** l’abonnement.',
+              '**Jours fériés et vacances :** les jours fériés du canton d’Argovie et les jours de vacances de l’Académie **ne sont pas facturés**. Ils sont déduits de la facture du mois.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '6. Séances adultes manquées (rattrapages)',
+        blocks: [
+          {
+            ol: [
+              'Si vous annulez une séance **au moins 48 heures** à l’avance (exactement 48 heures compte aussi), vous recevez **toujours un rattrapage**.',
+              'Si vous annulez moins de 48 heures à l’avance, vous recevez un rattrapage seulement avec un **certificat médical**. Si vous ne venez pas et qu’il n’y a pas de certificat médical, il n’y a pas de rattrapage.',
+              'Un rattrapage expire **2 mois après la date de la séance manquée**. Celui qui expire le premier est utilisé en premier.',
+              'Il ne vaut que pour une autre séance adaptée à votre niveau et avec une place libre. Il ne donne aucune priorité sur les autres joueurs.',
+              'Il peut aussi servir pour un **cours privé**, en payant seulement la différence de prix.',
+              'Il ne peut pas être échangé contre de l’argent.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '7. Junior Academy (enfants)',
+        blocks: [
+          {
+            ol: [
+              '**Semestres :** de janvier à juillet et d’août à décembre. Pendant les vacances d’été, il n’y a pas de Junior Academy, seulement des camps.',
+              'L’enfant rejoint un **groupe fixe, à jours fixes**, pour tout le semestre. Les jours ne peuvent pas être changés pendant le semestre.',
+              'Vous choisissez **1, 2 ou 3 jours par semaine**, avec des séances de **60 ou 90 minutes**.',
+              '**Prix :** payé **une seule fois par semestre**. Le prix est le prix par séance selon le tarif publié, multiplié par les séances réelles du semestre. Les vacances scolaires de Villmergen (Sportferien, Frühlingsferien, Herbstferien et les autres) et les jours fériés **ne sont jamais facturés**.',
+              'Un enfant qui commence **en milieu de semestre** paie seulement les séances restantes jusqu’à la fin du semestre.',
+              '**Séances manquées :** comme les jours sont fixes, les séances manquées **ne sont pas rattrapées**. Seulement dans des cas exceptionnels, comme une maladie avec certificat médical, l’Académie peut proposer un rattrapage dans le **même semestre**, dans un groupe du même niveau. Rien n’est reporté au semestre suivant.',
+              '**Premier cours gratuit :** le premier cours d’essai de chaque enfant est gratuit. Seulement le premier.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '8. Cours d’essai adultes',
+        blocks: [
+          { p: 'Un cours d’essai en groupe coûte **CHF 70** et n’est possible **qu’une seule fois par personne**. Un essai en cours privé, seul ou entre amis, coûte le prix normal de ce cours. Il ne donne pas de place fixe dans un groupe. L’Académie prête une raquette pour le cours d’essai.' },
+        ],
+      },
+      {
+        title: '9. Camps de vacances',
+        blocks: [
+          {
+            ol: [
+              'Les places sont limitées. Quand un camp est complet, l’enfant peut être inscrit sur une **liste d’attente**, qui ne réserve pas de place. Si une place se libère, l’Académie prévient les familles dans l’ordre d’inscription.',
+              'L’inscription crée une facture.',
+              'Tant que la facture n’est pas payée, le parent peut **annuler l’inscription** sur le site et la place est libérée.',
+              '**Une fois payé, un camp n’est pas remboursé.** Seulement dans des cas exceptionnels, comme une maladie avec certificat médical, l’Académie peut rembourser le **montant total**. Il n’y a jamais de remboursement partiel.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '10. Voyages',
+        blocks: [
+          {
+            ol: [
+              'Le prix du voyage comprend **le vol, l’hôtel, la voiture de location et tous les entraînements**. Les dates et le prix de chaque voyage sont indiqués à l’inscription.',
+              '**Une fois l’inscription faite, le voyage ne peut pas être annulé et n’est pas remboursé.** Seulement dans des cas exceptionnels, comme une maladie avec certificat médical, l’Académie peut rembourser le **montant total**. Il n’y a jamais de remboursement partiel.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '11. Remboursements',
+        blocks: [
+          { p: 'Sauf dans les cas prévus par ces conditions (cas exceptionnels avec certificat médical pour les camps et les voyages), **aucun argent n’est remboursé**. Les rattrapages ne peuvent pas être échangés contre de l’argent.' },
+        ],
+      },
+      {
+        title: '12. Horaires, groupes et entraîneurs',
+        blocks: [
+          { p: 'L’Académie peut changer les horaires, les groupes ou les entraîneurs pour des raisons d’organisation et prévient à l’avance chaque fois que possible.' },
+        ],
+      },
+      {
+        title: '13. Comportement et exclusion',
+        blocks: [
+          { p: 'L’Académie peut suspendre ou exclure un joueur en cas de mauvais comportement, de non-paiement ou de non-respect de ces conditions.' },
+        ],
+      },
+      {
+        title: '14. Responsabilité et santé',
+        blocks: [
+          { p: 'La participation se fait sous la propre responsabilité du joueur. L’Académie ne répond que des dommages causés par une négligence grave ou intentionnellement. Chaque joueur doit avoir sa propre assurance accidents et responsabilité civile. Les parents doivent informer l’Académie de tout problème de santé qui touche la pratique du sport.' },
+        ],
+      },
+      {
+        title: '15. Photos et vidéos',
+        blocks: [
+          { p: `En s’inscrivant, les joueurs adultes, et les parents ou représentants légaux pour les enfants, acceptent que l’Académie prenne des photos et des vidéos pendant les cours, camps, tournois et voyages et les publie sur son site et sur ses réseaux sociaux (par exemple Instagram). Toute personne qui ne veut pas apparaître, ou ne veut pas que son enfant apparaisse, peut le demander à tout moment par e-mail à ${EMAIL} : l’Académie ne publiera plus d’images d’elle et retirera celles déjà publiées sur ses propres canaux.` },
+        ],
+      },
+      {
+        title: '16. Protection des données (nLPD suisse)',
+        blocks: [
+          {
+            ul: [
+              `**Responsable :** CAG Padel Academy GmbH, ${ADDRESS}. E-mail : ${EMAIL}.`,
+              '**Données traitées :** nom, e-mail, téléphone, adresse de facturation, niveau, réservations, factures et paiements. Pour les **enfants**, les données données par le parent ou le représentant légal : nom, date de naissance, niveau, photo de profil facultative et inscriptions. Des données de santé, comme un certificat médical, seulement si le client les donne et seulement pour son cas.',
+              '**Finalité :** gérer les réservations, groupes, inscriptions, factures et paiements, et informer des changements.',
+              '**Base légale :** le contrat, les obligations légales (par exemple comptables) et le consentement lorsque nécessaire.',
+              '**Prestataires :** Supabase (base de données et comptes), Vercel (hébergement du site), Bexio (comptabilité et factures) et un service d’envoi d’e-mails. Certains peuvent traiter des données hors de Suisse, avec les garanties exigées par la loi.',
+              '**Conservation :** les données sont gardées pendant la relation et aussi longtemps que la loi l’exige (par exemple 10 ans pour la comptabilité).',
+              `**Vos droits :** accès, rectification, limitation et effacement, en écrivant à ${EMAIL}.`,
+            ],
+          },
+        ],
+      },
+      {
+        title: '17. Acceptation',
+        blocks: [
+          { p: 'En confirmant une réservation, un abonnement ou une inscription sur le site, le client confirme avoir lu et accepter ces conditions, y compris la politique d’annulation et la politique de protection des données.' },
+        ],
+      },
+      {
+        title: '18. Droit et for',
+        blocks: [
+          { p: 'Le droit suisse s’applique. For compétent : le siège de l’Académie (Villmergen, canton d’Argovie).' },
+        ],
+      },
+    ],
+  },
+
+  IT: {
+    metaTitle: 'Condizioni generali - AGC Padel Academy',
+    metaDescription: 'Condizioni generali, cancellazioni, rimborsi e protezione dei dati di CAG Padel Academy GmbH.',
+    title: 'Condizioni generali',
+    lead: 'Note legali, condizioni generali, cancellazioni, rimborsi e protezione dei dati di CAG Padel Academy GmbH.',
+    backHome: 'Torna alla home',
+    backRegistration: 'Torna all’iscrizione',
+    updated: 'Ultimo aggiornamento: dicembre 2026',
+    print: 'Stampa / Scarica in PDF',
+    sections: [
+      {
+        title: '1. Note legali (Impressum)',
+        blocks: [
+          {
+            lines: [
+              'CAG Padel Academy GmbH',
+              `${ADDRESS}, Svizzera`,
+              `Telefono: ${PHONE} · Email: ${EMAIL}`,
+              'Rappresentante legale: Albert García Costa',
+              `Numero d’impresa (IDI): ${UID}`,
+              'Iscritta nel registro di commercio del Cantone di Argovia.',
+              'L’accademia usa il marchio «AGC Padel Academy».',
+            ],
+          },
+        ],
+      },
+      {
+        title: '2. Ambito',
+        blocks: [
+          { p: 'Queste condizioni regolano il rapporto tra CAG Padel Academy GmbH («l’Accademia») e chiunque prenoti o acquisti lezioni, abbonamenti, programmi per bambini, campi, viaggi o qualsiasi altro servizio dell’Accademia, online o di persona. Per i minori, il contratto è concluso e queste condizioni sono accettate dal genitore o dal rappresentante legale.' },
+        ],
+      },
+      {
+        title: '3. Servizi',
+        blocks: [
+          {
+            ul: [
+              '**Abbonamenti adulti:** un posto fisso in un gruppo settimanale, pagato ogni mese.',
+              '**Lezioni private e lezioni singole:** pagamento per lezione.',
+              '**Junior Academy (bambini):** programma semestrale, pagato una volta per semestre.',
+              '**Campi di vacanza** e **viaggi**.',
+            ],
+          },
+          { p: 'Le lezioni si tengono in inglese, tedesco o spagnolo presso Padel & Sports Villmergen (Durisolstrasse 3, Villmergen). Ogni prenotazione dipende dai posti disponibili e dalla conferma dell’Accademia. L’Accademia assegna il gruppo in base al livello e, per i bambini, anche all’età.' },
+        ],
+      },
+      {
+        title: '4. Prezzi, fatture e pagamenti',
+        blocks: [
+          {
+            ul: [
+              'Tutti i prezzi sono in franchi svizzeri (CHF).',
+              'Tutto si paga **con fattura di CAG Padel Academy GmbH**, tramite **bonifico bancario** con il codice QR della fattura. L’Accademia non accetta carte e non usa piattaforme di pagamento online.',
+              'La fattura viene inviata per email alla conferma della prenotazione o dell’iscrizione.',
+              'Le fatture diverse dagli abbonamenti (lezioni singole, semestri bambini, campi e viaggi) si pagano **entro 30 giorni**. Se dopo questo termine non sono pagate, si aggiunge un **supplemento del 10 %** dell’importo della fattura.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '5. Abbonamenti adulti',
+        blocks: [
+          {
+            ol: [
+              'L’abbonamento dà un posto fisso in un gruppo settimanale e si rinnova automaticamente ogni mese.',
+              'La fattura di ogni mese viene emessa **il 1° di quel mese**.',
+              '**Mancato pagamento:** se la fattura non è ancora pagata il 1° del mese successivo, si aggiunge un **supplemento del 10 %** del prezzo di quel mese. Il posto resta fino alla fine del mese non pagato e non inizia un nuovo mese. L’Accademia può sospendere l’abbonamento fino al pagamento.',
+              {
+                text: '**Disdetta:** puoi disdire dal tuo profilo o avvisando l’Accademia.',
+                items: [
+                  'Se disdici **entro il 20 compreso**, il tuo posto dura fino alla fine del mese in corso e il mese successivo **non viene fatturato**.',
+                  'Se disdici **dopo il 20**, il mese successivo **viene fatturato** e il tuo posto dura fino alla fine di quel mese.',
+                ],
+              },
+              'Annullare una singola lezione **non** disdice l’abbonamento.',
+              '**Festivi e vacanze:** i giorni festivi del Cantone di Argovia e i giorni di vacanza dell’Accademia **non si pagano**. Vengono tolti dalla fattura del mese.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '6. Lezioni adulti perse (recuperi)',
+        blocks: [
+          {
+            ol: [
+              'Se annulli una lezione **almeno 48 ore** prima (esattamente 48 ore vale anche), ricevi **sempre un recupero**.',
+              'Se annulli meno di 48 ore prima, ricevi un recupero solo con un **certificato medico**. Se non ti presenti e non c’è un certificato medico, non c’è recupero.',
+              'Un recupero scade **2 mesi dopo la data della lezione persa**. Si usa prima quello che scade prima.',
+              'Vale solo per un’altra lezione adatta al tuo livello e con un posto libero. Non dà priorità sugli altri giocatori.',
+              'Si può usare anche per una **lezione privata**, pagando solo la differenza di prezzo.',
+              'Non si può cambiare in denaro.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '7. Junior Academy (bambini)',
+        blocks: [
+          {
+            ol: [
+              '**Semestri:** da gennaio a luglio e da agosto a dicembre. Durante le vacanze estive non c’è Junior Academy, solo campi.',
+              'Il bambino entra in un **gruppo fisso, in giorni fissi**, per tutto il semestre. I giorni non si possono cambiare durante il semestre.',
+              'Si scelgono **1, 2 o 3 giorni a settimana**, con lezioni di **60 o 90 minuti**.',
+              '**Prezzo:** si paga **una sola volta per semestre**. Il prezzo è il prezzo per lezione secondo la tariffa pubblicata, moltiplicato per le lezioni reali del semestre. Le vacanze scolastiche di Villmergen (Sportferien, Frühlingsferien, Herbstferien e le altre) e i giorni festivi **non si pagano mai**.',
+              'Un bambino che inizia **a metà semestre** paga solo le lezioni che restano fino alla fine del semestre.',
+              '**Lezioni perse:** poiché i giorni sono fissi, le lezioni perse **non si recuperano**. Solo in casi eccezionali, come una malattia con certificato medico, l’Accademia può offrire un recupero nello **stesso semestre**, in un gruppo dello stesso livello. Niente passa al semestre successivo.',
+              '**Prima lezione gratuita:** la prima lezione di prova di ogni bambino è gratuita. Solo la prima.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '8. Lezioni di prova adulti',
+        blocks: [
+          { p: 'Una lezione di prova in gruppo costa **CHF 70** e si può fare **una sola volta per persona**. Una prova come lezione privata, da soli o con amici, costa il prezzo normale di quella lezione. Non dà un posto fisso in un gruppo. L’Accademia presta la racchetta per la lezione di prova.' },
+        ],
+      },
+      {
+        title: '9. Campi di vacanza',
+        blocks: [
+          {
+            ol: [
+              'I posti sono limitati. Quando un campo è pieno, il bambino può essere messo in una **lista d’attesa**, che non riserva un posto. Se si libera un posto, l’Accademia avvisa le famiglie in ordine di iscrizione.',
+              'L’iscrizione genera una fattura.',
+              'Finché la fattura non è pagata, il genitore può **annullare l’iscrizione** dal sito e il posto si libera.',
+              '**Una volta pagato, il campo non viene rimborsato.** Solo in casi eccezionali, come una malattia con certificato medico, l’Accademia può rimborsare l’**importo totale**. Non ci sono mai rimborsi parziali.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '10. Viaggi',
+        blocks: [
+          {
+            ol: [
+              'Il prezzo del viaggio comprende **volo, hotel, auto a noleggio e tutti gli allenamenti**. Le date e il prezzo di ogni viaggio sono indicati all’iscrizione.',
+              '**Una volta fatta l’iscrizione, il viaggio non si può annullare e non viene rimborsato.** Solo in casi eccezionali, come una malattia con certificato medico, l’Accademia può rimborsare l’**importo totale**. Non ci sono mai rimborsi parziali.',
+            ],
+          },
+        ],
+      },
+      {
+        title: '11. Rimborsi',
+        blocks: [
+          { p: 'Salvo quanto previsto da queste condizioni (casi eccezionali con certificato medico per campi e viaggi), **non si rimborsa denaro**. I recuperi non si possono cambiare in denaro.' },
+        ],
+      },
+      {
+        title: '12. Orari, gruppi e allenatori',
+        blocks: [
+          { p: 'L’Accademia può cambiare orari, gruppi o allenatori per motivi organizzativi e avviserà in anticipo ogni volta che è possibile.' },
+        ],
+      },
+      {
+        title: '13. Comportamento ed esclusione',
+        blocks: [
+          { p: 'L’Accademia può sospendere o escludere un giocatore in caso di cattivo comportamento, mancato pagamento o violazione di queste condizioni.' },
+        ],
+      },
+      {
+        title: '14. Responsabilità e salute',
+        blocks: [
+          { p: 'La partecipazione avviene sotto la propria responsabilità. L’Accademia risponde solo dei danni causati con colpa grave o intenzionalmente. Ogni giocatore deve avere una propria assicurazione infortuni e di responsabilità civile. I genitori devono informare l’Accademia di qualsiasi problema di salute che riguardi la pratica dello sport.' },
+        ],
+      },
+      {
+        title: '15. Foto e video',
+        blocks: [
+          { p: `Con l’iscrizione, i giocatori adulti, e i genitori o rappresentanti legali per i bambini, accettano che l’Accademia faccia foto e video durante lezioni, campi, tornei e viaggi e li pubblichi sul suo sito e sui suoi social (per esempio Instagram). Chi non vuole comparire, o non vuole che compaia il proprio figlio o la propria figlia, può chiederlo in qualsiasi momento per email a ${EMAIL}: l’Accademia non pubblicherà più sue immagini e toglierà quelle già pubblicate sui propri canali.` },
+        ],
+      },
+      {
+        title: '16. Protezione dei dati (nLPD svizzera)',
+        blocks: [
+          {
+            ul: [
+              `**Titolare:** CAG Padel Academy GmbH, ${ADDRESS}. Email: ${EMAIL}.`,
+              '**Dati trattati:** nome, email, telefono, indirizzo di fatturazione, livello, prenotazioni, fatture e pagamenti. Per i **bambini**, i dati forniti dal genitore o dal rappresentante legale: nome, data di nascita, livello, foto profilo facoltativa e iscrizioni. Dati sulla salute, come un certificato medico, solo se li fornisce il cliente e solo per il suo caso.',
+              '**Scopo:** gestire prenotazioni, gruppi, iscrizioni, fatture e pagamenti, e informare sui cambiamenti.',
+              '**Base giuridica:** il contratto, gli obblighi di legge (per esempio contabili) e il consenso quando serve.',
+              '**Fornitori:** Supabase (banca dati e account), Vercel (hosting del sito), Bexio (contabilità e fatture) e un servizio di invio email. Alcuni possono trattare dati fuori dalla Svizzera, con le garanzie richieste dalla legge.',
+              '**Conservazione:** i dati si conservano finché dura il rapporto e per quanto richiede la legge (per esempio 10 anni per la contabilità).',
+              `**I tuoi diritti:** accesso, rettifica, limitazione e cancellazione, scrivendo a ${EMAIL}.`,
+            ],
+          },
+        ],
+      },
+      {
+        title: '17. Accettazione',
+        blocks: [
+          { p: 'Confermando una prenotazione, un abbonamento o un’iscrizione sul sito, il cliente conferma di aver letto e di accettare queste condizioni, compresa la politica di cancellazione e quella di protezione dei dati.' },
+        ],
+      },
+      {
+        title: '18. Diritto e foro',
+        blocks: [
+          { p: 'Si applica il diritto svizzero. Foro competente: la sede dell’Accademia (Villmergen, Cantone di Argovia).' },
+        ],
+      },
+    ],
+  },
+};
+
+export const termsFor = (code) => TERMS[code] || TERMS.EN;
