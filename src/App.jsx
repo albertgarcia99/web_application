@@ -8,6 +8,7 @@ import HomePage from '@/pages/HomePage';
 import NewLayout from '@/pages/new-frontend/NewLayout';
 import NewHomePage from '@/pages/new-frontend/NewHomePage';
 import NewKidsPage from '@/pages/new-frontend/NewKidsPage';
+import NewKidsRegisterPage from '@/pages/new-frontend/NewKidsRegisterPage';
 import NewAdultsPage from '@/pages/new-frontend/NewAdultsPage';
 import NewTripsPage from '@/pages/new-frontend/NewTripsPage';
 import NewTournamentsPage from '@/pages/new-frontend/NewTournamentsPage';
@@ -73,6 +74,7 @@ function App() {
             <Route path="new" element={<NewLayout />}>
               <Route index element={<NewHomePage />} />
               <Route path="kids" element={<NewKidsPage />} />
+              <Route path="kids/register" element={<NewProtectedRoute><NewKidsRegisterPage /></NewProtectedRoute>} />
               <Route path="kids/:slug" element={<NewCampDetailPage />} />
               <Route path="adults" element={<NewAdultsPage />} />
               <Route path="trips" element={<NewTripsPage />} />
