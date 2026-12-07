@@ -903,6 +903,33 @@ export const CONTENT = { EN, ES, DE, FR, IT };
 
 export const COACH = COACH_NAME;
 
+// Browser tab title and search-engine description of the site, per language.
+export const META = {
+  EN: {
+    title: 'AGC Padel Academy — Padel in Villmergen',
+    description: 'Padel academy in Villmergen for kids and adults: Junior Academy, groups, private lessons, camps and trips.',
+  },
+  ES: {
+    title: 'AGC Padel Academy — Pádel en Villmergen',
+    description: 'Academia de pádel en Villmergen para niños y adultos: Junior Academy, grupos, clases privadas, campus y viajes.',
+  },
+  DE: {
+    title: 'AGC Padel Academy — Padel in Villmergen',
+    description: 'Padel-Academy in Villmergen für Kinder und Erwachsene: Junior Academy, Gruppen, Privatlektionen, Camps und Reisen.',
+  },
+  FR: {
+    title: 'AGC Padel Academy — Padel à Villmergen',
+    description: 'Académie de padel à Villmergen pour enfants et adultes : Junior Academy, groupes, cours privés, camps et voyages.',
+  },
+  IT: {
+    title: 'AGC Padel Academy — Padel a Villmergen',
+    description: 'Accademia di padel a Villmergen per bambini e adulti: Junior Academy, gruppi, lezioni private, campi e viaggi.',
+  },
+};
+
+export const metaFor = (code) => META[code] || META[DEFAULT_LANGUAGE];
+
+
 export function contentFor(code) {
   return CONTENT[code] || CONTENT[DEFAULT_LANGUAGE];
 }

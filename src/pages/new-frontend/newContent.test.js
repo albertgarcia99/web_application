@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boldParts, CONTENT, contentFor, DEFAULT_LANGUAGE, LANGUAGES } from './newContent';
+import { boldParts, CONTENT, contentFor, DEFAULT_LANGUAGE, LANGUAGES, META, metaFor } from './newContent';
 
 const shape = (value) => {
   if (Array.isArray(value)) return value.map(shape);
@@ -55,5 +55,14 @@ describe('New frontend academy copy', () => {
       { text: 'once per semester', bold: true },
       { text: ', by invoice.', bold: false },
     ]);
+  });
+  it('has a tab title and description in every language, without the old concept text', () => {
+    for (const lang of LANGUAGES) {
+      const meta = metaFor(lang.code);
+      expect(meta.title, lang.code).toMatch(/^AGC Padel Academy — /);
+      expect(meta.description.length, lang.code).toBeGreaterThan(40);
+      expect(`${meta.title} ${meta.description}`, lang.code).not.toMatch(/concept|— New$/);
+    }
+    expect(metaFor('XX')).toBe(META.EN);
   });
 });

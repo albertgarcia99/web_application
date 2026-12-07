@@ -14,7 +14,7 @@ import { TOURNAMENTS_ENABLED } from '@/lib/featureFlags';
 import LanguageFlag from './LanguageFlag';
 import NewLogo from './NewLogo';
 import WhatsAppBubble from './NewWhatsApp';
-import { LANGUAGES } from './newContent';
+import { LANGUAGES, metaFor } from './newContent';
 import { NewLanguageProvider, useNewLanguage } from './newLanguage';
 import './new-shell.css';
 
@@ -133,14 +133,15 @@ const NewLayoutShell = () => {
   const { code, setCode, t } = useNewLanguage();
   const isHome = pathname === '/new';
   const language = LANGUAGES.find((lang) => lang.code === code) || LANGUAGES[0];
+  const meta = metaFor(code);
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
 
   return (
     <div className={`nf ${isHome ? 'nf-home' : 'nf-inner'} flex flex-col flex-grow`}>
       <Helmet>
-        <title>AGC Padel Academy — New</title>
-        <meta name="description" content="AGC Padel Academy new frontend concept." />
+        <title>{meta.title}</title>
+        <meta name="description" content={meta.description} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
