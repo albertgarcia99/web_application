@@ -1,8 +1,12 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { TOURNAMENTS_ENABLED } from '@/lib/featureFlags';
+import { fetchInstagramFeed } from '@/lib/instagramFeed';
+import { listPublishedReviews } from '@/lib/siteReviews';
+import { fillInstagram, fillReviews } from './homeFill';
 import { COACH } from './newContent';
-import { useNewLanguage } from './newLanguage';
+import { useNewLanguage, useTx } from './newLanguage';
 
 const HomeAbout = () => {
   const { t } = useNewLanguage();
@@ -35,6 +39,12 @@ const HomeAbout = () => {
 
 const NewHomePage = () => {
   const frameRef = useRef(null);
+  const tx = useTx();
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  // The iframe loads once; read the session at click time, not at load time.
+  const userRef = useRef(user);
+  userRef.current = user;
 
   const onLoad = () => {
     const frame = frameRef.current;
@@ -70,6 +80,27 @@ const NewHomePage = () => {
         }
       }
     }
+
+    // Real Instagram posts around the link; with none, only the link stays.
+    fetchInstagramFeed()
+      .then((posts) => fillInstagram(doc, posts))
+      .catch(() => fillInstagram(doc, []));
+
+    // Only reviews approved by the academy. With none, the section stays hidden.
+    const writeHref = user ? '/new/profile#review' : '/new/login';
+    listPublishedReviews(3).then((reviews) => {
+      fillReviews(doc, reviews, {
+        writeHref,
+        writeLabel: user ? tx('Write a review') : tx('Sign in to write a review'),
+        starsLabel: (n) => tx('{n} of 5 stars', { n }),
+      });
+      doc.querySelectorAll('#reviews .agc-review-write').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          navigate(userRef.current ? '/new/profile#review' : '/new/login');
+        });
+      });
+    });
 
     const fit = () => {
       const height = Math.max(
