@@ -61,6 +61,13 @@ Trips and tournaments are **not** bookable. There is **no** live cancel-booking 
 - Edge Functions: `kids-submit-registration` (form → PDF → emails), `kids-admin` (Admin actions, invoice at assignment), `kids-collection-run` (daily; scheduler secret). `bexio-reconcile` activates paid Kids enrolments; `billing-invoice-document` serves Kids invoices to the owning parent.
 - UI: `src/components/kids/` (form, purchase step, profile section), Admin tab `KidsAdminPanel`; Kids groups are managed in 014's Groups screen.
 
+## Holiday discount on adult memberships (feature 015, not live until merged and migrated)
+
+- Migration `0032_f117_membership_holiday_discount`: Admin-only `adult_no_class_days` (seeded with the 2027 Bezirk Bremgarten holidays; days in an invoiced month locked by trigger), breakdown columns on `membership_charge_intents`, `membership_month_quote()`, and new bodies of `create_membership_charges()` / `ensure_started_month_charge()` from `0028`. Needs `0024`, `0028`, `0029`.
+- Discount = monthly price ÷ occurrences of the Group weekday in the month × missed sessions, rounded to CHF 0.05; from January 2027; a fully closed month is not charged.
+- Edge Function `membership-collection-run` (shared `membership-mapper.ts`, `financial-service.ts`) adds a negative "Holiday discount" line on the Bexio invoice.
+- UI: Admin tab "No-class days" (`AdultNoClassDaysPanel`, both Admin pages); breakdown line in Collections and member payments.
+
 ## Known concerns
 
 - **AGC vs CAG** is a **confirmed dual identity** (Decision 2026-08-19): CAG on legal/invoices; AGC on product UI/domain. Do not rename one side.
