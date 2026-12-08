@@ -14,6 +14,42 @@ export interface MembershipPeriodIntentRow {
   amount: number;
   currency: 'CHF';
   status: string;
+  /** Holiday discount breakdown from the charge intent (feature 015). */
+  full_amount?: number | null;
+  discount_amount?: number | null;
+  sessions_in_month?: number | null;
+  missed_sessions?: number | null;
+  missed_dates?: string[] | null;
+}
+
+function swissDate(iso: string): string {
+  const [year, month, day] = iso.slice(0, 10).split('-');
+  return `${day}.${month}.${year}`;
+}
+
+/** "Holiday discount: 01.01.2027 (1 of 5 sessions)" — dates sorted ascending. */
+export function holidayDiscountText(dates: string[], missed: number, sessions: number): string {
+  const list = [...dates].sort().map(swissDate).join(', ');
+  return `Holiday discount: ${list} (${missed} of ${sessions} sessions)`;
+}
+
+function invoiceLines(intent: MembershipPeriodIntentRow): InvoiceInput['lines'] {
+  const discount = Number(intent.discount_amount ?? 0);
+  if (intent.claim_kind === 'month' && discount > 0 && intent.full_amount != null) {
+    return [
+      { text: intent.display_label, amount: 1, unitPrice: Number(intent.full_amount) },
+      {
+        text: holidayDiscountText(
+          intent.missed_dates ?? [],
+          Number(intent.missed_sessions ?? 0),
+          Number(intent.sessions_in_month ?? 0),
+        ),
+        amount: 1,
+        unitPrice: -discount,
+      },
+    ];
+  }
+  return [{ text: intent.display_label, amount: 1, unitPrice: Number(intent.amount) }];
 }
 
 export function membershipPeriodToInvoiceInput(
@@ -28,11 +64,7 @@ export function membershipPeriodToInvoiceInput(
     apiReference: `agc:membership-period:${intent.id}`,
     contact,
     title: `${intent.display_label} — ${intent.period_key}`,
-    lines: [{
-      text: intent.display_label,
-      amount: 1,
-      unitPrice: Number(intent.amount),
-    }],
+    lines: invoiceLines(intent),
     currency: 'CHF',
     isValidFrom: now.toISOString().slice(0, 10),
     isValidTo: validTo.toISOString().slice(0, 10),

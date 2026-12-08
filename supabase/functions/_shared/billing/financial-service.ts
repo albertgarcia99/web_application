@@ -846,6 +846,68 @@ export function createPostgrestRepo(supabaseUrl: string, serviceRoleKey: string)
   };
 }
 
+type OneOrMany<T> = T | T[] | null | undefined;
+
+function firstOf<T>(value: OneOrMany<T>): T | null {
+  if (Array.isArray(value)) return value[0] ?? null;
+  return value ?? null;
+}
+
+function numberOrNull(value: number | string | null | undefined): number | null {
+  return value === null || value === undefined ? null : Number(value);
+}
+
+/** Row of membership_period_intents with its subject and charge intent (015). */
+export interface MembershipIntentDbRow {
+  id: string;
+  subject_id: string;
+  period_key: string;
+  claim_kind: 'month' | 'cancel_fee';
+  charge_intent_id: string | null;
+  amount: number | string;
+  currency: 'CHF';
+  status: string;
+  collection_subjects: OneOrMany<{
+    client_id: string;
+    membership_ref: string;
+    display_label: string;
+  }>;
+  membership_charge_intents?: OneOrMany<{
+    full_amount: number | string | null;
+    discount_amount: number | string | null;
+    sessions_in_month: number | null;
+    missed_sessions: number | null;
+    missed_dates: string[] | null;
+  }>;
+}
+
+export function membershipIntentFromRow(row: MembershipIntentDbRow | null): MembershipPeriodIntentRow | null {
+  const subject = firstOf(row?.collection_subjects);
+  if (!row || !subject) return null;
+  const charge = firstOf(row.membership_charge_intents);
+  const label = row.claim_kind === 'cancel_fee'
+    ? `${subject.display_label} late payment fee (10%)`
+    : subject.display_label;
+  return {
+    id: row.id,
+    subject_id: row.subject_id,
+    client_id: subject.client_id,
+    membership_ref: subject.membership_ref,
+    period_key: row.period_key,
+    claim_kind: row.claim_kind,
+    charge_intent_id: row.charge_intent_id,
+    display_label: label,
+    amount: Number(row.amount),
+    currency: 'CHF',
+    status: row.status,
+    full_amount: numberOrNull(charge?.full_amount),
+    discount_amount: numberOrNull(charge?.discount_amount),
+    sessions_in_month: numberOrNull(charge?.sessions_in_month),
+    missed_sessions: numberOrNull(charge?.missed_sessions),
+    missed_dates: charge?.missed_dates ?? null,
+  };
+}
+
 export function createMembershipInvoiceRepo(supabaseUrl: string, serviceRoleKey: string): MembershipInvoiceRepo {
   const headers = {
     apikey: serviceRoleKey,
@@ -881,48 +943,11 @@ export function createMembershipInvoiceRepo(supabaseUrl: string, serviceRoleKey:
         `idempotency_key=eq.${encodeURIComponent(key)}&select=kind,idempotency_key,membership_period_intent_id,billing_document_id,status,attempts,next_retry_at,last_error`,
       ),
     getIntent: async (intentId) => {
-      const row = await selectOne<{
-        id: string;
-        subject_id: string;
-        period_key: string;
-        claim_kind: 'month' | 'cancel_fee';
-        charge_intent_id: string | null;
-        amount: number | string;
-        currency: 'CHF';
-        status: string;
-        collection_subjects: {
-          client_id: string;
-          membership_ref: string;
-          display_label: string;
-        } | Array<{
-          client_id: string;
-          membership_ref: string;
-          display_label: string;
-        }> | null;
-      }>(
+      const row = await selectOne<MembershipIntentDbRow>(
         'membership_period_intents',
-        `id=eq.${intentId}&select=id,subject_id,period_key,claim_kind,charge_intent_id,amount,currency,status,collection_subjects(client_id,membership_ref,display_label)`,
+        `id=eq.${intentId}&select=id,subject_id,period_key,claim_kind,charge_intent_id,amount,currency,status,collection_subjects(client_id,membership_ref,display_label),membership_charge_intents(full_amount,discount_amount,sessions_in_month,missed_sessions,missed_dates)`,
       );
-      const subject = Array.isArray(row?.collection_subjects)
-        ? row?.collection_subjects[0]
-        : row?.collection_subjects;
-      if (!row || !subject) return null;
-      const label = row.claim_kind === 'cancel_fee'
-        ? `${subject.display_label} cancel fee`
-        : subject.display_label;
-      return {
-        id: row.id,
-        subject_id: row.subject_id,
-        client_id: subject.client_id,
-        membership_ref: subject.membership_ref,
-        period_key: row.period_key,
-        claim_kind: row.claim_kind,
-        charge_intent_id: row.charge_intent_id,
-        display_label: label,
-        amount: Number(row.amount),
-        currency: 'CHF',
-        status: row.status,
-      };
+      return membershipIntentFromRow(row);
     },
     getProfile: (userId) =>
       selectOne(

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useToast } from '@/components/ui/use-toast';
 import { fetchMembershipInvoicePdf } from '@/lib/billing';
 import { useTx } from '@/pages/new-frontend/newLanguage';
-import { COLLECTION_COPY, listCollectionSubjects, requestNewMandate, setCollectionMethod } from '@/lib/membershipCollection';
+import { COLLECTION_COPY, formatDiscountLine, listCollectionSubjects, requestNewMandate, setCollectionMethod } from '@/lib/membershipCollection';
 
 // Membership collection block of the new Payments page. Same data and
 // actions as the "Membership collection" block of src/pages/PaymentsPage.jsx.
@@ -110,6 +110,7 @@ const MembershipCollectionSection = () => {
               return (
                 <div key={intent.id}>
                   <p>{intent.period_key} · CHF {intent.amount} · {intent.status}</p>
+                  {formatDiscountLine(intent, tx) ? <p className="text-xs">{formatDiscountLine(intent, tx)}</p> : null}
                   {hidden ? <p>{tx(COLLECTION_COPY.submitted)}</p> : null}
                   {!hidden && intent.status !== 'paid' && intent.status !== 'reversed' ? (
                     <button type="button" className="nf-pill is-quiet" onClick={() => openInvoice(intent.id)}>{tx('Pay by invoice')}</button>
