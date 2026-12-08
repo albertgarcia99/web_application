@@ -152,7 +152,7 @@ const EN = {
         bullets: [
           'A membership gives you a **fixed place in a weekly group**.',
           'You receive an **invoice on the 1st of every month**. Pay it by bank transfer using the QR code on the invoice.',
-          "If the invoice is still unpaid on the 1st of the next month, a **fee of 10%** of that month's price is added, and no new month starts.",
+          "If the invoice is still unpaid on the 1st of the next month, a **fee of 10%** of that month's price is added. The membership continues and the next month is invoiced as usual until it is cancelled.",
           '**Leaving:** cancel by the **20th** and you do not pay the next month. After the 20th, the next month is still charged and your place lasts until the end of it.',
           '**Holidays:** Aargau public holidays and academy holidays are **not charged**. They are taken off that month’s invoice.',
         ],
@@ -327,7 +327,7 @@ const ES = {
         bullets: [
           'La membresía te da una **plaza fija en un grupo semanal**.',
           'Recibes una **factura el día 1 de cada mes**. Se paga por transferencia con el código QR de la factura.',
-          'Si la factura sigue sin pagar el día 1 del mes siguiente, se añade un **recargo del 10 %** del precio de ese mes, y no empieza un mes nuevo.',
+          'Si la factura sigue sin pagar el día 1 del mes siguiente, se añade un **recargo del 10 %** del precio de ese mes. La membresía sigue y el mes siguiente se factura igual hasta que se cancele.',
           '**Darse de baja:** si cancelas hasta el **día 20**, no pagas el mes siguiente. Después del día 20, el mes siguiente se cobra y tu plaza dura hasta que termine.',
           '**Festivos:** los festivos de Argovia y las vacaciones de la academia **no se cobran**. Se descuentan de la factura de ese mes.',
         ],
@@ -502,7 +502,7 @@ const DE = {
         bullets: [
           'Eine Mitgliedschaft gibt Ihnen einen **festen Platz in einer wöchentlichen Gruppe**.',
           'Sie erhalten **am 1. jedes Monats eine Rechnung**. Bezahlen Sie sie per Banküberweisung mit dem QR-Code auf der Rechnung.',
-          'Ist die Rechnung am 1. des Folgemonats noch offen, wird eine **Gebühr von 10 %** des Monatspreises verrechnet, und es beginnt kein neuer Monat.',
+          'Ist die Rechnung am 1. des Folgemonats noch offen, wird eine **Gebühr von 10 %** des Monatspreises verrechnet. Die Mitgliedschaft läuft weiter, und der nächste Monat wird wie gewohnt verrechnet, bis sie gekündigt wird.',
           '**Kündigung:** Kündigen Sie bis zum **20.**, bezahlen Sie den nächsten Monat nicht. Nach dem 20. wird der nächste Monat noch verrechnet, und Ihr Platz bleibt bis zu dessen Ende.',
           '**Feiertage:** Aargauer Feiertage und Ferientage der Academy werden **nicht verrechnet**. Sie werden von der Rechnung des Monats abgezogen.',
         ],
@@ -677,7 +677,7 @@ const FR = {
         bullets: [
           'L’abonnement vous donne une **place fixe dans un groupe hebdomadaire**.',
           'Vous recevez une **facture le 1er de chaque mois**. Payez-la par virement bancaire avec le code QR de la facture.',
-          'Si la facture n’est toujours pas payée le 1er du mois suivant, des **frais de 10 %** du prix de ce mois s’ajoutent, et aucun nouveau mois ne commence.',
+          'Si la facture n’est toujours pas payée le 1er du mois suivant, des **frais de 10 %** du prix de ce mois s’ajoutent. L’abonnement continue et le mois suivant est facturé normalement jusqu’à sa résiliation.',
           '**Résiliation :** résiliez au plus tard le **20** et vous ne payez pas le mois suivant. Après le 20, le mois suivant est encore facturé et votre place dure jusqu’à sa fin.',
           '**Jours fériés :** les jours fériés d’Argovie et les vacances de l’académie **ne sont pas facturés**. Ils sont déduits de la facture du mois.',
         ],
@@ -852,7 +852,7 @@ const IT = {
         bullets: [
           'L’abbonamento ti dà un **posto fisso in un gruppo settimanale**.',
           'Ricevi una **fattura il 1° di ogni mese**. Pagala con bonifico bancario usando il codice QR della fattura.',
-          'Se la fattura non è ancora pagata il 1° del mese successivo, si aggiunge una **penale del 10 %** del prezzo di quel mese, e non inizia un nuovo mese.',
+          'Se la fattura non è ancora pagata il 1° del mese successivo, si aggiunge una **penale del 10 %** del prezzo di quel mese. L’abbonamento continua e il mese successivo viene fatturato normalmente fino alla disdetta.',
           '**Disdetta:** se disdici entro il **20**, non paghi il mese successivo. Dopo il 20, il mese successivo viene comunque fatturato e il tuo posto dura fino alla sua fine.',
           '**Festivi:** i giorni festivi dell’Argovia e le vacanze dell’accademia **non si pagano**. Vengono tolti dalla fattura del mese.',
         ],
