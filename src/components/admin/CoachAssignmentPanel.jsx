@@ -1,3 +1,4 @@
+import { useTx } from '@/pages/new-frontend/newLanguage';
 import { useEffect, useState } from 'react';
 import { format, parseISO } from 'date-fns';
 import { Loader2 } from 'lucide-react';
@@ -19,6 +20,7 @@ function formatDate(value) {
 }
 
 const CoachAssignmentPanel = () => {
+  const tx = useTx();
   const { toast } = useToast();
   const [bookings, setBookings] = useState([]);
   const [coaches, setCoaches] = useState([]);
@@ -36,8 +38,8 @@ const CoachAssignmentPanel = () => {
       setCoaches(coachRows);
     } catch (error) {
       toast({
-        title: 'Could not load assignments',
-        description: 'Try again in a moment.',
+        title: tx('Could not load assignments'),
+        description: tx('Try again in a moment.'),
         variant: 'destructive',
       });
     } finally {
@@ -58,12 +60,12 @@ const CoachAssignmentPanel = () => {
         current.map((row) => (row.id === bookingId ? { ...row, coach_id: updated.coach_id } : row))
       );
       toast({
-        title: coachId ? 'Coach assigned' : 'Assignment cleared',
-        description: 'The roster updates on the next coach refresh.',
+        title: coachId ? tx('Coach assigned') : tx('Assignment cleared'),
+        description: tx('The roster updates on the next coach refresh.'),
       });
     } catch (error) {
       toast({
-        title: 'Assignment failed',
+        title: tx('Assignment failed'),
         description: coachAssignmentErrorMessage(error),
         variant: 'destructive',
       });
@@ -83,7 +85,7 @@ const CoachAssignmentPanel = () => {
   if (bookings.length === 0) {
     return (
       <div className="rounded-xl border border-gray-800 bg-gray-900/60 px-6 py-12 text-center text-gray-400">
-        No bookings to assign yet.
+        {tx('No bookings to assign yet.')}
       </div>
     );
   }
@@ -93,17 +95,17 @@ const CoachAssignmentPanel = () => {
       <table className="w-full text-left text-sm">
         <thead className="bg-gray-900 text-gray-400">
           <tr>
-            <th className="px-4 py-3 font-medium">Date</th>
-            <th className="px-4 py-3 font-medium">Time</th>
-            <th className="px-4 py-3 font-medium">Lesson</th>
-            <th className="px-4 py-3 font-medium">Participant</th>
-            <th className="px-4 py-3 font-medium">Coach</th>
+            <th className="px-4 py-3 font-medium">{tx('Date')}</th>
+            <th className="px-4 py-3 font-medium">{tx('Time')}</th>
+            <th className="px-4 py-3 font-medium">{tx('Lesson')}</th>
+            <th className="px-4 py-3 font-medium">{tx('Participant')}</th>
+            <th className="px-4 py-3 font-medium">{tx('Coach')}</th>
           </tr>
         </thead>
         <tbody>
           {bookings.map((booking) => (
             <tr key={booking.id} className="border-t border-gray-800">
-              <td className="px-4 py-3 text-gray-200">{formatDate(booking.booking_date)}</td>
+              <td className="px-4 py-3 text-gray-200">{tx(formatDate(booking.booking_date))}</td>
               <td className="px-4 py-3 text-gray-300">
                 {booking.start_time ? String(booking.start_time).slice(0, 5) : 'TBD'}
               </td>
@@ -111,16 +113,16 @@ const CoachAssignmentPanel = () => {
               <td className="px-4 py-3 text-gray-200">{booking.participant_full_name}</td>
               <td className="px-4 py-3">
                 <select
-                  aria-label={`Coach for ${booking.lesson_name}`}
+                  aria-label={tx('Coach for {lesson}', { lesson: booking.lesson_name })}
                   className="w-full max-w-xs rounded-md border border-gray-700 bg-gray-950 px-3 py-2 text-white"
                   value={booking.coach_id || ''}
                   disabled={savingId === booking.id}
                   onChange={(event) => handleAssign(booking.id, event.target.value)}
                 >
-                  <option value="">Unassigned</option>
+                  <option value="">{tx('Unassigned')}</option>
                   {coaches.map((coach) => (
                     <option key={coach.id} value={coach.id}>
-                      {coach.full_name || 'Coach'}
+                      {coach.full_name || tx('Coach')}
                     </option>
                   ))}
                 </select>

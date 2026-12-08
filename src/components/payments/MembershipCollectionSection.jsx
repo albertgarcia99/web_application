@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useToast } from '@/components/ui/use-toast';
 import { fetchMembershipInvoicePdf } from '@/lib/billing';
+import { useTx } from '@/pages/new-frontend/newLanguage';
 import { COLLECTION_COPY, listCollectionSubjects, requestNewMandate, setCollectionMethod } from '@/lib/membershipCollection';
 
 // Membership collection block of the new Payments page. Same data and
@@ -26,6 +27,7 @@ function intentRequests(intent) {
 const TITLE = 'Membership collection';
 
 const MembershipCollectionSection = () => {
+  const tx = useTx();
   const { toast } = useToast();
   const [subjects, setSubjects] = useState([]);
 
@@ -45,8 +47,8 @@ const MembershipCollectionSection = () => {
   const fail = (error) => {
     const message = error.message || '';
     toast({
-      title: TITLE,
-      description: message.includes('collection_channel_not_configured') ? COLLECTION_COPY.unavailable : message,
+      title: tx(TITLE),
+      description: message.includes('collection_channel_not_configured') ? tx(COLLECTION_COPY.unavailable) : message,
       variant: 'destructive',
     });
   };
@@ -54,7 +56,7 @@ const MembershipCollectionSection = () => {
   const chooseMethod = async (subjectId, method) => {
     try {
       await setCollectionMethod(subjectId, method);
-      toast({ title: TITLE, description: method === 'qr_invoice' ? COLLECTION_COPY.invoice : COLLECTION_COPY.waiting });
+      toast({ title: tx(TITLE), description: tx(method === 'qr_invoice' ? COLLECTION_COPY.invoice : COLLECTION_COPY.waiting) });
       await load();
     } catch (error) {
       fail(error);
@@ -64,7 +66,7 @@ const MembershipCollectionSection = () => {
   const chooseNewMandate = async (subjectId) => {
     try {
       await requestNewMandate(subjectId);
-      toast({ title: TITLE, description: COLLECTION_COPY.waiting });
+      toast({ title: tx(TITLE), description: tx(COLLECTION_COPY.waiting) });
       await load();
     } catch (error) {
       fail(error);
@@ -75,12 +77,12 @@ const MembershipCollectionSection = () => {
     try {
       const result = await fetchMembershipInvoicePdf(intentId);
       if (result.qrPayHidden) {
-        toast({ title: TITLE, description: COLLECTION_COPY.submitted });
+        toast({ title: tx(TITLE), description: tx(COLLECTION_COPY.submitted) });
         return;
       }
       window.open(result.url, '_blank', 'noopener,noreferrer');
     } catch (error) {
-      toast({ title: TITLE, description: error.message || 'Could not open the invoice.', variant: 'destructive' });
+      toast({ title: tx(TITLE), description: error.message || tx('Could not open the invoice.'), variant: 'destructive' });
     }
   };
 
@@ -88,19 +90,19 @@ const MembershipCollectionSection = () => {
 
   return (
     <section className="nf-card" aria-labelledby="membership-collection">
-      <h2 id="membership-collection">{TITLE}</h2>
-      <p>{COLLECTION_COPY.unavailable}</p>
+      <h2 id="membership-collection">{tx(TITLE)}</h2>
+      <p>{tx(COLLECTION_COPY.unavailable)}</p>
       {subjects.map((subject) => {
         const mandate = latestMandate(subject);
         return (
           <div key={subject.id}>
             <b>{subject.display_label}</b>
-            <p>{subjectStatusCopy(subject)}</p>
+            <p>{tx(subjectStatusCopy(subject))}</p>
             <div className="flex flex-wrap gap-2">
-              <button type="button" className="nf-pill is-quiet" onClick={() => chooseMethod(subject.id, 'qr_invoice')}>Pay by invoice</button>
-              <button type="button" className="nf-pill is-quiet" onClick={() => chooseMethod(subject.id, 'automatic_collection')}>Automatic collection</button>
+              <button type="button" className="nf-pill is-quiet" onClick={() => chooseMethod(subject.id, 'qr_invoice')}>{tx('Pay by invoice')}</button>
+              <button type="button" className="nf-pill is-quiet" onClick={() => chooseMethod(subject.id, 'automatic_collection')}>{tx('Automatic collection')}</button>
               {mandate?.status === 'rejected' || mandate?.status === 'revoked' ? (
-                <button type="button" className="nf-pill is-quiet" onClick={() => chooseNewMandate(subject.id)}>Request a new mandate</button>
+                <button type="button" className="nf-pill is-quiet" onClick={() => chooseNewMandate(subject.id)}>{tx('Request a new mandate')}</button>
               ) : null}
             </div>
             {(subject.membership_period_intents ?? []).map((intent) => {
@@ -108,9 +110,9 @@ const MembershipCollectionSection = () => {
               return (
                 <div key={intent.id}>
                   <p>{intent.period_key} · CHF {intent.amount} · {intent.status}</p>
-                  {hidden ? <p>{COLLECTION_COPY.submitted}</p> : null}
+                  {hidden ? <p>{tx(COLLECTION_COPY.submitted)}</p> : null}
                   {!hidden && intent.status !== 'paid' && intent.status !== 'reversed' ? (
-                    <button type="button" className="nf-pill is-quiet" onClick={() => openInvoice(intent.id)}>Pay by invoice</button>
+                    <button type="button" className="nf-pill is-quiet" onClick={() => openInvoice(intent.id)}>{tx('Pay by invoice')}</button>
                   ) : null}
                 </div>
               );

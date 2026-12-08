@@ -8,7 +8,7 @@ import {
   PROGRAMME_CODES,
   EXPERIENCES,
   SCHOOL_WEEKDAYS,
-  ageOn,
+  ageThisYear,
   allowedProducts,
   buildRegistrationPayload,
   emptyChild,
@@ -170,7 +170,7 @@ const KidsRegistrationForm = ({ language = 'EN', profile = {}, savedChildren = [
 
       {form.children.map((c, i) => {
         const p = `children.${i}`;
-        const age = ageOn(c.date_of_birth, today);
+        const age = ageThisYear(c.date_of_birth, today);
         const allowed = allowedProducts(c.programme);
         return (
           <section key={i} className={sectionClass}>

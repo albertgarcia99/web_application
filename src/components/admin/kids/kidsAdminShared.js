@@ -6,12 +6,12 @@ export const WEEKDAY_LABELS = { 0: 'Sunday', 1: 'Monday', 2: 'Tuesday', 3: 'Wedn
 export const WEEKDAY_SHORT = { 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri' };
 
 export const PROGRAMME_LABELS = {
-  baby_padel: 'Baby Padel (3–5)',
-  mini_padel: 'Mini Padel (5–7)',
-  padel_school: 'Padel School (7–9)',
-  junior_development: 'Junior Development (10–12)',
-  junior_pre_competition: 'Junior Pre-Competition (13–16)',
-  competition_team: 'Competition Team (10–16)',
+  baby_padel: 'Baby Padel (4–6 years)',
+  mini_padel: 'School group 6–8 years',
+  padel_school: 'School group 8–10 years',
+  junior_development: 'Padel school 11+ years',
+  junior_pre_competition: 'Pre-competition 6–10 years',
+  competition_team: 'Competition 11+ years',
   level_assessment: 'Level assessment',
 };
 

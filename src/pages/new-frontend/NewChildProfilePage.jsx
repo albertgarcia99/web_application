@@ -15,8 +15,10 @@ import {
 import { cancelCampRegistration, mapCampError } from '@/lib/camps';
 import NewMasthead from './NewMasthead';
 import NewInvoiceDialog from './NewInvoiceDialog';
+import { useTx } from './newLanguage';
 
 const NewChildProfilePage = () => {
+  const tx = useTx();
   const { childId } = useParams();
   const { user } = useAuth();
   const { toast } = useToast();
@@ -40,16 +42,16 @@ const NewChildProfilePage = () => {
 
   useEffect(() => {
     if (!user) return;
-    load().catch((error) => toast({ title: 'Could not load child', description: error.message, variant: 'destructive' }));
+    load().catch((error) => toast({ title: tx('Could not load child'), description: error.message, variant: 'destructive' }));
   }, [user, childId]);
 
   const handleSave = async (values) => {
     setSaving(true);
     try {
       setChild(await updateChild(childId, values));
-      toast({ title: 'Child updated' });
+      toast({ title: tx('Child updated') });
     } catch (error) {
-      toast({ title: 'Update failed', description: error.message, variant: 'destructive' });
+      toast({ title: tx('Update failed'), description: error.message, variant: 'destructive' });
     } finally {
       setSaving(false);
     }
@@ -60,9 +62,9 @@ const NewChildProfilePage = () => {
     setAvatarBusy(true);
     try {
       setChild(await uploadChildAvatar(childId, user.id, file));
-      toast({ title: 'Profile image updated' });
+      toast({ title: tx('Profile image updated') });
     } catch (error) {
-      toast({ title: 'Image upload failed', description: error.message, variant: 'destructive' });
+      toast({ title: tx('Image upload failed'), description: error.message, variant: 'destructive' });
     } finally {
       setAvatarBusy(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -73,9 +75,9 @@ const NewChildProfilePage = () => {
     setAvatarBusy(true);
     try {
       setChild(await removeChildAvatar(child));
-      toast({ title: 'Profile image removed' });
+      toast({ title: tx('Profile image removed') });
     } catch (error) {
-      toast({ title: 'Could not remove image', description: error.message, variant: 'destructive' });
+      toast({ title: tx('Could not remove image'), description: error.message, variant: 'destructive' });
     } finally {
       setAvatarBusy(false);
     }
@@ -84,14 +86,14 @@ const NewChildProfilePage = () => {
   if (notFound) {
     return (
       <section className="nf-page">
-        <p className="nf-error">This child does not exist or is not yours.</p>
-        <Link to="/new/children" className="nf-back">My children</Link>
+        <p className="nf-error">{tx('This child does not exist or is not yours.')}</p>
+        <Link to="/new/children" className="nf-back">{tx('My children')}</Link>
       </section>
     );
   }
 
   if (!child) {
-    return <p className="nf-lead" style={{ padding: '48px 8%' }}>Loading child…</p>;
+    return <p className="nf-lead" style={{ padding: '48px 8%' }}>{tx('Loading child…')}</p>;
   }
 
   return (
@@ -99,17 +101,17 @@ const NewChildProfilePage = () => {
       <Helmet>
         <title>{child.first_name} {child.last_name} - My Children</title>
       </Helmet>
-      <NewMasthead title={`${child.first_name} ${child.last_name}`} lead="Personal information and camp invoices." />
+      <NewMasthead title={`${child.first_name} ${child.last_name}`} lead={tx('Personal information and camp invoices.')} />
       <section className="nf-page nf-skin">
-        <Link to="/new/children" className="nf-back">My children</Link>
+        <Link to="/new/children" className="nf-back">{tx('My children')}</Link>
         <article className="nf-card nf-child-row">
           <ChildAvatar child={child} size="lg" />
           <div className="nf-row">
             <button type="button" className="nf-pill is-quiet border-0" disabled={avatarBusy} onClick={() => fileInputRef.current?.click()}>
-              {child.avatar_path ? 'Replace image' : 'Add image'}
+              {child.avatar_path ? tx('Replace image') : tx('Add image')}
             </button>
             {child.avatar_path && (
-              <button type="button" className="nf-text-btn" disabled={avatarBusy} onClick={handleAvatarRemove}>Remove image</button>
+              <button type="button" className="nf-text-btn" disabled={avatarBusy} onClick={handleAvatarRemove}>{tx('Remove image')}</button>
             )}
           </div>
           <input
@@ -121,12 +123,12 @@ const NewChildProfilePage = () => {
           />
         </article>
         <article className="nf-card">
-          <h3>Personal information</h3>
-          <ChildForm mode="edit" initial={child} submitting={saving} submitLabel="Save changes" onSubmit={handleSave} />
+          <h3>{tx('Personal information')}</h3>
+          <ChildForm mode="edit" initial={child} submitting={saving} submitLabel={tx('Save changes')} onSubmit={handleSave} />
         </article>
         <article className="nf-card">
-          <h3>Camp invoices</h3>
-          {invoices.length === 0 && <p className="nf-lead">No camp invoices yet.</p>}
+          <h3>{tx('Camp invoices')}</h3>
+          {invoices.length === 0 && <p className="nf-lead">{tx('No camp invoices yet.')}</p>}
           {invoices.map((registration) => {
             const unpaid = registration.status === 'pending_payment' && registration.payment_status !== 'confirmed';
             return (
@@ -136,7 +138,7 @@ const NewChildProfilePage = () => {
                   <p>{registration.payment_status} · {registration.total_amount} {registration.currency}</p>
                 </div>
                 <div className="nf-row">
-                  <button type="button" className="nf-pill border-0" onClick={() => setInvoiceId(registration.id)}>Invoice</button>
+                  <button type="button" className="nf-pill border-0" onClick={() => setInvoiceId(registration.id)}>{tx('Invoice')}</button>
                   {unpaid && (
                     <button
                       type="button"
@@ -145,13 +147,13 @@ const NewChildProfilePage = () => {
                         try {
                           await cancelCampRegistration(registration.id);
                           setInvoices(await listChildCampInvoices(childId));
-                          toast({ title: 'Registration cancelled' });
+                          toast({ title: tx('Registration cancelled') });
                         } catch (error) {
-                          toast({ title: 'Cancel failed', description: mapCampError(error.message), variant: 'destructive' });
+                          toast({ title: tx('Cancel failed'), description: mapCampError(error.message), variant: 'destructive' });
                         }
                       }}
                     >
-                      Cancel registration
+                      {tx('Cancel registration')}
                     </button>
                   )}
                 </div>

@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { format, parseISO } from 'date-fns';
 import { fetchSessionRoster } from '@/lib/sessionRoster';
 import NewMasthead from './NewMasthead';
+import { useTx } from './newLanguage';
 
 function formatRosterDate(value) {
   if (!value) return 'Date TBD';
@@ -22,6 +23,7 @@ function formatRosterTime(start, end) {
 }
 
 const NewCoachRosterPage = () => {
+  const tx = useTx();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -35,7 +37,7 @@ const NewCoachRosterPage = () => {
         const data = await fetchSessionRoster();
         if (!cancelled) setRows(data);
       } catch (err) {
-        if (!cancelled) setError(err.message || 'Could not load the roster.');
+        if (!cancelled) setError(err.message || tx('Could not load the roster.'));
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -51,21 +53,21 @@ const NewCoachRosterPage = () => {
       <Helmet>
         <title>Session roster - AGC Padel Academy</title>
       </Helmet>
-      <NewMasthead title="Session roster" lead="Participants for sessions assigned to you. Financial details are not shown here." />
+      <NewMasthead title={tx('Session roster')} lead={tx('Participants for sessions assigned to you. Financial details are not shown here.')} />
       <section className="nf-page">
-        {loading && <p className="nf-lead">Loading roster…</p>}
+        {loading && <p className="nf-lead">{tx('Loading roster…')}</p>}
         {error && <p className="nf-error">{error}</p>}
-        {!loading && !error && rows.length === 0 && <p className="nf-lead">No sessions assigned yet.</p>}
+        {!loading && !error && rows.length === 0 && <p className="nf-lead">{tx('No sessions assigned yet.')}</p>}
         {!loading && !error && rows.length > 0 && (
           <div className="nf-table-wrap">
             <table className="nf-table">
               <thead>
                 <tr>
-                  <th>Participant</th>
-                  <th>Phone</th>
-                  <th>Lesson</th>
-                  <th>Date</th>
-                  <th>Time</th>
+                  <th>{tx('Participant')}</th>
+                  <th>{tx('Phone')}</th>
+                  <th>{tx('Lesson')}</th>
+                  <th>{tx('Date')}</th>
+                  <th>{tx('Time')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -75,7 +77,7 @@ const NewCoachRosterPage = () => {
                     <td>
                       {row.participant_phone ? (
                         <a href={`tel:${row.participant_phone}`}>{row.participant_phone}</a>
-                      ) : 'Not provided'}
+                      ) : tx('Not provided')}
                     </td>
                     <td>{row.lesson_name}</td>
                     <td>{formatRosterDate(row.booking_date)}</td>

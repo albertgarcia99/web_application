@@ -5,8 +5,10 @@ import { profileToFormData } from '@/lib/profileService';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import NewDialog from './NewDialog';
 import NewProfileFields from './NewProfileFields';
+import { useTx } from './newLanguage';
 
 const NewProfileDialog = ({ open, onClose, onSaved }) => {
+  const tx = useTx();
   const { user } = useAuth();
   const { profile, loading, saveProfile } = useProfile();
   const { toast } = useToast();
@@ -27,24 +29,24 @@ const NewProfileDialog = ({ open, onClose, onSaved }) => {
     setSaving(true);
     try {
       const updated = await saveProfile(form);
-      toast({ title: 'Profile updated', description: 'Your billing details are saved.' });
+      toast({ title: tx('Profile updated'), description: tx('Your billing details are saved.') });
       onSaved(updated);
     } catch (error) {
-      toast({ title: 'Update failed', description: error.message, variant: 'destructive' });
+      toast({ title: tx('Update failed'), description: error.message, variant: 'destructive' });
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <NewDialog open={open} title="Complete your profile" onClose={onClose}>
-      <p className="nf-lead">Billing details are required before a booking or a camp registration.</p>
-      {loading || !form ? <p>Loading profile…</p> : (
+    <NewDialog open={open} title={tx('Complete your profile')} onClose={onClose}>
+      <p className="nf-lead">{tx('Billing details are required before a booking or a camp registration.')}</p>
+      {loading || !form ? <p>{tx('Loading profile…')}</p> : (
         <form className="nf-form" onSubmit={save}>
           <NewProfileFields form={form} onChange={onChange} />
           <div className="nf-row">
-            <button type="button" className="nf-pill is-quiet" onClick={onClose}>Cancel</button>
-            <button type="submit" className="nf-pill border-0" disabled={saving}>{saving ? 'Saving…' : 'Save profile'}</button>
+            <button type="button" className="nf-pill is-quiet" onClick={onClose}>{tx('Cancel')}</button>
+            <button type="submit" className="nf-pill border-0" disabled={saving}>{saving ? tx('Saving…') : tx('Save profile')}</button>
           </div>
         </form>
       )}
