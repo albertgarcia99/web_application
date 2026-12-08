@@ -46,13 +46,64 @@ export function requestNewMandate(subjectId) {
   return invokeCollection('membership-request-mandate', { subject_id: subjectId });
 }
 
-export async function listCollectionSubjects() {
-  const { data, error } = await supabase
+const SUBJECT_FIELDS = 'id, display_label, client_id, collection_methods(method, stopped_at), direct_debit_mandates(attempt_no, status)';
+const INTENT_FIELDS = 'id, period_key, claim_kind, amount, status, duplicate_receipt, collection_requests(status)';
+// Feature 015: the holiday discount of each month (migration 0032).
+const DISCOUNT_FIELDS = 'membership_charge_intents(full_amount, discount_amount, missed_sessions, sessions_in_month, missed_dates)';
+
+export const COLLECTION_SUBJECT_SELECT = `${SUBJECT_FIELDS}, membership_period_intents(${INTENT_FIELDS}, ${DISCOUNT_FIELDS})`;
+const COLLECTION_SUBJECT_SELECT_BEFORE_0032 = `${SUBJECT_FIELDS}, membership_period_intents(${INTENT_FIELDS})`;
+
+async function selectSubjects(fields) {
+  return supabase
     .from('collection_subjects')
-    .select('id, display_label, client_id, collection_methods(method, stopped_at), direct_debit_mandates(attempt_no, status), membership_period_intents(id, period_key, claim_kind, amount, status, duplicate_receipt, collection_requests(status))')
+    .select(fields)
     .order('display_label', { ascending: true });
+}
+
+export async function listCollectionSubjects() {
+  let { data, error } = await selectSubjects(COLLECTION_SUBJECT_SELECT);
+  if (error) {
+    // Until migration 0032 is applied the discount columns do not exist:
+    // show the list without the breakdown rather than an error.
+    ({ data, error } = await selectSubjects(COLLECTION_SUBJECT_SELECT_BEFORE_0032));
+  }
   if (error) throw error;
   return data ?? [];
+}
+
+function money(value) {
+  return Number(value).toFixed(2);
+}
+
+function swissDate(iso) {
+  const [y, m, d] = String(iso).slice(0, 10).split('-');
+  return `${d}.${m}.${y}`;
+}
+
+/**
+ * "CHF 100.00 − CHF 20.00 holiday discount (01.01.2027, 1 of 5 sessions)",
+ * or '' when the month has no holiday discount.
+ */
+export const DISCOUNT_LINE_TEXT = 'CHF {full} − CHF {discount} holiday discount ({dates}{missed} of {sessions} sessions)';
+
+function fillText(text, vars) {
+  return Object.entries(vars).reduce((out, [key, value]) => out.split(`{${key}}`).join(String(value)), text);
+}
+
+export function formatDiscountLine(intent, translate = fillText) {
+  const embed = intent?.membership_charge_intents;
+  const charge = Array.isArray(embed) ? embed[0] : embed;
+  const discount = Number(charge?.discount_amount ?? 0);
+  if (!charge || !(discount > 0) || charge.full_amount == null) return '';
+  const dates = [...(charge.missed_dates ?? [])].sort().map(swissDate).join(', ');
+  return translate(DISCOUNT_LINE_TEXT, {
+    full: money(charge.full_amount),
+    discount: money(discount),
+    dates: dates ? `${dates}, ` : '',
+    missed: charge.missed_sessions,
+    sessions: charge.sessions_in_month,
+  });
 }
 
 /**

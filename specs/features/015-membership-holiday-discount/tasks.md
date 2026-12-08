@@ -98,17 +98,17 @@ description: "Task list for 015 — holiday discount on the monthly adult member
 
 ### Tests for User Story 3
 
-- [ ] T024 [P] [US3] Extend `src/lib/membershipCollection.test.js`: `listCollectionSubjects` select string contains `membership_charge_intents(full_amount,discount_amount,missed_sessions,sessions_in_month,missed_dates)` inside `membership_period_intents(...)`; `formatDiscountLine` returns `'CHF 100.00 − CHF 20.00 holiday discount (01.01.2027, 1 of 5 sessions)'` for the January example, `''` for no discount, null embed or array embed with no discount
+- [X] T024 [P] [US3] Extend `src/lib/membershipCollection.test.js`: `listCollectionSubjects` select string contains `membership_charge_intents(full_amount,discount_amount,missed_sessions,sessions_in_month,missed_dates)` inside `membership_period_intents(...)`; `formatDiscountLine` returns `'CHF 100.00 − CHF 20.00 holiday discount (01.01.2027, 1 of 5 sessions)'` for the January example, `''` for no discount, null embed or array embed with no discount
 
 ### Implementation for User Story 3
 
-- [ ] T025 [US3] In `src/lib/membershipCollection.js`: add the charge-intent embed to the `listCollectionSubjects` select and export `formatDiscountLine(intent)` (accepts the period intent, reads `membership_charge_intents` as object or array, amounts with two decimals)
-- [ ] T026 [US3] Find the member-side select that feeds `src/components/payments/MembershipCollectionSection.jsx` and the inline list in `src/pages/PaymentsPage.jsx` (and `src/pages/new-frontend/NewPaymentsPage.jsx` if it has its own query); add the same embed there
-- [ ] T027 [P] [US3] Show `formatDiscountLine(intent)` as a second small line (when not empty) in `src/components/admin/MembershipCollectionsPanel.jsx`
-- [ ] T028 [P] [US3] Same in `src/components/payments/MembershipCollectionSection.jsx`
-- [ ] T029 [P] [US3] Same in the inline membership list of `src/pages/PaymentsPage.jsx` (around the `{intent.period_key} · CHF {intent.amount}` line)
-- [ ] T030 [US3] Run `npm run lint -- --ignore-pattern ".claude/**"` and `npm test`; fix until green
-- [ ] T031 [US3] Commit as "015 US3: desglose del descuento para el Admin y el socio"
+- [X] T025 [US3] In `src/lib/membershipCollection.js`: add the charge-intent embed to the `listCollectionSubjects` select and export `formatDiscountLine(intent)` (accepts the period intent, reads `membership_charge_intents` as object or array, amounts with two decimals)
+- [X] T026 [US3] Find the member-side select that feeds `src/components/payments/MembershipCollectionSection.jsx` and the inline list in `src/pages/PaymentsPage.jsx` (and `src/pages/new-frontend/NewPaymentsPage.jsx` if it has its own query); add the same embed there
+- [X] T027 [P] [US3] Show `formatDiscountLine(intent)` as a second small line (when not empty) in `src/components/admin/MembershipCollectionsPanel.jsx`
+- [X] T028 [P] [US3] Same in `src/components/payments/MembershipCollectionSection.jsx`
+- [X] T029 [P] [US3] Same in the inline membership list of `src/pages/PaymentsPage.jsx` (around the `{intent.period_key} · CHF {intent.amount}` line)
+- [X] T030 [US3] Run `npm run lint -- --ignore-pattern ".claude/**"` and `npm test`; fix until green
+- [X] T031 [US3] Commit as "015 US3: desglose del descuento para el Admin y el socio"
 
 ---
 

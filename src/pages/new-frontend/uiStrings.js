@@ -229,6 +229,7 @@ export const UI_STRINGS = {
   'Coach assignment': ['Asignar entrenadores', 'Coaches zuteilen', 'Attribution des coachs', 'Assegnazione coach'],
 
   // Admin: collections
+  'CHF {full} − CHF {discount} holiday discount ({dates}{missed} of {sessions} sessions)': ['CHF {full} − CHF {discount} de descuento por festivos ({dates}{missed} de {sessions} clases)', 'CHF {full} − CHF {discount} Feiertagsrabatt ({dates}{missed} von {sessions} Trainings)', 'CHF {full} − CHF {discount} de remise jours fériés ({dates}{missed} sur {sessions} cours)', 'CHF {full} − CHF {discount} di sconto festivi ({dates}{missed} di {sessions} lezioni)'],
   'No collection subjects yet.': ['Aún no hay cobros.', 'Noch keine Einzüge.', 'Aucun encaissement pour le moment.', 'Ancora nessun incasso.'],
   'Failed collections, reversals, and duplicate receipts': ['Cobros fallidos, devoluciones y pagos duplicados', 'Fehlgeschlagene Einzüge, Rückbuchungen und doppelte Zahlungen', 'Prélèvements échoués, retours et paiements en double', 'Incassi falliti, storni e pagamenti doppi'],
   'Use invoice': ['Usar factura', 'Rechnung verwenden', 'Utiliser la facture', 'Usa la fattura'],
