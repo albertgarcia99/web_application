@@ -44,6 +44,7 @@ import ChildrenPage from '@/pages/ChildrenPage';
 import ChildProfilePage from '@/pages/ChildProfilePage';
 
 import ProtectedRoute from '@/components/auth/ProtectedRoute';
+import KidsRegisterPage from '@/pages/KidsRegisterPage';
 import { AuthProvider } from '@/contexts/SupabaseAuthContext';
 import { TOURNAMENTS_ENABLED } from '@/lib/featureFlags';
 
@@ -114,6 +115,12 @@ function App() {
             <Route path="profile" element={
               <ProtectedRoute>
                 <ProfileManagementPage />
+              </ProtectedRoute>
+            } />
+
+            <Route path="kids/register" element={
+              <ProtectedRoute>
+                <KidsRegisterPage />
               </ProtectedRoute>
             } />
 

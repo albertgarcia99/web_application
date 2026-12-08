@@ -50,6 +50,13 @@ const CampsPage = () => {
       <div className="px-6 py-12 md:py-24 max-w-6xl mx-auto w-full">
         <h1 className="text-3xl md:text-5xl font-bold font-serif mb-3">Padel Camps</h1>
         <p className="text-gray-400 mb-6">Holiday camps for children. Choose a camp, register a saved child, and pay by bank transfer after the invoice is issued.</p>
+        <div className="mb-10 rounded-xl border border-gray-800 bg-gray-900 p-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="text-xl font-semibold">Kids Academy: weekly training per semester</h2>
+            <p className="text-gray-400 text-sm">Register your child for the semester. The academy assigns the group and days, then sends the invoice.</p>
+          </div>
+          <Link to="/kids/register" className="text-center bg-green-500 hover:bg-green-600 text-black font-bold py-3 px-6 rounded-xl">Register a child</Link>
+        </div>
         {types.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter camps by type">
             <button type="button" className={filterClass(!typeFilter)} onClick={() => setTypeFilter(null)}>
