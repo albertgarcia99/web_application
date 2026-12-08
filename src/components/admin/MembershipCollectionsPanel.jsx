@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import {
   COLLECTION_COPY,
+  formatDiscountLine,
   listCollectionSubjects,
   listInvoiceNotices,
   noticeLabel,
@@ -65,6 +66,9 @@ const MembershipCollectionsPanel = () => {
                 {intents.map((intent) => (
                   <li key={intent.id}>
                     {intent.period_key} · CHF {intent.amount} · {intent.status}
+                    {formatDiscountLine(intent, tx) ? (
+                      <span className="block text-xs text-gray-400">{formatDiscountLine(intent, tx)}</span>
+                    ) : null}
                     {noticeLabel(notices[intent.id]) ? (
                       <span className="block text-xs text-gray-400">{noticeLabel(notices[intent.id])}</span>
                     ) : null}

@@ -33,6 +33,7 @@ Do not pre-create empty folders. Add a folder when a spec is started.
 | `009-client-management` | F1.04 — client profiles, admin directory, deactivation (delta vs `005`/`006`) |
 | `010-padel-camps` | F1.25 — admin-managed Camps, parent Children page, child registration, extras, capacity, F1.03 invoice, confirmation email |
 | `011-membership-automatic-collection` | F1.26 — in-app Membership auto-pay via eBill Direct Debit mandate + F1.03 period invoice + payment-confirmed signal (QR fallback) |
+| `015-membership-holiday-discount` | F1.17 (financial slice) — adult no-class days lower the monthly membership invoice |
 
 ---
 

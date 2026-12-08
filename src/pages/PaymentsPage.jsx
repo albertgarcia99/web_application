@@ -18,7 +18,7 @@ import {
   paymentInvoiceState,
 } from '@/lib/payments';
 import { fetchMembershipInvoicePdf } from '@/lib/billing';
-import { COLLECTION_COPY, listCollectionSubjects, requestNewMandate, setCollectionMethod } from '@/lib/membershipCollection';
+import { COLLECTION_COPY, formatDiscountLine, listCollectionSubjects, requestNewMandate, setCollectionMethod } from '@/lib/membershipCollection';
 
 function latestMandate(subject) {
   const rows = subject.direct_debit_mandates ?? [];
@@ -416,6 +416,7 @@ const PaymentsPage = () => {
                     return (
                       <div key={intent.id} className="text-sm text-gray-300">
                         <p>{intent.period_key} · CHF {intent.amount} · {intent.status}</p>
+                        {formatDiscountLine(intent) ? <p className="text-xs text-gray-400">{formatDiscountLine(intent)}</p> : null}
                         {hidden ? <p className="text-gray-400">{COLLECTION_COPY.submitted}</p> : null}
                         {!hidden && intent.status !== 'paid' && intent.status !== 'reversed' ? (
                           <Button type="button" variant="outline" className="mt-2" onClick={() => openMembershipInvoice(intent.id)}>
