@@ -178,11 +178,11 @@ const EN = {
     facts: [
       { label: 'Mornings', value: '2 hours of training' },
       { label: 'Afternoons', value: '1.5 hours of match play' },
-      { label: 'Stay', value: 'Hotel included' },
-      { label: 'Travel', value: 'Flight and rental car included' },
+      { label: 'Stay', value: 'Hotel with breakfast included' },
+      { label: 'Price', value: 'CHF 890 per person' },
     ],
     includedTitle: 'Included in the price',
-    included: 'Flight, hotel, rental car and all training sessions.',
+    included: 'All training sessions (2 hours every morning and 1.5 hours of match play every afternoon) and the hotel with breakfast, in a double room. Single room: CHF 350 extra. Flight and rental car are not included: each participant books their own.',
     cta: 'Ask about the next trip',
   },
   contact: {
@@ -353,11 +353,11 @@ const ES = {
     facts: [
       { label: 'Mañanas', value: '2 horas de entreno' },
       { label: 'Tardes', value: '1 hora y media de partido' },
-      { label: 'Alojamiento', value: 'Hotel incluido' },
-      { label: 'Viaje', value: 'Vuelo y coche de alquiler incluidos' },
+      { label: 'Alojamiento', value: 'Hotel con desayuno incluido' },
+      { label: 'Precio', value: 'CHF 890 por persona' },
     ],
     includedTitle: 'Incluido en el precio',
-    included: 'Vuelo, hotel, coche de alquiler y todos los entrenos.',
+    included: 'Todos los entrenos (2 horas cada mañana y 1 hora y media de partido cada tarde) y el hotel con desayuno, en habitación doble. Habitación individual: 350 CHF más. El vuelo y el coche de alquiler no están incluidos: cada participante los reserva por su cuenta.',
     cta: 'Pregunta por el próximo viaje',
   },
   contact: {
@@ -528,11 +528,11 @@ const DE = {
     facts: [
       { label: 'Morgens', value: '2 Stunden Training' },
       { label: 'Nachmittags', value: '1,5 Stunden Matchspiel' },
-      { label: 'Unterkunft', value: 'Hotel inbegriffen' },
-      { label: 'Reise', value: 'Flug und Mietauto inbegriffen' },
+      { label: 'Unterkunft', value: 'Hotel mit Frühstück inbegriffen' },
+      { label: 'Preis', value: 'CHF 890 pro Person' },
     ],
     includedTitle: 'Im Preis inbegriffen',
-    included: 'Flug, Hotel, Mietauto und alle Trainings.',
+    included: 'Alle Trainings (jeden Morgen 2 Stunden und jeden Nachmittag 1,5 Stunden Matchspiel) und das Hotel mit Frühstück im Doppelzimmer. Einzelzimmer: CHF 350 Aufpreis. Flug und Mietauto sind nicht inbegriffen: Alle buchen sie selbst.',
     cta: 'Nach der nächsten Reise fragen',
   },
   contact: {
@@ -703,11 +703,11 @@ const FR = {
     facts: [
       { label: 'Le matin', value: '2 heures d’entraînement' },
       { label: 'L’après-midi', value: '1 h 30 de match' },
-      { label: 'Hébergement', value: 'Hôtel inclus' },
-      { label: 'Voyage', value: 'Vol et voiture de location inclus' },
+      { label: 'Hébergement', value: 'Hôtel avec petit-déjeuner inclus' },
+      { label: 'Prix', value: 'CHF 890 par personne' },
     ],
     includedTitle: 'Inclus dans le prix',
-    included: 'Vol, hôtel, voiture de location et tous les entraînements.',
+    included: 'Tous les entraînements (2 heures chaque matin et 1 h 30 de match chaque après-midi) et l’hôtel avec petit-déjeuner, en chambre double. Chambre individuelle : CHF 350 de supplément. Le vol et la voiture de location ne sont pas inclus : chaque participant les réserve lui-même.',
     cta: 'Se renseigner sur le prochain voyage',
   },
   contact: {
@@ -878,11 +878,11 @@ const IT = {
     facts: [
       { label: 'Al mattino', value: '2 ore di allenamento' },
       { label: 'Al pomeriggio', value: '1 ora e mezza di partita' },
-      { label: 'Alloggio', value: 'Hotel incluso' },
-      { label: 'Viaggio', value: 'Volo e auto a noleggio inclusi' },
+      { label: 'Alloggio', value: 'Hotel con colazione incluso' },
+      { label: 'Prezzo', value: 'CHF 890 a persona' },
     ],
     includedTitle: 'Incluso nel prezzo',
-    included: 'Volo, hotel, auto a noleggio e tutti gli allenamenti.',
+    included: 'Tutti gli allenamenti (2 ore ogni mattina e 1 ora e mezza di partita ogni pomeriggio) e l’hotel con colazione, in camera doppia. Camera singola: CHF 350 in più. Volo e auto a noleggio non sono inclusi: ogni partecipante li prenota da sé.',
     cta: 'Informati sul prossimo viaggio',
   },
   contact: {

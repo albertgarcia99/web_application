@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
-import { Plane, Hotel, Car, Trophy, Ship, Info, Star } from 'lucide-react';
+import { Plane, Hotel, Trophy, Star } from 'lucide-react';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate
 
 const TripsPage = () => {
@@ -20,7 +20,7 @@ const TripsPage = () => {
   const itinerary = [{
     day: "1",
     title: "Arrival and Welcome",
-    description: "Transfer, hotel check-in and welcome dinner with views of the Delta."
+    description: "Hotel check-in and welcome dinner with views of the Delta."
   }, {
     day: "2-6",
     title: "Training and Nature",
@@ -33,7 +33,7 @@ const TripsPage = () => {
   return <>
       <Helmet>
         <title>AGC Padel Academy - Trips to Ebro Delta</title>
-        <meta name="description" content="Join our exclusive padel trips to the Ebro Delta. All-inclusive packages with training, hotel and unique activities." />
+        <meta name="description" content="Padel trips to the Ebro Delta: daily training and hotel with breakfast for CHF 890 per person. Flight and rental car not included." />
       </Helmet>
       <div className="px-6 py-12 md:py-24 bg-background">
         <div className="max-w-7xl mx-auto">
@@ -64,13 +64,15 @@ const TripsPage = () => {
             delay: 0.2
           }} className="bg-gray-900/50 border border-gray-800 rounded-3xl p-8 md:p-12 shadow-2xl shadow-green-500/10">
               <h2 className="text-3xl font-bold mb-4">Padel Campus Ebro Delta</h2>
-              <p className="text-gray-400 text-lg mb-8">A week of intensive training, spectacular nature and local gastronomy.</p>
+              <p className="text-gray-400 text-lg mb-4">A padel week in the Ebro Delta: 2 hours of training every morning and 1.5 hours of match play every afternoon, with the hotel and breakfast included.</p>
+              <p className="text-3xl font-bold text-white mb-1">CHF 890 <span className="text-base font-normal text-gray-400">per person, double room</span></p>
+              <p className="text-sm text-gray-400 mb-8">Single room: CHF 350 extra. Flight and rental car are not included: each participant books their own.</p>
               
               <div className="grid grid-cols-2 gap-6 text-left mb-8">
-                <div className="flex items-center space-x-3"><Trophy className="w-8 h-8 text-green-400" /><div><p className="font-semibold">Training</p><p className="text-sm text-gray-400">Intensive</p></div></div>
-                <div className="flex items-center space-x-3"><Hotel className="w-8 h-8 text-green-400" /><div><p className="font-semibold">Accommodation</p><p className="text-sm text-gray-400">Charming</p></div></div>
-                <div className="flex items-center space-x-3"><Ship className="w-8 h-8 text-green-400" /><div><p className="font-semibold">Activities</p><p className="text-sm text-gray-400">Exclusive</p></div></div>
-                <div className="flex items-center space-x-3"><Car className="w-8 h-8 text-green-400" /><div><p className="font-semibold">Transport</p><p className="text-sm text-gray-400">Included</p></div></div>
+                <div className="flex items-center space-x-3"><Trophy className="w-8 h-8 text-green-400" /><div><p className="font-semibold">Training</p><p className="text-sm text-gray-400">2 h + 1.5 h match daily</p></div></div>
+                <div className="flex items-center space-x-3"><Hotel className="w-8 h-8 text-green-400" /><div><p className="font-semibold">Accommodation</p><p className="text-sm text-gray-400">Hotel with breakfast</p></div></div>
+                <div className="flex items-center space-x-3"><Star className="w-8 h-8 text-green-400" /><div><p className="font-semibold">Price</p><p className="text-sm text-gray-400">CHF 890 per person</p></div></div>
+                <div className="flex items-center space-x-3"><Plane className="w-8 h-8 text-green-400" /><div><p className="font-semibold">Flight &amp; car</p><p className="text-sm text-gray-400">Not included</p></div></div>
               </div>
 
               <Button onClick={() => navigate('/contact')} // Changed to redirect to /contact

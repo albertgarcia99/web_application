@@ -145,7 +145,7 @@ export const TERMS = {
         blocks: [
           {
             ol: [
-              'The trip price includes **flight, hotel, rental car and all training sessions**. The dates and price of each trip are given at registration.',
+              'The trip price includes **all training sessions and the hotel with breakfast**. **Flight and rental car are not included**: each participant books and pays for them. The dates and price of each trip are given at registration.',
               '**Once registered, a trip cannot be cancelled and is not refunded.** Only in exceptional cases, such as an illness with a medical certificate, the Academy may refund the **full amount**. There are never partial refunds.',
             ],
           },
@@ -347,7 +347,7 @@ export const TERMS = {
         blocks: [
           {
             ol: [
-              'El precio del viaje incluye **vuelo, hotel, coche de alquiler y todos los entrenos**. Las fechas y el precio de cada viaje se indican al inscribirse.',
+              'El precio del viaje incluye **todos los entrenos y el hotel con desayuno**. **El vuelo y el coche de alquiler no están incluidos**: cada participante los reserva y los paga. Las fechas y el precio de cada viaje se indican al inscribirse.',
               '**Una vez hecha la inscripción, el viaje no se puede cancelar y el dinero no se devuelve.** Solo en casos excepcionales, como una enfermedad con certificado médico, la Academia puede devolver el **importe completo**. Nunca hay devoluciones parciales.',
             ],
           },
@@ -549,7 +549,7 @@ export const TERMS = {
         blocks: [
           {
             ol: [
-              'Der Reisepreis umfasst **Flug, Hotel, Mietauto und alle Trainings**. Daten und Preis jeder Reise werden bei der Anmeldung angegeben.',
+              'Der Reisepreis umfasst **alle Trainings und das Hotel mit Frühstück**. **Flug und Mietauto sind nicht inbegriffen**: Alle buchen und bezahlen sie selbst. Daten und Preis jeder Reise werden bei der Anmeldung angegeben.',
               '**Nach der Anmeldung kann eine Reise nicht storniert werden und wird nicht zurückerstattet.** Nur in Ausnahmefällen, etwa bei Krankheit mit Arztzeugnis, kann die Academy den **ganzen Betrag** zurückerstatten. Teilrückerstattungen gibt es nie.',
             ],
           },
@@ -751,7 +751,7 @@ export const TERMS = {
         blocks: [
           {
             ol: [
-              'Le prix du voyage comprend **le vol, l’hôtel, la voiture de location et tous les entraînements**. Les dates et le prix de chaque voyage sont indiqués à l’inscription.',
+              'Le prix du voyage comprend **tous les entraînements et l’hôtel avec petit-déjeuner**. **Le vol et la voiture de location ne sont pas inclus** : chaque participant les réserve et les paie. Les dates et le prix de chaque voyage sont indiqués à l’inscription.',
               '**Une fois l’inscription faite, le voyage ne peut pas être annulé et n’est pas remboursé.** Seulement dans des cas exceptionnels, comme une maladie avec certificat médical, l’Académie peut rembourser le **montant total**. Il n’y a jamais de remboursement partiel.',
             ],
           },
@@ -953,7 +953,7 @@ export const TERMS = {
         blocks: [
           {
             ol: [
-              'Il prezzo del viaggio comprende **volo, hotel, auto a noleggio e tutti gli allenamenti**. Le date e il prezzo di ogni viaggio sono indicati all’iscrizione.',
+              'Il prezzo del viaggio comprende **tutti gli allenamenti e l’hotel con colazione**. **Volo e auto a noleggio non sono inclusi**: ogni partecipante li prenota e li paga. Le date e il prezzo di ogni viaggio sono indicati all’iscrizione.',
               '**Una volta fatta l’iscrizione, il viaggio non si può annullare e non viene rimborsato.** Solo in casi eccezionali, come una malattia con certificato medico, l’Accademia può rimborsare l’**importo totale**. Non ci sono mai rimborsi parziali.',
             ],
           },
