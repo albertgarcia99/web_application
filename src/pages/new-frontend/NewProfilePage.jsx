@@ -10,6 +10,7 @@ import { MyMembershipSection } from '@/pages/ProfileManagementPage';
 import { useNewLanguage, useTx } from './newLanguage';
 import NewMasthead from './NewMasthead';
 import NewProfileFields from './NewProfileFields';
+import NewReviewSection from './NewReviewSection';
 
 const EMPTY_FORM = {
   first_name: '',
@@ -83,6 +84,7 @@ const NewProfilePage = () => {
         <div className="nf-skin">
           {user?.id ? <MyMembershipSection userId={user.id} /> : null}
           <KidsEnrolmentsSection language={code} onRegister={() => navigate('/new/kids/register')} />
+          <NewReviewSection profile={profile} />
         </div>
       </section>
     </>
