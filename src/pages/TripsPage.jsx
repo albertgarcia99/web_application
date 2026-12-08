@@ -66,7 +66,8 @@ const TripsPage = () => {
               <h2 className="text-3xl font-bold mb-4">Padel Campus Ebro Delta</h2>
               <p className="text-gray-400 text-lg mb-4">A padel week in the Ebro Delta: 2 hours of training every morning and 1.5 hours of match play every afternoon, with the hotel and breakfast included.</p>
               <p className="text-3xl font-bold text-white mb-1">CHF 890 <span className="text-base font-normal text-gray-400">per person, double room</span></p>
-              <p className="text-sm text-gray-400 mb-8">Single room: CHF 350 extra. Flight and rental car are not included: each participant books their own.</p>
+              <p className="text-sm text-gray-400 mb-3">Single room: CHF 350 extra. Flight and rental car are not included: each participant books their own.</p>
+              <p className="text-sm text-gray-300 mb-8"><span className="font-semibold text-green-400">Family pack:</span> same price for children and adults. Families of 3 or more: CHF 845 per person (5% off).</p>
               
               <div className="grid grid-cols-2 gap-6 text-left mb-8">
                 <div className="flex items-center space-x-3"><Trophy className="w-8 h-8 text-green-400" /><div><p className="font-semibold">Training</p><p className="text-sm text-gray-400">2 h + 1.5 h match daily</p></div></div>

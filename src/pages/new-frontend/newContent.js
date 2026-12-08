@@ -183,6 +183,8 @@ const EN = {
     ],
     includedTitle: 'Included in the price',
     included: 'All training sessions (2 hours every morning and 1.5 hours of match play every afternoon) and the hotel with breakfast, in a double room. Single room: CHF 350 extra. Flight and rental car are not included: each participant books their own.',
+    familyTitle: 'Family pack',
+    family: 'Same price for children and adults. Families of 3 or more: CHF 845 per person (5% off).',
     cta: 'Ask about the next trip',
   },
   contact: {
@@ -358,6 +360,8 @@ const ES = {
     ],
     includedTitle: 'Incluido en el precio',
     included: 'Todos los entrenos (2 horas cada mañana y 1 hora y media de partido cada tarde) y el hotel con desayuno, en habitación doble. Habitación individual: 350 CHF más. El vuelo y el coche de alquiler no están incluidos: cada participante los reserva por su cuenta.',
+    familyTitle: 'Pack familiar',
+    family: 'El mismo precio para niños y adultos. Familias de 3 o más: 845 CHF por persona (5 % de descuento).',
     cta: 'Pregunta por el próximo viaje',
   },
   contact: {
@@ -533,6 +537,8 @@ const DE = {
     ],
     includedTitle: 'Im Preis inbegriffen',
     included: 'Alle Trainings (jeden Morgen 2 Stunden und jeden Nachmittag 1,5 Stunden Matchspiel) und das Hotel mit Frühstück im Doppelzimmer. Einzelzimmer: CHF 350 Aufpreis. Flug und Mietauto sind nicht inbegriffen: Alle buchen sie selbst.',
+    familyTitle: 'Familienpaket',
+    family: 'Gleicher Preis für Kinder und Erwachsene. Familien ab 3 Personen: CHF 845 pro Person (5 % Rabatt).',
     cta: 'Nach der nächsten Reise fragen',
   },
   contact: {
@@ -708,6 +714,8 @@ const FR = {
     ],
     includedTitle: 'Inclus dans le prix',
     included: 'Tous les entraînements (2 heures chaque matin et 1 h 30 de match chaque après-midi) et l’hôtel avec petit-déjeuner, en chambre double. Chambre individuelle : CHF 350 de supplément. Le vol et la voiture de location ne sont pas inclus : chaque participant les réserve lui-même.',
+    familyTitle: 'Pack famille',
+    family: 'Même prix pour les enfants et les adultes. Familles de 3 personnes ou plus : CHF 845 par personne (5 % de réduction).',
     cta: 'Se renseigner sur le prochain voyage',
   },
   contact: {
@@ -883,6 +891,8 @@ const IT = {
     ],
     includedTitle: 'Incluso nel prezzo',
     included: 'Tutti gli allenamenti (2 ore ogni mattina e 1 ora e mezza di partita ogni pomeriggio) e l’hotel con colazione, in camera doppia. Camera singola: CHF 350 in più. Volo e auto a noleggio non sono inclusi: ogni partecipante li prenota da sé.',
+    familyTitle: 'Pacchetto famiglia',
+    family: 'Stesso prezzo per bambini e adulti. Famiglie di 3 o più persone: CHF 845 a persona (5% di sconto).',
     cta: 'Informati sul prossimo viaggio',
   },
   contact: {
