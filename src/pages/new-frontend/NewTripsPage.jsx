@@ -38,6 +38,11 @@ const NewTripsPage = () => {
           <p>{t.trips.included}</p>
         </article>
 
+        <article className="nf-card nf-info nf-trip-included">
+          <h3>{t.trips.familyTitle}</h3>
+          <p>{t.trips.family}</p>
+        </article>
+
         <Link to="/new/contact" className="nf-pill">{t.trips.cta}</Link>
       </section>
     </>
