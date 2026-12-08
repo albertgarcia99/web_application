@@ -1,3 +1,4 @@
+import { useTx } from '@/pages/new-frontend/newLanguage';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -25,6 +26,7 @@ const ChildForm = ({
   submitLabel,
   onSubmit,
 }) => {
+  const tx = useTx();
   const [firstName, setFirstName] = useState(initial?.first_name ?? '');
   const [lastName, setLastName] = useState(initial?.last_name ?? '');
   const [dob, setDob] = useState(dobIsoToInput(initial?.date_of_birth));
@@ -40,12 +42,12 @@ const ChildForm = ({
   const handleSubmit = (event) => {
     event.preventDefault();
     const nextErrors = {};
-    if (!firstName.trim()) nextErrors.first_name = 'Required';
-    if (!lastName.trim()) nextErrors.last_name = 'Required';
+    if (!firstName.trim()) nextErrors.first_name = tx('Required');
+    if (!lastName.trim()) nextErrors.last_name = tx('Required');
     const dobIso = dobInputToIso(dob);
-    if (dob.trim() && !dobIso) nextErrors.date_of_birth = 'Use the DD.MM.YYYY format';
+    if (dob.trim() && !dobIso) nextErrors.date_of_birth = tx('Use the DD.MM.YYYY format');
     const phone = assembleEmergencyPhone(emPrefix, emNational);
-    if (phone === null) nextErrors.emergency_contact_phone = 'Check the prefix and number';
+    if (phone === null) nextErrors.emergency_contact_phone = tx('Check the prefix and number');
     const avatarProblem = validateChildAvatarFile(avatarFile);
     if (avatarProblem) nextErrors.avatar = avatarProblem;
     setErrors(nextErrors);
@@ -67,7 +69,7 @@ const ChildForm = ({
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="child-first-name">First name</Label>
+          <Label htmlFor="child-first-name">{tx('First name')}</Label>
           <Input
             id="child-first-name"
             value={firstName}
@@ -77,7 +79,7 @@ const ChildForm = ({
           {errors.first_name && <p className="text-xs text-red-400 mt-1">{errors.first_name}</p>}
         </div>
         <div>
-          <Label htmlFor="child-last-name">Last name</Label>
+          <Label htmlFor="child-last-name">{tx('Last name')}</Label>
           <Input
             id="child-last-name"
             value={lastName}
@@ -89,7 +91,7 @@ const ChildForm = ({
       </div>
 
       <div>
-        <Label htmlFor="child-dob">Date of birth</Label>
+        <Label htmlFor="child-dob">{tx('Date of birth')}</Label>
         <Input
           id="child-dob"
           inputMode="numeric"
@@ -103,7 +105,7 @@ const ChildForm = ({
 
       {mode !== 'create' && (
         <div>
-          <Label htmlFor="child-level">Padel level</Label>
+          <Label htmlFor="child-level">{tx('Padel level')}</Label>
           <Input
             id="child-level"
             placeholder="e.g. beginner, intermediate, advanced"
@@ -115,7 +117,7 @@ const ChildForm = ({
       )}
 
       <div>
-        <Label htmlFor="child-allergies">Allergies / important information</Label>
+        <Label htmlFor="child-allergies">{tx('Allergies / important information')}</Label>
         <Input
           id="child-allergies"
           value={allergies}
@@ -125,7 +127,7 @@ const ChildForm = ({
       </div>
 
       <div>
-        <Label htmlFor="child-em-name">Emergency contact name</Label>
+        <Label htmlFor="child-em-name">{tx('Emergency contact name')}</Label>
         <Input
           id="child-em-name"
           value={emName}
@@ -135,10 +137,10 @@ const ChildForm = ({
       </div>
 
       <div>
-        <Label htmlFor="child-em-national">Emergency contact phone</Label>
+        <Label htmlFor="child-em-national">{tx('Emergency contact phone')}</Label>
         <div className="flex gap-2">
           <div className="w-32 shrink-0">
-            <Label htmlFor="child-em-prefix" className="sr-only">Country prefix</Label>
+            <Label htmlFor="child-em-prefix" className="sr-only">{tx('Country prefix')}</Label>
             <Input
               id="child-em-prefix"
               list="child-phone-prefixes"
@@ -169,7 +171,7 @@ const ChildForm = ({
 
       {mode === 'create' && (
         <div>
-          <Label htmlFor="child-avatar">Profile image (optional)</Label>
+          <Label htmlFor="child-avatar">{tx('Profile image (optional)')}</Label>
           <Input
             id="child-avatar"
             type="file"
@@ -182,7 +184,7 @@ const ChildForm = ({
       )}
 
       <Button type="submit" disabled={submitting} className="bg-green-500 text-black font-bold w-full">
-        {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : (submitLabel ?? 'Save child')}
+        {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : (submitLabel ?? tx('Save child'))}
       </Button>
     </form>
   );

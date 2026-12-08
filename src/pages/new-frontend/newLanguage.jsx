@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { contentFor, DEFAULT_LANGUAGE, LANGUAGES } from './newContent';
+import { UI_LANGUAGE_ORDER, UI_STRINGS } from './uiStrings';
 
 const STORAGE_KEY = 'agc-new-language';
 
@@ -47,3 +48,19 @@ export const NewLanguageProvider = ({ children }) => {
 };
 
 export const useNewLanguage = () => useContext(NewLanguageContext);
+
+/** Translates an interface text written in English: tx('Sign in'), tx('Remove {name}?', { name }). */
+export function translateUi(code, english, vars) {
+  const index = UI_LANGUAGE_ORDER.indexOf(code);
+  const row = UI_STRINGS[english];
+  let text = index >= 0 && row ? row[index] : english;
+  if (vars) {
+    for (const [key, value] of Object.entries(vars)) text = text.split(`{${key}}`).join(String(value ?? ''));
+  }
+  return text;
+}
+
+export const useTx = () => {
+  const { code } = useNewLanguage();
+  return useCallback((english, vars) => translateUi(code, english, vars), [code]);
+};

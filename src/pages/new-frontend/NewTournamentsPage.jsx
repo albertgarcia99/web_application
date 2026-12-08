@@ -29,7 +29,7 @@ const NewTournamentsPage = () => (
     <div className="nf-grid nf-grid-2" style={{ marginTop: 24 }}>
       {PHOTOS.map((photo) => (
         <article key={photo.src} className="nf-card nf-shot">
-          <img alt={photo.alt} src={photo.src} style={{ height: 280 }} />
+          <img alt={photo.alt} src={photo.src} />
         </article>
       ))}
     </div>

@@ -3,8 +3,10 @@ import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import NewMasthead from './NewMasthead';
+import { useTx } from './newLanguage';
 
 const NewAuthCallbackPage = () => {
+  const tx = useTx();
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState(null);
@@ -16,7 +18,7 @@ const NewAuthCallbackPage = () => {
       return () => clearTimeout(timer);
     }
     const hasCode = window.location.hash.includes('code=') || window.location.search.includes('code=');
-    if (!hasCode) setError('This confirmation link is invalid or has already been used.');
+    if (!hasCode) setError(tx('This confirmation link is invalid or has already been used.'));
     return undefined;
   }, [user, loading, navigate]);
 
@@ -25,10 +27,10 @@ const NewAuthCallbackPage = () => {
       <Helmet>
         <title>AGC Padel Academy — Confirming</title>
       </Helmet>
-      <NewMasthead title={error ? 'Confirmation link issue' : 'Email confirmed'} lead={error || 'Redirecting you to the home page…'} />
+      <NewMasthead title={error ? tx('Confirmation link issue') : tx('Email confirmed')} lead={error || tx('Redirecting you to the home page…')} />
       <section className="nf-page">
         {error && (
-          <button type="button" className="nf-pill border-0" onClick={() => navigate('/new/login', { replace: true })}>Go to login</button>
+          <button type="button" className="nf-pill border-0" onClick={() => navigate('/new/login', { replace: true })}>{tx('Go to login')}</button>
         )}
       </section>
     </>

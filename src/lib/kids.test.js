@@ -29,6 +29,7 @@ import {
   KidsError,
   adjustEnrolment,
   ageOn,
+  ageThisYear,
   allowedProducts,
   buildKidsCsv,
   buildRegistrationPayload,
@@ -88,7 +89,12 @@ describe('age', () => {
     expect(ageOn('2018-05-04', '2027-01-04')).toBe(8);
     expect(ageOn('2018-01-04', '2027-01-04')).toBe(9);
     expect(ageOn('bad', '2027-01-04')).toBeNull();
-    expect(programmeAgeMismatch('padel_school', 8)).toBe(false);
+    expect(ageThisYear('2018-12-31', '2027-01-04')).toBe(9);
+    expect(ageThisYear('bad', '2027-01-04')).toBeNull();
+    expect(programmeAgeMismatch('mini_padel', 8)).toBe(false);
+    expect(programmeAgeMismatch('padel_school', 9)).toBe(false);
+    expect(programmeAgeMismatch('padel_school', 11)).toBe(true);
+    expect(programmeAgeMismatch('junior_development', 11)).toBe(false);
     expect(programmeAgeMismatch('baby_padel', 8)).toBe(true);
     expect(programmeAgeMismatch('level_assessment', 15)).toBe(false);
   });

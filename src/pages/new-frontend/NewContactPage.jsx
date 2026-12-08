@@ -3,13 +3,14 @@ import { Helmet } from 'react-helmet-async';
 import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/lib/customSupabaseClient';
 import NewMasthead from './NewMasthead';
-import { useNewLanguage } from './newLanguage';
+import { useNewLanguage, useTx } from './newLanguage';
 
 const EMPTY = { name: '', email: '', phone: '', subject: '', message: '' };
 
 const NewContactPage = () => {
   const { toast } = useToast();
   const { t } = useNewLanguage();
+  const tx = useTx();
   const [formData, setFormData] = useState(EMPTY);
   const [sending, setSending] = useState(false);
 
@@ -23,11 +24,11 @@ const NewContactPage = () => {
     try {
       const { error } = await supabase.functions.invoke('submit-contact-form', { body: formData });
       if (error) throw error;
-      toast({ title: 'Message sent', description: 'Thank you for contacting us. We have received your message successfully.' });
+      toast({ title: tx('Message sent'), description: tx('Thank you for contacting us. We have received your message successfully.') });
       setFormData(EMPTY);
     } catch (error) {
       console.error('Error sending message:', error);
-      toast({ title: 'Error', description: 'There was a problem sending your message. Please try again.', variant: 'destructive' });
+      toast({ title: tx('Error'), description: tx('There was a problem sending your message. Please try again.'), variant: 'destructive' });
     } finally {
       setSending(false);
     }
@@ -55,7 +56,7 @@ const NewContactPage = () => {
             <input id="nf-subject" name="subject" required value={formData.subject} onChange={onChange} />
             <label htmlFor="nf-message">Message</label>
             <textarea id="nf-message" name="message" required value={formData.message} onChange={onChange} />
-            <button type="submit" className="nf-pill border-0" disabled={sending}>{sending ? 'Sending…' : 'Send message'}</button>
+            <button type="submit" className="nf-pill border-0" disabled={sending}>{sending ? tx('Sending…') : tx('Send message')}</button>
           </form>
           <article className="nf-card nf-info nf-contact-lines">
             <h3>{t.contact.whereTitle}</h3>

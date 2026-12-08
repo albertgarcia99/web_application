@@ -1,3 +1,4 @@
+import { useTx } from './newLanguage';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -14,6 +15,7 @@ import NewMasthead from './NewMasthead';
 
 // Same tabs and panels as src/pages/AdminDashboardPage.jsx, in the new layout.
 const NewAdminPage = () => {
+  const tx = useTx();
   const [coachAssignmentReady, setCoachAssignmentReady] = useState(false);
 
   useEffect(() => {
@@ -31,18 +33,18 @@ const NewAdminPage = () => {
       <Helmet>
         <title>Admin Dashboard - Management</title>
       </Helmet>
-      <NewMasthead title="Admin" lead="Clients, memberships, groups, camps, kids, collections, coach assignment and the Bexio accounting integration." />
+      <NewMasthead title={tx('Admin')} lead={tx('Clients, memberships, groups, camps, kids, collections, coach assignment and the Bexio accounting integration.')} />
       <section className="nf-page nf-skin">
         <Tabs defaultValue="clients" className="w-full">
           <TabsList className="nf-filters mb-8 flex-wrap h-auto">
-            <TabsTrigger value="clients">Client management</TabsTrigger>
-            <TabsTrigger value="memberships">Memberships</TabsTrigger>
-            <TabsTrigger value="groups">Groups</TabsTrigger>
-            <TabsTrigger value="camps">Camps</TabsTrigger>
-            <TabsTrigger value="kids">Kids</TabsTrigger>
-            <TabsTrigger value="collections">Collections</TabsTrigger>
-            <TabsTrigger value="integrations">Bexio integration</TabsTrigger>
-            {coachAssignmentReady && <TabsTrigger value="coach-assignment">Coach assignment</TabsTrigger>}
+            <TabsTrigger value="clients">{tx('Client management')}</TabsTrigger>
+            <TabsTrigger value="memberships">{tx('Memberships')}</TabsTrigger>
+            <TabsTrigger value="groups">{tx('Groups')}</TabsTrigger>
+            <TabsTrigger value="camps">{tx('Camps')}</TabsTrigger>
+            <TabsTrigger value="kids">{tx('Kids')}</TabsTrigger>
+            <TabsTrigger value="collections">{tx('Collections')}</TabsTrigger>
+            <TabsTrigger value="integrations">{tx('Bexio integration')}</TabsTrigger>
+            {coachAssignmentReady && <TabsTrigger value="coach-assignment">{tx('Coach assignment')}</TabsTrigger>}
           </TabsList>
           <TabsContent value="clients"><ClientManagementPanel /></TabsContent>
           <TabsContent value="memberships"><MembershipManagementPanel /></TabsContent>
