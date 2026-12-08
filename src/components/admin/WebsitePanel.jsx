@@ -105,7 +105,7 @@ const InstagramBlock = () => {
         {!loading && !state && <p className="text-sm">{tx('Instagram is not available right now.')}</p>}
         {state?.status === 'connected' && (
           <ul className="text-sm space-y-1">
-            <li>{tx('Token expires on {date}', { date: formatDate(state.token_expires_at) })}</li>
+            {state.token_expires_at && <li>{tx('Token expires on {date}', { date: formatDate(state.token_expires_at) })}</li>}
             <li>{tx('Last update {date}', { date: formatDate(state.last_ok_at) })}</li>
             <li>{tx('Posts shown: {n}', { n: state.post_count ?? 0 })}</li>
           </ul>

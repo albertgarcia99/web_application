@@ -15,20 +15,25 @@
 import { deleteSecret, readSecret, writeSecret } from "../_shared/billing/vault.ts";
 import { canAdminister, parseProfileAccess } from "../_shared/profile-access.ts";
 import {
+  decodeStoredToken,
+  encodeStoredToken,
   expiresAtFrom,
   isAuthError,
   isCacheFresh,
   isWithinFallback,
   mapMedia,
+  pickInstagramAccount,
   type Post,
   sanitizeError,
   shouldRefreshToken,
+  type StoredToken,
 } from "./instagram.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
 const GRAPH = "https://graph.instagram.com";
+const FB_GRAPH = "https://graph.facebook.com/v21.0";
 const TOKEN_NAME = "instagram_access_token";
 const MEDIA_FIELDS = "id,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp";
 
@@ -116,8 +121,12 @@ class InstagramError extends Error {
   }
 }
 
-async function graphGet(path: string, params: Record<string, string>): Promise<unknown> {
-  const url = new URL(`${GRAPH}${path}`);
+async function graphGet(
+  path: string,
+  params: Record<string, string>,
+  base = GRAPH,
+): Promise<unknown> {
+  const url = new URL(`${base}${path}`);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
   const body = await res.json().catch(() => null);
@@ -133,7 +142,7 @@ async function graphGet(path: string, params: Record<string, string>): Promise<u
   return body;
 }
 
-async function fetchUsername(token: string): Promise<string> {
+async function fetchInstagramUsername(token: string): Promise<string> {
   const body = (await graphGet("/me", { fields: "username", access_token: token })) as {
     username?: unknown;
   };
@@ -153,12 +162,33 @@ async function refreshToken(token: string): Promise<{ token: string; expiresIn?:
   };
 }
 
-async function fetchPosts(token: string): Promise<Post[]> {
-  const body = (await graphGet("/me/media", {
-    fields: MEDIA_FIELDS,
-    limit: "8",
-    access_token: token,
-  })) as { data?: unknown };
+/** Works out which kind of token was pasted and which Instagram account it reaches. */
+async function identifyToken(token: string): Promise<{ stored: StoredToken; username: string }> {
+  try {
+    const username = await fetchInstagramUsername(token);
+    return { stored: { kind: "instagram", token }, username };
+  } catch {
+    // Not an Instagram Login token: try it as a Meta (Facebook) token.
+  }
+  const body = await graphGet(
+    "/me/accounts",
+    { fields: "instagram_business_account{id,username}", limit: "50", access_token: token },
+    FB_GRAPH,
+  );
+  const account = pickInstagramAccount(body);
+  if (!account) throw new InstagramError("no instagram account linked to a page", true);
+  return {
+    stored: { kind: "facebook", token, igUserId: account.id },
+    username: account.username,
+  };
+}
+
+async function fetchPosts(stored: StoredToken): Promise<Post[]> {
+  const params = { fields: MEDIA_FIELDS, limit: "8", access_token: stored.token };
+  const body =
+    (stored.kind === "facebook"
+      ? await graphGet(`/${stored.igUserId}/media`, params, FB_GRAPH)
+      : await graphGet("/me/media", params)) as { data?: unknown };
   return mapMedia(body?.data);
 }
 
@@ -183,16 +213,20 @@ async function loadFeed(row: FeedRow, force = false): Promise<Post[]> {
   if (!force && isCacheFresh(row.fetched_at, now)) return row.posts;
 
   try {
-    let token = await readSecret(TOKEN_NAME);
-    if (!token) {
+    const secret = await readSecret(TOKEN_NAME);
+    if (!secret) {
       await updateRow({ status: "not_connected", posts: [], fetched_at: now.toISOString() });
       return [];
     }
-    if (shouldRefreshToken(row.token_refreshed_at, row.token_expires_at, now)) {
+    let stored = decodeStoredToken(secret);
+    if (
+      stored.kind === "instagram" &&
+      shouldRefreshToken(row.token_refreshed_at, row.token_expires_at, now)
+    ) {
       try {
-        const refreshed = await refreshToken(token);
-        await writeSecret(TOKEN_NAME, refreshed.token);
-        token = refreshed.token;
+        const refreshed = await refreshToken(stored.token);
+        stored = { kind: "instagram", token: refreshed.token };
+        await writeSecret(TOKEN_NAME, encodeStoredToken(stored));
         await updateRow({
           token_refreshed_at: now.toISOString(),
           token_expires_at: expiresAtFrom(now, refreshed.expiresIn),
@@ -203,7 +237,7 @@ async function loadFeed(row: FeedRow, force = false): Promise<Post[]> {
         log({ event: "token_refresh_failed", error: sanitizeError(e) });
       }
     }
-    const posts = await fetchPosts(token);
+    const posts = await fetchPosts(stored);
     await updateRow({
       posts,
       fetched_at: now.toISOString(),
@@ -254,25 +288,27 @@ async function handleConnect(token: unknown): Promise<Response> {
     return json({ error: "invalid_token" }, 400);
   }
   const clean = token.trim();
-  let username: string;
+  let identified: { stored: StoredToken; username: string };
   try {
-    username = await fetchUsername(clean);
+    identified = await identifyToken(clean);
   } catch (e) {
     log({ event: "connect_rejected", error: sanitizeError(e) });
     return json({ error: "invalid_token" }, 400);
   }
   const now = new Date();
-  await writeSecret(TOKEN_NAME, clean);
+  const { stored, username } = identified;
+  await writeSecret(TOKEN_NAME, encodeStoredToken(stored));
   await updateRow({
     status: "connected",
     token_secret: TOKEN_NAME,
     username,
     token_refreshed_at: now.toISOString(),
-    token_expires_at: expiresAtFrom(now),
+    // A Meta system user token does not expire; an Instagram one lasts 60 days.
+    token_expires_at: stored.kind === "instagram" ? expiresAtFrom(now) : null,
     fetched_at: null,
     last_error: null,
   });
-  log({ event: "connected", username });
+  log({ event: "connected", username, kind: stored.kind });
   await loadFeed(await readRow(), true);
   return json(statusBody(await readRow()));
 }

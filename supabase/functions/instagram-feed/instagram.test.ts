@@ -4,11 +4,14 @@ import {
   assertStringIncludes,
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
+  decodeStoredToken,
+  encodeStoredToken,
   expiresAtFrom,
   isAuthError,
   isCacheFresh,
   isWithinFallback,
   mapMedia,
+  pickInstagramAccount,
   sanitizeError,
   shouldRefreshToken,
 } from "./instagram.ts";
@@ -128,4 +131,28 @@ Deno.test("sanitizeError: never keeps a token or a URL", () => {
   assertFalse(out.includes("graph.instagram.com"));
   assertStringIncludes(sanitizeError("access_token=secret123&x=1"), "access_token=[redacted]");
   assertFalse(sanitizeError("access_token=secret123&x=1").includes("secret123"));
+});
+
+Deno.test("stored token: Instagram tokens stay as they are, Meta tokens carry the account id", () => {
+  assertEquals(decodeStoredToken("IGQabc"), { kind: "instagram", token: "IGQabc" });
+  const fb = encodeStoredToken({ kind: "facebook", token: "EAAx:y", igUserId: "1784" });
+  assertEquals(fb, "fb:1784:EAAx:y");
+  assertEquals(decodeStoredToken(fb), { kind: "facebook", token: "EAAx:y", igUserId: "1784" });
+});
+
+Deno.test("pickInstagramAccount: the first page with an Instagram account", () => {
+  assertEquals(
+    pickInstagramAccount({
+      data: [
+        { id: "1", name: "Other page" },
+        {
+          id: "2",
+          instagram_business_account: { id: "17841400000", username: "agc.padelacademy" },
+        },
+      ],
+    }),
+    { id: "17841400000", username: "agc.padelacademy" },
+  );
+  assertEquals(pickInstagramAccount({ data: [{ id: "1" }] }), null);
+  assertEquals(pickInstagramAccount(null), null);
 });

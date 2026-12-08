@@ -123,3 +123,46 @@ export function sanitizeError(e: unknown): string {
     .replace(/\b[A-Za-z0-9_-]{60,}\b/g, "[redacted]")
     .slice(0, 300);
 }
+
+// --- Two kinds of token -----------------------------------------------------------
+// New Meta apps no longer offer "Instagram Login", so the token can also be a
+// Meta (Facebook Login / system user) token. That one is used on
+// graph.facebook.com with the Instagram account id, and does not need a refresh.
+// The Vault secret keeps the kind and the account id next to the token.
+
+export type StoredToken =
+  | { kind: "instagram"; token: string }
+  | { kind: "facebook"; token: string; igUserId: string };
+
+const FB_PREFIX = "fb:";
+
+export function encodeStoredToken(stored: StoredToken): string {
+  return stored.kind === "facebook"
+    ? `${FB_PREFIX}${stored.igUserId}:${stored.token}`
+    : stored.token;
+}
+
+export function decodeStoredToken(value: string): StoredToken {
+  if (value.startsWith(FB_PREFIX)) {
+    const rest = value.slice(FB_PREFIX.length);
+    const sep = rest.indexOf(":");
+    if (sep > 0) {
+      return { kind: "facebook", igUserId: rest.slice(0, sep), token: rest.slice(sep + 1) };
+    }
+  }
+  return { kind: "instagram", token: value };
+}
+
+/** From GET /me/accounts?fields=instagram_business_account{id,username}: the first linked Instagram account. */
+export function pickInstagramAccount(body: unknown): { id: string; username: string } | null {
+  const pages = (body as { data?: unknown } | null)?.data;
+  if (!Array.isArray(pages)) return null;
+  for (const page of pages) {
+    const ig = (page as { instagram_business_account?: { id?: unknown; username?: unknown } })
+      ?.instagram_business_account;
+    if (ig && typeof ig.id === "string" && /^\d+$/.test(ig.id)) {
+      return { id: ig.id, username: typeof ig.username === "string" ? ig.username : "" };
+    }
+  }
+  return null;
+}
