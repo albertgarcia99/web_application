@@ -136,7 +136,7 @@
 ## Phase 8: Production (each step with the person's explicit yes; not part of implement)
 
 - [X] T031 Apply the migration with the CLI: `supabase migration list` first, then apply only this one and run `tests/sql/0034_…test.sql`. Before that, explain in Spanish what changes, whether it can be undone, and what happens if it fails.
-- [ ] T032 Deploy `instagram-feed` (Deno tests first), after explaining that no emails or charges go out.
+- [X] T032 Deploy `instagram-feed` (Deno tests first), after explaining that no emails or charges go out.
 - [ ] T033 Guide the person to generate the Instagram token in their browser (Meta, signed in as the account owner) and paste it in Admin → «Website». Claude does not see it.
 
 ## Dependencies
@@ -182,3 +182,4 @@ graph LR
 3. One commit per story, one PR at the end, and the person merges.
 
 > 2026-12-08: T031 done. 0034 applied to production as `20261208150000_0034_f016_site_reviews_instagram`, with the person's explicit yes. Static assertions: 14/14 true. Behaviour block: PASSED (rolled back, 0 reviews left).
+> 2026-12-08: T032 done. `instagram-feed` deployed from branch `sdd/016-home-instagram-reviews` (not from `main`, at the person's request), with `--no-verify-jwt` (the function checks the admin itself). Checked: `feed` → 200 `{"posts":[]}`; `status` and `connect` without a session → 403.
