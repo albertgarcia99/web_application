@@ -827,8 +827,9 @@ img[data-slot]{background:#dfe5d4}
 #categories a.cat.genz-first-card[aria-label="Trips"] img{object-position:50% 50%!important}
 #categories a.cat.genz-first-card[aria-label="Tournaments"] img{object-position:30% 50%!important}
 #adults.genz-adults .genz-adult-photo>img{object-position:50% 50%!important}
-@media(min-width:1500px){#adults.genz-adults{min-height:48vw!important}}
+@media(min-width:651px){#adults.genz-adults{grid-template-columns:minmax(0,min(49%,560px)) 1fr!important;max-width:1240px!important;margin:0 auto!important}#adults.genz-adults .genz-adult-photo{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 86%,transparent 100%)!important;mask-image:linear-gradient(90deg,#000 0%,#000 86%,transparent 100%)!important}}
 #adults.genz-adults .agc-adult-echo img{object-position:50% 50%!important}
+@media(max-width:650px){#adults.genz-adults .genz-adult-photo{height:min(125vw,520px)!important;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 94%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 94%,transparent 100%)!important}}
 img[data-slot="moments-1"]{object-position:45% 60%}
 img[data-slot="moments-3"]{object-position:40% 55%}
 img[data-slot="moments-2"]{object-position:40% 55%}
