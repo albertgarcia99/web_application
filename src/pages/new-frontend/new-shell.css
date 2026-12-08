@@ -298,15 +298,17 @@ html.nf-overlay body::-webkit-scrollbar {
 }
 .nf-trip-photos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 12px;
+  max-width: 980px;
+  margin: 0 auto;
 }
 .nf-trip-photos img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   height: auto;
   object-fit: cover;
-  object-position: center;
+  object-position: 50% 55%;
   display: block;
   border-radius: 22px;
 }
@@ -619,9 +621,7 @@ html.nf-overlay body::-webkit-scrollbar {
   .nf-grid-2 { grid-template-columns: 1fr; }
   .nf-mosaic,
   .nf-ages,
-  .nf-facts,
-  .nf-trip-photos { grid-template-columns: 1fr 1fr; }
-  .nf-trip-photos img:first-child { grid-column: 1 / -1; }
+  .nf-facts { grid-template-columns: 1fr 1fr; }
   .nf-days { grid-template-columns: 1fr; }
   .nf-camp-list { grid-template-columns: 1fr 1fr; }
   .nf-foot-grid { grid-template-columns: 1fr 1fr; }

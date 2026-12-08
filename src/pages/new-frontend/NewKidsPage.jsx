@@ -38,9 +38,9 @@ const campAction = (camp, status, tx) => {
 };
 
 const KIDS_PHOTOS = [
-  { src: '/images/kids/kids-little-ones.jpg', alt: 'Little ones playing with their coach at AGC' },
-  { src: '/images/kids/kids-group.jpg', alt: 'A kids group with their rackets up' },
-  { src: '/images/kids/kids-juniors.jpg', alt: 'Juniors with their coach on court' },
+  { src: '/images/kids/kids-little-ones.jpg', alt: 'Little ones playing with their coach at AGC', position: '50% 55%' },
+  { src: '/images/kids/kids-group.jpg', alt: 'A kids group with their rackets up', position: '50% 48%' },
+  { src: '/images/kids/kids-juniors.jpg', alt: 'Juniors with their coach on court', position: '50% 55%' },
 ];
 
 const CampPhoto = ({ camp }) => {
@@ -94,7 +94,7 @@ const NewKidsPage = () => {
         <p><Link to="/new/kids/register" className="nf-pill">{kidsUi(code).profile.register}</Link></p>
         <div className="nf-photo-row">
           {KIDS_PHOTOS.map((photo) => (
-            <img key={photo.src} src={photo.src} alt={tx(photo.alt)} loading="lazy" decoding="async" />
+            <img key={photo.src} src={photo.src} alt={tx(photo.alt)} loading="lazy" decoding="async" style={{ objectPosition: photo.position }} />
           ))}
         </div>
         <div className="nf-info-grid">
