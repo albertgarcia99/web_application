@@ -61,9 +61,14 @@ CREATE POLICY adult_no_class_days_admin_delete ON public.adult_no_class_days
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.adult_no_class_days TO authenticated;
 GRANT ALL ON public.adult_no_class_days TO service_role;
 
--- 2. 2027 holidays (Merkblatt "Gesetzliche Feiertage im Kanton Aargau",
---    column Bremgarten). Berchtoldstag is not official there; the academy
---    closes on 2 January. Inserted before the lock trigger exists.
+-- 2. 2027 days the academy closes for adults (product owner, 2026-12-08):
+--    the major holidays almost nobody works in Switzerland. From the Merkblatt
+--    "Gesetzliche Feiertage im Kanton Aargau" (column Bremgarten): Neujahr,
+--    Karfreitag, Auffahrt, Bundesfeiertag, Weihnachten, Stephanstag. Closed by
+--    the academy although not official in Bremgarten: Berchtoldstag,
+--    Ostermontag, Pfingstmontag, Heiligabend, Silvester. Classes run on the
+--    local Catholic holidays (Fronleichnam, Mariä Himmelfahrt, Allerheiligen).
+--    Inserted before the lock trigger exists.
 
 INSERT INTO public.adult_no_class_days (starts_on, ends_on, reason, note, created_by)
 SELECT v.d, v.d, v.reason, v.note, NULL
@@ -71,13 +76,14 @@ FROM (VALUES
   (date '2027-01-01', 'public_holiday', 'Neujahr'),
   (date '2027-01-02', 'academy_holiday', 'Berchtoldstag – closed by the academy, not an official holiday in Bezirk Bremgarten'),
   (date '2027-03-26', 'public_holiday', 'Karfreitag'),
+  (date '2027-03-29', 'academy_holiday', 'Ostermontag – closed by the academy, not an official holiday in Bezirk Bremgarten'),
   (date '2027-05-06', 'public_holiday', 'Auffahrt'),
-  (date '2027-05-27', 'public_holiday', 'Fronleichnam'),
+  (date '2027-05-17', 'academy_holiday', 'Pfingstmontag – closed by the academy, not an official holiday in Bezirk Bremgarten'),
   (date '2027-08-01', 'public_holiday', 'Bundesfeiertag'),
-  (date '2027-08-15', 'public_holiday', 'Mariä Himmelfahrt'),
-  (date '2027-11-01', 'public_holiday', 'Allerheiligen'),
+  (date '2027-12-24', 'academy_holiday', 'Heiligabend – closed by the academy'),
   (date '2027-12-25', 'public_holiday', 'Weihnachten'),
-  (date '2027-12-26', 'public_holiday', 'Stephanstag')
+  (date '2027-12-26', 'public_holiday', 'Stephanstag'),
+  (date '2027-12-31', 'academy_holiday', 'Silvester – closed by the academy')
 ) AS v (d, reason, note)
 WHERE NOT EXISTS (
   SELECT 1 FROM public.adult_no_class_days AS x WHERE x.starts_on = v.d

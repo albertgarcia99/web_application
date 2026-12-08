@@ -33,8 +33,8 @@ All facts below were read on `origin/main` (commit at branch cut) unless marked 
 - **Source**: "Merkblatt Gesetzliche Feiertage im Kanton Aargau", Departement Volkswirtschaft und Inneres, linked from ag.ch › Arbeitszeit und Feiertage (page published 12.11.2026). Bremgarten column.
 - **Official in Bremgarten**: Neujahr, Karfreitag, Auffahrt, Fronleichnam, Bundesfeiertag, Mariä Himmelfahrt, Allerheiligen, Weihnachten, Stephanstag.
 - **Not official in Bremgarten**: Berchtoldstag, Ostermontag, Pfingstmontag, Mariä Empfängnis.
-- **2027 dates** (Easter Sunday 28.03.2027): Fri 01.01, Fri 26.03, Thu 06.05, Thu 27.05, Sun 01.08, Sun 15.08, Mon 01.11, Sat 25.12, Sun 26.12. Plus Sat 02.01 as `academy_holiday` because the product owner named it.
-- **Effect with the seeded Groups** (Mon–Thu evenings, Fri mornings): January → Friday Groups 1 of 5; March → Friday 1 of 4; May → Thursday 2 of 4 (06.05, 27.05); November → Monday 1 of 5. *(Live Groups may differ; checked in quickstart against production data.)*
+- **Seeded 2027 days** (Easter Sunday 28.03.2027; product owner decision 2026-12-08: only the major holidays, classes run on local Catholic holidays): Fri 01.01 Neujahr, Sat 02.01 Berchtoldstag*, Fri 26.03 Karfreitag, Mon 29.03 Ostermontag*, Thu 06.05 Auffahrt, Mon 17.05 Pfingstmontag*, Sun 01.08 Bundesfeiertag, Fri 24.12 Heiligabend*, Sat 25.12 Weihnachten, Sun 26.12 Stephanstag, Fri 31.12 Silvester* (* = reason "academy holiday": not official in Bezirk Bremgarten). Not seeded: Thu 27.05 Fronleichnam, Sun 15.08 Mariä Himmelfahrt, Mon 01.11 Allerheiligen, Wed 08.12 Mariä Empfängnis.
+- **Effect with the seeded Groups** (Mon–Thu evenings, Fri mornings): January → Friday 1 of 5; March → Friday 1 of 4 (26.03), Monday 1 of 5 (29.03); May → Thursday 1 of 4 (06.05), Monday 1 of 5 (17.05); December → Friday 2 of 5 (24.12, 31.12). *(Live Groups may differ; checked in quickstart against production data.)*
 
 ## R6. Invoice layout
 

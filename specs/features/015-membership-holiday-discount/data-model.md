@@ -17,7 +17,7 @@
 - Index on `(starts_on, ends_on)`.
 - RLS on. Policies `*_admin_select|insert|update|delete` `TO authenticated USING/WITH CHECK (public.is_admin())`. No anon access. `service_role` ALL.
 - Trigger `trg_guard_adult_no_class_day` BEFORE INSERT/UPDATE/DELETE → `guard_adult_no_class_day()`: raises `month_already_invoiced` when the relevant `starts_on` is before `date_trunc('month', timezone('Europe/Zurich', now()))::date + interval '1 month'`. Also sets `updated_at` on update.
-- Seed (inserted before the trigger, idempotent `WHERE NOT EXISTS` on `starts_on`): 2027 dates of [research.md R5](./research.md), reason `public_holiday` (02.01.2027 → `academy_holiday`), note = holiday name.
+- Seed (inserted before the trigger, idempotent `WHERE NOT EXISTS` on `starts_on`): 2027 dates of [research.md R5](./research.md), reason `public_holiday` (days not official in Bezirk Bremgarten → `academy_holiday`), note = holiday name.
 
 ## Changed table `public.membership_charge_intents`
 

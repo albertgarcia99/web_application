@@ -24,7 +24,7 @@ All green before the pull request.
 
 ## Scenarios for the person (Vercel preview, Admin account)
 
-1. **List pre-filled** — Admin → "No-class days": 01.01.2027 Neujahr, 02.01.2027 (academy holiday), 26.03, 06.05, 27.05, 01.08, 15.08, 01.11, 25.12, 26.12.2027 are listed. *(Needs the migration in production; the preview uses the production database.)*
+1. **List pre-filled** — Admin → "No-class days": 11 days are listed: 01.01, 02.01, 26.03, 29.03, 06.05, 17.05, 01.08, 24.12, 25.12, 26.12 and 31.12.2027. 27.05, 15.08 and 01.11 are not (classes run). *(Needs the migration in production; the preview uses the production database.)*
 2. **Add and remove** — add 24.02.2027 "Academy holiday, test"; it appears; delete it; it disappears.
 3. **Lock** — try to add a day in December 2026: the screen says the month is already invoiced.
 4. **Both websites** — the same tab exists in the current Admin and in `/new/admin`.

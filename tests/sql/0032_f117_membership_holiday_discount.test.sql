@@ -24,12 +24,18 @@ FROM pg_trigger
 WHERE tgrelid = 'public.adult_no_class_days'::regclass
   AND tgname = 'trg_guard_adult_no_class_day';
 
-SELECT count(*) = 10 AS seed_2027_rows
+SELECT count(*) = 11 AS seed_2027_rows
 FROM public.adult_no_class_days
 WHERE starts_on IN (
-  date '2027-01-01', date '2027-01-02', date '2027-03-26', date '2027-05-06', date '2027-05-27',
-  date '2027-08-01', date '2027-08-15', date '2027-11-01', date '2027-12-25', date '2027-12-26'
+  date '2027-01-01', date '2027-01-02', date '2027-03-26', date '2027-03-29', date '2027-05-06',
+  date '2027-05-17', date '2027-08-01', date '2027-12-24', date '2027-12-25', date '2027-12-26',
+  date '2027-12-31'
 );
+
+SELECT NOT EXISTS (
+  SELECT 1 FROM public.adult_no_class_days
+  WHERE starts_on IN (date '2027-05-27', date '2027-08-15', date '2027-11-01')
+) AS seed_keeps_local_catholic_holidays_open;
 
 SELECT count(*) = 5 AS charge_breakdown_columns
 FROM information_schema.columns
