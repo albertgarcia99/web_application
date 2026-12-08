@@ -8,6 +8,7 @@ import ClientManagementPanel from '@/components/admin/ClientManagementPanel';
 import CampManagementPanel from '@/components/admin/CampManagementPanel';
 import MembershipManagementPanel from '@/components/admin/MembershipManagementPanel';
 import GroupManagementPanel from '@/components/admin/GroupManagementPanel';
+import AdultNoClassDaysPanel from '@/components/admin/AdultNoClassDaysPanel';
 import MembershipCollectionsPanel from '@/components/admin/MembershipCollectionsPanel';
 import KidsAdminPanel from '@/components/admin/KidsAdminPanel';
 
@@ -45,6 +46,9 @@ const AdminDashboard = () => {
               <TabsTrigger value="groups" className="rounded-lg data-[state=active]:bg-green-500 data-[state=active]:text-black">
                 Groups
               </TabsTrigger>
+              <TabsTrigger value="no-class-days" className="rounded-lg data-[state=active]:bg-green-500 data-[state=active]:text-black">
+                No-class days
+              </TabsTrigger>
               <TabsTrigger value="camps" className="rounded-lg data-[state=active]:bg-green-500 data-[state=active]:text-black">
                 Camps
               </TabsTrigger>
@@ -72,6 +76,9 @@ const AdminDashboard = () => {
             </TabsContent>
             <TabsContent value="groups" className="mt-0">
               <GroupManagementPanel />
+            </TabsContent>
+            <TabsContent value="no-class-days" className="mt-0">
+              <AdultNoClassDaysPanel />
             </TabsContent>
             <TabsContent value="camps" className="mt-0">
               <CampManagementPanel />

@@ -224,6 +224,7 @@ export const UI_STRINGS = {
   'Camps': ['Campus', 'Camps', 'Camps', 'Campi'],
   'Kids': ['Niños', 'Kinder', 'Enfants', 'Bambini'],
   'Collections': ['Cobros', 'Einzüge', 'Encaissements', 'Incassi'],
+  'No-class days': ['Días sin clase', 'Tage ohne Training', 'Jours sans cours', 'Giorni senza lezione'],
   'Bexio integration': ['Conexión con Bexio', 'Bexio-Anbindung', 'Connexion Bexio', 'Collegamento Bexio'],
   'Coach assignment': ['Asignar entrenadores', 'Coaches zuteilen', 'Attribution des coachs', 'Assegnazione coach'],
 
