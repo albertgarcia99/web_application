@@ -153,9 +153,9 @@ Deno.test('015: without a charge embed the discount fields are empty', () => {
   assertEquals(row?.amount, 80);
 });
 
-Deno.test('015: a cancel fee keeps its label and no subject gives null', () => {
+Deno.test('015: a late payment fee keeps its label and no subject gives null', () => {
   const fee = membershipIntentFromRow({ ...DB_ROW, claim_kind: 'cancel_fee', period_key: '2027-01:fee' });
-  assertEquals(fee?.display_label, 'Viernes 08:30–10:00 cancel fee');
+  assertEquals(fee?.display_label, 'Viernes 08:30–10:00 late payment fee (10%)');
   assertEquals(membershipIntentFromRow({ ...DB_ROW, collection_subjects: null }), null);
   assertEquals(membershipIntentFromRow(null), null);
 });

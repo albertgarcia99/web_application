@@ -76,7 +76,7 @@ export const TERMS = {
             ol: [
               'A membership gives a fixed place in a weekly group and renews automatically every month.',
               'The invoice for each month is issued **on the 1st of that month**.',
-              '**Non-payment:** if the invoice is still unpaid on the 1st of the following month, a **10% surcharge** on that month’s price is added. The place is kept until the end of the unpaid month and no new month starts. The Academy may suspend the membership until it is paid.',
+              '**Non-payment:** if the invoice is still unpaid on the 1st of the following month, a **10% surcharge** on that month’s price is added. The membership continues and the following months are invoiced as usual until it is cancelled. The Academy may suspend the membership until it is paid.',
               {
                 text: '**Cancelling:** you can cancel from your profile or by telling the Academy.',
                 items: [
@@ -278,7 +278,7 @@ export const TERMS = {
             ol: [
               'La membresía da una plaza fija en un grupo semanal y se renueva sola cada mes.',
               '**El día 1 de cada mes** se emite la factura de ese mes.',
-              '**Impago:** si la factura sigue sin pagar el día 1 del mes siguiente, se cobra un **recargo del 10 %** del precio de ese mes. La plaza se mantiene hasta el final del mes impagado y no se abre un mes nuevo. La Academia puede suspender la membresía hasta que se pague.',
+              '**Impago:** si la factura sigue sin pagar el día 1 del mes siguiente, se cobra un **recargo del 10 %** del precio de ese mes. La membresía sigue y los meses siguientes se facturan igual hasta que se cancele. La Academia puede suspender la membresía hasta que se pague.',
               {
                 text: '**Baja:** puedes darte de baja desde tu perfil o avisando a la Academia.',
                 items: [
@@ -480,7 +480,7 @@ export const TERMS = {
             ol: [
               'Die Mitgliedschaft gibt einen festen Platz in einer wöchentlichen Gruppe und verlängert sich jeden Monat automatisch.',
               'Die Rechnung für jeden Monat wird **am 1. des Monats** ausgestellt.',
-              '**Nichtzahlung:** Ist die Rechnung am 1. des Folgemonats noch offen, wird ein **Zuschlag von 10 %** des Monatspreises verrechnet. Der Platz bleibt bis Ende des unbezahlten Monats, und es beginnt kein neuer Monat. Die Academy kann die Mitgliedschaft bis zur Zahlung sperren.',
+              '**Nichtzahlung:** Ist die Rechnung am 1. des Folgemonats noch offen, wird ein **Zuschlag von 10 %** des Monatspreises verrechnet. Die Mitgliedschaft läuft weiter, und die folgenden Monate werden wie gewohnt verrechnet, bis sie gekündigt wird. Die Academy kann die Mitgliedschaft bis zur Zahlung sperren.',
               {
                 text: '**Kündigung:** Sie können im Profil oder bei der Academy kündigen.',
                 items: [
@@ -682,7 +682,7 @@ export const TERMS = {
             ol: [
               'L’abonnement donne une place fixe dans un groupe hebdomadaire et se renouvelle automatiquement chaque mois.',
               'La facture de chaque mois est émise **le 1er de ce mois**.',
-              '**Non-paiement :** si la facture n’est toujours pas payée le 1er du mois suivant, une **majoration de 10 %** du prix de ce mois s’ajoute. La place est gardée jusqu’à la fin du mois impayé et aucun nouveau mois ne commence. L’Académie peut suspendre l’abonnement jusqu’au paiement.',
+              '**Non-paiement :** si la facture n’est toujours pas payée le 1er du mois suivant, une **majoration de 10 %** du prix de ce mois s’ajoute. L’abonnement continue et les mois suivants sont facturés normalement jusqu’à sa résiliation. L’Académie peut suspendre l’abonnement jusqu’au paiement.',
               {
                 text: '**Résiliation :** vous pouvez résilier depuis votre profil ou en prévenant l’Académie.',
                 items: [
@@ -884,7 +884,7 @@ export const TERMS = {
             ol: [
               'L’abbonamento dà un posto fisso in un gruppo settimanale e si rinnova automaticamente ogni mese.',
               'La fattura di ogni mese viene emessa **il 1° di quel mese**.',
-              '**Mancato pagamento:** se la fattura non è ancora pagata il 1° del mese successivo, si aggiunge un **supplemento del 10 %** del prezzo di quel mese. Il posto resta fino alla fine del mese non pagato e non inizia un nuovo mese. L’Accademia può sospendere l’abbonamento fino al pagamento.',
+              '**Mancato pagamento:** se la fattura non è ancora pagata il 1° del mese successivo, si aggiunge un **supplemento del 10 %** del prezzo di quel mese. L’abbonamento continua e i mesi successivi vengono fatturati normalmente fino alla disdetta. L’Accademia può sospendere l’abbonamento fino al pagamento.',
               {
                 text: '**Disdetta:** puoi disdire dal tuo profilo o avvisando l’Accademia.',
                 items: [
