@@ -5,6 +5,7 @@ import { useNewLanguage } from './newLanguage';
 
 const PHOTOS = [
   { src: '/images/trips/la-rapita-group.jpg', alt: 'The group at La Ràpita' },
+  { src: '/images/trips/la-rapita-adults.jpg', alt: 'Adult players on court at La Ràpita' },
   { src: '/images/trips/la-rapita-juniors.jpg', alt: 'Players and coaches on the trip' },
 ];
 
