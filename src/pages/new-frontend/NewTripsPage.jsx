@@ -4,9 +4,9 @@ import NewMasthead from './NewMasthead';
 import { useNewLanguage } from './newLanguage';
 
 const PHOTOS = [
-  { src: 'https://horizons-cdn.hostinger.com/31db3b70-3837-4417-85cd-c2228d2043cf/delta-hIX8c.jpg', alt: 'Ebro Delta' },
-  { src: 'https://horizons-cdn.hostinger.com/31db3b70-3837-4417-85cd-c2228d2043cf/foto-grup-la-rapita-camp-gk3WD.jpeg', alt: 'The group at La Ràpita' },
-  { src: 'https://horizons-cdn.hostinger.com/31db3b70-3837-4417-85cd-c2228d2043cf/foto-grup-la-rapita-xiquetys-camp-LKCMQ.jpeg', alt: 'Players and coaches on the trip' },
+  { src: '/images/trips/la-rapita-group.jpg', alt: 'The group at La Ràpita' },
+  { src: '/images/trips/la-rapita-adults.jpg', alt: 'Adult players on court at La Ràpita' },
+  { src: '/images/trips/la-rapita-juniors.jpg', alt: 'Players and coaches on the trip' },
 ];
 
 const NewTripsPage = () => {
