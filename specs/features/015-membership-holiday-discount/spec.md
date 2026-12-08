@@ -162,4 +162,4 @@ The Admin can see, per member and month, the full price, the number of sessions 
 | D1 | Issue #22: closures cancel sessions, show in calendars | No session engine exists (#15 open) | Out of scope here: only the list of days and the invoice discount. |
 | D2 | Issue #22: "Financial adjustment calculations" deferred | This feature | This feature is that deferred financial slice, for adults only. |
 | D3 | `011-adult-memberships` FR-013: closures keep the Group assignment; money belongs to pricing | This feature | Consistent: Group assignment unchanged; only the charge amount changes. |
-| D4 | Brief: next migration after `0032` | `origin/main` ends at `0031`; no `0032` in any branch | Check live migration list in the plan before numbering. |
+| D4 | Brief: next migration after `0032` | `origin/main` ended at `0031` on 2026-12-08 morning; later that day `0032_f118_kids_write_privileges` was merged | Renumbered to `0033_f117_membership_holiday_discount` (2026-12-08). Check `supabase migration list` before applying. |

@@ -13,9 +13,9 @@ All green before the pull request.
 ## Production database (after the person's explicit yes)
 
 1. Install the Supabase CLI if missing, person signs in in the browser.
-2. `supabase migration list` → confirm the last applied number; renumber the file if `0032` is taken.
-3. Copy the migration to a temp workdir as `YYYYMMDDHHMMSS_0032_f117_membership_holiday_discount.sql`, `db push --dry-run`, then `db push --yes`.
-4. Run `tests/sql/0032_f117_membership_holiday_discount.test.sql`: every SELECT returns `true`.
+2. `supabase migration list` → confirm the last applied number; renumber the file if `0033` is taken.
+3. Copy the migration to a temp workdir as `YYYYMMDDHHMMSS_0033_f117_membership_holiday_discount.sql`, `db push --dry-run`, then `db push --yes`.
+4. Run `tests/sql/0033_f117_membership_holiday_discount.test.sql`: every SELECT returns `true`.
 5. Read-only check of live Groups: weekdays of active adult Groups with members, to know who is affected in January 2027.
 
 ## Edge Function (after the person's explicit yes)

@@ -1,6 +1,6 @@
 # Data Model: Holiday discount on the monthly adult membership invoice
 
-**Feature**: [spec.md](./spec.md) · **Migration**: `supabase/migrations/0032_f117_membership_holiday_discount.sql` (number provisional, see [research.md R8](./research.md))
+**Feature**: [spec.md](./spec.md) · **Migration**: `supabase/migrations/0033_f117_membership_holiday_discount.sql` (number provisional, see [research.md R8](./research.md))
 
 ## New table `public.adult_no_class_days`
 

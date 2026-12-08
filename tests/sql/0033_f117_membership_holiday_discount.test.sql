@@ -1,4 +1,4 @@
--- Assertions for 0032_f117_membership_holiday_discount (feature 015).
+-- Assertions for 0033_f117_membership_holiday_discount (feature 015).
 -- Run after the migration is applied, with a SQL client connected as postgres.
 -- Every SELECT must return true. The behaviour checks run inside one
 -- transaction that is rolled back, so they leave no data behind.
@@ -197,7 +197,7 @@ BEGIN
   UPDATE public.adult_no_class_days SET note = 'test-015 edited' WHERE note = 'test-015 open';
   DELETE FROM public.adult_no_class_days WHERE note = 'test-015 edited';
 
-  RAISE NOTICE '0032 behaviour checks passed';
+  RAISE NOTICE '0033 behaviour checks passed';
 END $$;
 ROLLBACK;
 
@@ -227,6 +227,6 @@ BEGIN
   END;
   IF NOT raised THEN RAISE EXCEPTION 'non-admin could insert a no-class day'; END IF;
   RESET ROLE;
-  RAISE NOTICE '0032 RLS checks passed';
+  RAISE NOTICE '0033 RLS checks passed';
 END $$;
 ROLLBACK;

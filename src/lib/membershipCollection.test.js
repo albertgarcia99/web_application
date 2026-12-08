@@ -14,6 +14,7 @@ import {
   COLLECTION_COPY,
   COLLECTION_SUBJECT_SELECT,
   FORBIDDEN_COLLECTION_PHRASES,
+  DISCOUNT_LINE_TEXT,
   formatDiscountLine,
   listCollectionSubjects,
   listInvoiceNotices,
@@ -87,7 +88,7 @@ describe('holiday discount breakdown (feature 015)', () => {
     );
   });
 
-  it('falls back to the list without the breakdown before migration 0032', async () => {
+  it('falls back to the list without the breakdown before migration 0033', async () => {
     const select = subjectsQuery([
       { data: null, error: { message: 'column membership_charge_intents.full_amount does not exist' } },
       { data: [{ id: 's1' }], error: null },
@@ -119,5 +120,15 @@ describe('holiday discount breakdown (feature 015)', () => {
     expect(formatDiscountLine({ membership_charge_intents: { ...charge, discount_amount: 0 } })).toBe('');
     expect(formatDiscountLine({ membership_charge_intents: null })).toBe('');
     expect(formatDiscountLine({})).toBe('');
+  });
+
+  it('passes the line through a translator with its values', () => {
+    const seen = [];
+    const line = formatDiscountLine({
+      membership_charge_intents: { full_amount: 100, discount_amount: 20, missed_sessions: 1, sessions_in_month: 5, missed_dates: ['2027-01-01'] },
+    }, (text, vars) => { seen.push([text, vars]); return 'translated'; });
+    expect(line).toBe('translated');
+    expect(seen[0][0]).toBe(DISCOUNT_LINE_TEXT);
+    expect(seen[0][1]).toEqual({ full: '100.00', discount: '20.00', dates: '01.01.2027, ', missed: 1, sessions: 5 });
   });
 });

@@ -50,8 +50,8 @@ All facts below were read on `origin/main` (commit at branch cut) unless marked 
 
 ## R8. Migration number
 
-- `origin/main` ends at `0031_f118_kids_billing.sql`. No `0032` exists in any local or remote branch, nor in the shared notes. The brief said "after 0032".
-- **Decision**: Name the file `0032_f117_membership_holiday_discount.sql` (issue #22 = F1.17). Before applying, run `supabase migration list`; if production already has a `0032`, renumber to the next free number in the same PR before applying.
+- `origin/main` ends at `0031_f118_kids_billing.sql`. No `0033` exists in any local or remote branch, nor in the shared notes. The brief said "after 0033".
+- **Decision**: Name the file `0033_f117_membership_holiday_discount.sql` (issue #22 = F1.17). Before applying, run `supabase migration list`; if production already has a `0033`, renumber to the next free number in the same PR before applying.
 - The Supabase CLI is **not installed** on this computer today (neither in PATH nor via `npx`). Installing it is a step of the apply task, with the person's permission.
 
 ## R9. Group change mid-month, paused, cancelled
@@ -60,6 +60,6 @@ All facts below were read on `origin/main` (commit at branch cut) unless marked 
 
 ## R10. Testing
 
-- **SQL** (`tests/sql/0032_….test.sql`): static checks (RLS, policies, trigger, grants) + behaviour checks in a rolled-back transaction: quote for a Friday Group in January 2027 = 5 sessions, 1 missed, 20 % off; Monday Group = full price; whole month closed → no row; December 2026 → no discount; lock trigger rejects a current-month row; non-Admin cannot insert.
+- **SQL** (`tests/sql/0033_….test.sql`): static checks (RLS, policies, trigger, grants) + behaviour checks in a rolled-back transaction: quote for a Friday Group in January 2027 = 5 sessions, 1 missed, 20 % off; Monday Group = full price; whole month closed → no row; December 2026 → no discount; lock trigger rejects a current-month row; non-Admin cannot insert.
 - **Deno**: `membership-mapper.test.ts` (one line vs two lines, negative unit price, text with dates), `financial-service.membership.test.ts` (repo embed mapped into the intent row).
 - **Vitest**: `src/lib/adultNoClassDays.test.js` (list/save/delete with mocked client, `isMonthLocked`, `discountPreview` mirroring R2, error mapping for `month_already_invoiced`), `membershipCollection.test.js` (breakdown label).

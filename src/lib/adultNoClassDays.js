@@ -24,17 +24,17 @@ function dayNumber(iso) {
 }
 
 /** "Fri 01.01.2027" without timezone shifts. */
-export function formatSwissDate(iso) {
+export function formatSwissDate(iso, translate = (text) => text) {
   if (!iso) return '';
   const [y, m, d] = String(iso).slice(0, 10).split('-');
   const weekday = WEEKDAYS[new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))).getUTCDay()];
-  return `${weekday} ${d}.${m}.${y}`;
+  return `${translate(weekday)} ${d}.${m}.${y}`;
 }
 
-export function formatRange(row) {
+export function formatRange(row, translate) {
   if (!row?.starts_on) return '';
-  if (!row.ends_on || row.ends_on === row.starts_on) return formatSwissDate(row.starts_on);
-  return `${formatSwissDate(row.starts_on)} – ${formatSwissDate(row.ends_on)}`;
+  if (!row.ends_on || row.ends_on === row.starts_on) return formatSwissDate(row.starts_on, translate);
+  return `${formatSwissDate(row.starts_on, translate)} – ${formatSwissDate(row.ends_on, translate)}`;
 }
 
 /** Current month in Europe/Zurich as "YYYY-MM". */

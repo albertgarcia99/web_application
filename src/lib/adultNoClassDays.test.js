@@ -116,4 +116,10 @@ describe('validation and copy', () => {
     expect(formatRange({ starts_on: '2027-01-01', ends_on: '2027-01-01' })).toBe('Fri 01.01.2027');
     expect(formatRange({ starts_on: '2027-07-12', ends_on: '2027-07-23' })).toBe('Mon 12.07.2027 – Fri 23.07.2027');
   });
+
+  it('translates the weekday when given a translator', () => {
+    const es = { Fri: 'Vie', Mon: 'Lun' };
+    expect(formatRange({ starts_on: '2027-07-12', ends_on: '2027-07-16' }, (text) => es[text] ?? text))
+      .toBe('Lun 12.07.2027 – Vie 16.07.2027');
+  });
 });

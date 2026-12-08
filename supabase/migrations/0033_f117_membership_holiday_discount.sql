@@ -1,14 +1,14 @@
 -- ============================================================================
--- Migration: 0032_f117_membership_holiday_discount
+-- Migration: 0033_f117_membership_holiday_discount
 -- Feature  : 015 holiday discount on the monthly adult membership invoice
 --            (financial slice of F1.17, issue #22)
 --
 -- This file is not applied until an explicit user request. Confirm with
--- `supabase migration list` that 0032 is still free before applying; if not,
+-- `supabase migration list` that 0033 is still free before applying; if not,
 -- renumber this file in the same pull request.
 --
 --   1. adult_no_class_days: days without adult class (Admin only)
---   2. the official 2027 holidays of Bezirk Bremgarten (Aargau) + 2 January
+--   2. the 2027 days the academy closes for adults (major holidays only)
 --   3. guard_adult_no_class_day(): days in an invoiced month are locked
 --   4. membership_charge_intents: full price, discount and missed sessions
 --   5. membership_month_quote(): the month amount after the discount

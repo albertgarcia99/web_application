@@ -48,7 +48,7 @@ Post-design re-check: no violations. Complexity Tracking is empty.
 
 ## Design
 
-### Database (migration `0032_f117_membership_holiday_discount.sql`, number provisional)
+### Database (migration `0033_f117_membership_holiday_discount.sql`, number provisional)
 
 1. Create `adult_no_class_days` + RLS + seed 2027 rows ([data-model.md](./data-model.md)).
 2. Create `guard_adult_no_class_day()` + trigger (after the seed).
@@ -102,13 +102,13 @@ specs/features/015-membership-holiday-discount/
 
 ```text
 supabase/
-├── migrations/0032_f117_membership_holiday_discount.sql      # new
+├── migrations/0033_f117_membership_holiday_discount.sql      # new
 └── functions/
     ├── _shared/billing/membership-mapper.ts                  # changed
     ├── _shared/billing/membership-mapper.test.ts             # changed
     ├── _shared/billing/financial-service.ts                  # changed (membership repo)
     └── _shared/billing/financial-service.membership.test.ts  # changed
-tests/sql/0032_f117_membership_holiday_discount.test.sql      # new
+tests/sql/0033_f117_membership_holiday_discount.test.sql      # new
 src/
 ├── lib/adultNoClassDays.js (+ .test.js)                      # new
 ├── lib/membershipCollection.js (+ .test.js)                  # changed
