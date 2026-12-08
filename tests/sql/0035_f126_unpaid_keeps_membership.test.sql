@@ -87,7 +87,9 @@ BEGIN
   END IF;
 
   -- A paused Membership with an unpaid month gets the fee but no new month.
+  SET LOCAL session_replication_role = replica;
   UPDATE public.memberships SET status = 'paused' WHERE id = m;
+  SET LOCAL session_replication_role = origin;
   PERFORM public.create_membership_charges(date '2027-05-01');
   IF EXISTS (SELECT 1 FROM public.membership_charge_intents
               WHERE membership_id = m AND period_key = '2027-05') THEN
