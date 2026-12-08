@@ -107,7 +107,7 @@ supabase/
 └── functions/instagram-feed/
     ├── index.ts        # feed (public) · connect / status / disconnect (admin)
     ├── instagram.ts    # pure helpers: map the response to 4 posts, decide when to refresh
-    └── index.test.ts
+    └── instagram.test.ts
 tests/sql/0034_f016_site_reviews_instagram.test.sql
 
 src/

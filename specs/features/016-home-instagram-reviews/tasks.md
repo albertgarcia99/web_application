@@ -15,7 +15,7 @@
 
 ## Phase 2: Foundational (blocks all stories)
 
-- [ ] T003 Write the migration `supabase/migrations/0034_f016_site_reviews_instagram.sql` according to [data-model.md](./data-model.md):
+- [X] T003 Write the migration `supabase/migrations/0034_f016_site_reviews_instagram.sql` according to [data-model.md](./data-model.md):
   - The table `site_reviews`, with its CHECKs and `UNIQUE(author_id)`.
   - Its RLS: own select, insert and update while `pending`, plus admin select and update.
   - The triggers `site_reviews_before_insert` and `site_reviews_before_update`.
@@ -23,8 +23,8 @@
   - The RPC `site_reviews_admin_list()` (SECURITY DEFINER, `is_admin()` check, REVOKE from PUBLIC and anon, GRANT to authenticated).
   - The singleton table `instagram_feed`, with RLS (admin select only) and the `id = 1` row inserted with `not_connected`.
   - Use `CREATE … IF NOT EXISTS` and `DROP POLICY IF EXISTS` as in 0003.
-- [ ] T004 [P] Write the SQL assertions in `tests/sql/0034_f016_site_reviews_instagram.test.sql`, covering points 1–6 of the RLS checklist in plan.md. Copy the style of `tests/sql/0032_f118_kids_write_privileges.test.sql`: BEGIN … ROLLBACK, impersonating anon, authenticated and admin with `set local role` and `request.jwt.claims`.
-- [ ] T005 [P] Add the new UI texts (English key, plus ES/DE/FR/IT) to `src/pages/new-frontend/uiStrings.js`:
+- [X] T004 [P] Write the SQL assertions in `tests/sql/0034_f016_site_reviews_instagram.test.sql`, covering points 1–6 of the RLS checklist in plan.md. Copy the style of `tests/sql/0032_f118_kids_write_privileges.test.sql`: BEGIN … ROLLBACK, impersonating anon, authenticated and admin with `set local role` and `request.jwt.claims`.
+- [X] T005 [P] Add the new UI texts (English key, plus ES/DE/FR/IT) to `src/pages/new-frontend/uiStrings.js`:
   - Section «Your review»: «Stars», «Your review», «Name to show», «Send», «Save changes».
   - The 4 validation messages from `contracts/site-reviews.md` and the thank-you message.
   - Statuses: «Pending review», «Published», «Not published».
@@ -38,37 +38,37 @@
 
 **Independent test**: quickstart scenarios 1–3.
 
-- [ ] T006 [P] [US1] Write the pure helpers in `supabase/functions/instagram-feed/instagram.ts`:
+- [X] T006 [P] [US1] Write the pure helpers in `supabase/functions/instagram-feed/instagram.ts`:
   - `mapMedia(items)`: up to 4 posts `{id,type,image_url,permalink,timestamp}`, with `thumbnail_url` for VIDEO/REELS and `media_url` otherwise; it drops posts with no image or no permalink.
   - `isCacheFresh(fetchedAt, now)`: true if under 55 minutes.
   - `shouldRefreshToken(refreshedAt, expiresAt, now)`: token older than 24 hours and fewer than 20 days left.
   - `isAuthError(body)`: code 190 or OAuthException.
   - `sanitizeError(e)`: no tokens or URLs carrying `access_token`.
-- [ ] T007 [P] [US1] Write the Deno tests in `supabase/functions/instagram-feed/index.test.ts` for the helpers in T006: Reel uses the cover, carousel uses the first image, a post without a permalink is dropped, cache at 54 and 56 minutes, token refresh at the limits, and `sanitizeError` strips `access_token=`.
-- [ ] T008 [US1] Write the function `supabase/functions/instagram-feed/index.ts` according to [contracts/instagram-feed.md](./contracts/instagram-feed.md):
+- [X] T007 [P] [US1] Write the Deno tests in `supabase/functions/instagram-feed/instagram.test.ts` for the helpers in T006: Reel uses the cover, carousel uses the first image, a post without a permalink is dropped, cache at 54 and 56 minutes, token refresh at the limits, and `sanitizeError` strips `access_token=`.
+- [X] T008 [US1] Write the function `supabase/functions/instagram-feed/index.ts` according to [contracts/instagram-feed.md](./contracts/instagram-feed.md):
   - Actions `feed` (public), `status`, `connect` and `disconnect` (admin). The admin check uses `parseProfileAccess`/`canAdminister` from `_shared/profile-access.ts` with `auth.getUser(token)`.
   - The token goes through `readSecret`, `writeSecret` and `deleteSecret` from `_shared/billing/vault.ts`, under the name `instagram_access_token`.
   - Writes to `instagram_feed` use the service role.
   - CORS like the other functions.
   - `feed` always answers 200 with `{posts}`, and it is `[]` on any error.
   - Never log the token.
-- [ ] T009 [P] [US1] Write `src/lib/instagramFeed.js`:
+- [X] T009 [P] [US1] Write `src/lib/instagramFeed.js`:
   - `fetchInstagramFeed()` calls `functions.invoke('instagram-feed', {body:{action:'feed'}})` and returns `posts` or `[]` (also when the function does not exist yet).
   - Plus `adminInstagramStatus()`, `adminConnectInstagram(token)` and `adminDisconnectInstagram()`.
   - Add `src/lib/instagramFeed.test.js` with a mocked client: error → `[]`, data → posts.
-- [ ] T010 [P] [US1] Write `src/pages/new-frontend/homeFill.js` with the function `fillInstagram(doc, posts)`:
+- [X] T010 [P] [US1] Write `src/pages/new-frontend/homeFill.js` with the function `fillInstagram(doc, posts)`:
   - Fill tiles 0..N-1. Each `img` gets `src = image_url` and `alt` «AGC Padel Academy on Instagram». Wrap each tile in, or turn it into, an `<a href=permalink target="_blank" rel="noopener">`.
   - Remove the tiles left over.
   - With 0 posts, remove all tiles.
   - DOM only, no `innerHTML` with data.
   - Add `src/pages/new-frontend/homeFill.test.js` with jsdom or a minimal DOM document (check what Vitest has available, `environment: 'node'`; if there is no DOM, test with a fake document object).
-- [ ] T011 [US1] In `src/pages/new-frontend/NewHomePage.jsx` `onLoad`: call `fetchInstagramFeed()` and then `fillInstagram(doc, posts)`, without blocking the rest of `onLoad`, and ignoring errors (with 0 posts the tiles are removed).
-- [ ] T012 [US1] Add the Instagram block to `src/components/admin/WebsitePanel.jsx`:
+- [X] T011 [US1] In `src/pages/new-frontend/NewHomePage.jsx` `onLoad`: call `fetchInstagramFeed()` and then `fillInstagram(doc, posts)`, without blocking the rest of `onLoad`, and ignoring errors (with 0 posts the tiles are removed).
+- [X] T012 [US1] Add the Instagram block to `src/components/admin/WebsitePanel.jsx`:
   - Status badge (connected as @user, not connected, needs reconnecting), expiry date and last update.
   - A password-type field «Paste the Instagram token» with a «Connect» button that calls `adminConnectInstagram`. Empty the field when it finishes, and never save it to state after sending.
   - A «Disconnect» button with a confirmation.
   - All text through `useTx`.
-- [ ] T013 [US1] Add the «Website» tab with `<WebsitePanel />` in `src/pages/new-frontend/NewAdminPage.jsx`. The old admin (`src/pages/AdminDashboardPage.jsx`) is not touched.
+- [X] T013 [US1] Add the «Website» tab with `<WebsitePanel />` in `src/pages/new-frontend/NewAdminPage.jsx`. The old admin (`src/pages/AdminDashboardPage.jsx`) is not touched.
 
 **Checkpoint**: lint, tests and Deno tests green. On the preview, without the function deployed, `/new` shows only the Instagram link (scenario 1).
 
@@ -78,17 +78,17 @@
 
 **Independent test**: quickstart scenarios 5–6.
 
-- [ ] T014 [P] [US2] Write `src/lib/siteReviews.js` according to [contracts/site-reviews.md](./contracts/site-reviews.md):
+- [X] T014 [P] [US2] Write `src/lib/siteReviews.js` according to [contracts/site-reviews.md](./contracts/site-reviews.md):
   - `validateReview({rating, body, displayName})`, which returns a list of message keys.
   - `listPublishedReviews`, `getMyReview` and `saveMyReview` (insert if there is no `existingId`, update otherwise; it never sends `status`).
-- [ ] T015 [P] [US2] Write `src/lib/siteReviews.test.js`: validation at the limits (0 and 6 stars, empty text, 501 characters, 61-character name); `saveMyReview` does not include `status`; `listPublishedReviews` returns `[]` on error.
-- [ ] T016 [US2] Write `src/pages/new-frontend/NewReviewSection.jsx` with `id="review"`:
+- [X] T015 [P] [US2] Write `src/lib/siteReviews.test.js`: validation at the limits (0 and 6 stars, empty text, 501 characters, 61-character name); `saveMyReview` does not include `status`; `listPublishedReviews` returns `[]` on error.
+- [X] T016 [US2] Write `src/pages/new-frontend/NewReviewSection.jsx` with `id="review"`:
   - Load `getMyReview(user.id)`.
   - Form: 5 clickable stars with `aria-label`, a textarea with a counter up to 500, and «Name to show», with the profile name as the suggested value.
   - Show the status of the person's own review. The form can only be edited while the review is `pending` or there is none.
   - On send, validate and save, and show the thank-you message.
   - All text through `useTx`, with `nf-*` styles.
-- [ ] T017 [US2] Mount `<NewReviewSection />` in `src/pages/new-frontend/NewProfilePage.jsx` after `KidsEnrolmentsSection`. If the URL has `#review`, scroll to it.
+- [X] T017 [US2] Mount `<NewReviewSection />` in `src/pages/new-frontend/NewProfilePage.jsx` after `KidsEnrolmentsSection`. If the URL has `#review`, scroll to it.
 
 **Checkpoint**: on the preview, with the migration applied, a review is saved as «Pending review». Without the migration, the section shows a friendly error and does not break the profile.
 
@@ -98,8 +98,8 @@
 
 **Independent test**: quickstart scenarios 7–8.
 
-- [ ] T018 [P] [US3] Add `listAllReviewsForAdmin()` (`rpc('site_reviews_admin_list')`) and `setReviewStatus(id, status)` to `src/lib/siteReviews.js`, with tests in `src/lib/siteReviews.test.js` (only the 4 allowed statuses are sent; an unknown status throws an error without calling the client).
-- [ ] T019 [US3] Add the «Reviews» block to `src/components/admin/WebsitePanel.jsx`:
+- [X] T018 [P] [US3] Add `listAllReviewsForAdmin()` (`rpc('site_reviews_admin_list')`) and `setReviewStatus(id, status)` to `src/lib/siteReviews.js`, with tests in `src/lib/siteReviews.test.js` (only the 4 allowed statuses are sent; an unknown status throws an error without calling the client).
+- [X] T019 [US3] Add the «Reviews» block to `src/components/admin/WebsitePanel.jsx`:
   - A list with pending ones first. Each row shows stars, text, name to show, author (name and email), date and status.
   - Buttons by status:
     - pending: Approve, Reject.
@@ -114,24 +114,24 @@
 
 **Independent test**: quickstart scenarios 4, 7, 8 and 9.
 
-- [ ] T020 [P] [US4] Add `fillReviews(doc, reviews, { writeHref, writeLabel })` to `src/pages/new-frontend/homeFill.js`:
+- [X] T020 [P] [US4] Add `fillReviews(doc, reviews, { writeHref, writeLabel })` to `src/pages/new-frontend/homeFill.js`:
   - It builds `.review` cards like the old ones (`.stars` with ★ according to `rating`, then `p` with `body` cut at 220 characters with «…», then `small` with `display_name`), always with `textContent`.
   - With 0 reviews it leaves `.reviews-grid` empty, so the CSS hides the section.
   - With 1 or more it adds a «Write a review» link (`target="_top"`) after the grid.
   - Add the tests to `homeFill.test.js`.
-- [ ] T021 [US4] In `src/pages/new-frontend/NewHomePage.jsx` `onLoad`:
+- [X] T021 [US4] In `src/pages/new-frontend/NewHomePage.jsx` `onLoad`:
   - Call `listPublishedReviews(3)` and then `fillReviews`.
   - `writeHref` is `/new/profile#review` with a session, or `/new/login` without one (`useAuth`).
   - The label is translated with `useTx`.
 
 ## Phase 7: Polish & cross-cutting
 
-- [ ] T022 [P] Check that nothing outside `/new` changes: `git diff --stat origin/main` touches only the new files, `src/pages/new-frontend/*`, `src/components/admin/WebsitePanel.jsx`, `src/lib/{siteReviews,instagramFeed}*`, `supabase/functions/instagram-feed/*`, the migration and its test, and the specs.
-- [ ] T023 [P] Search the repo for leftover example reviews (`Placeholder`, `Space for a`) in `public/prototypes/agc-v28.html` and `src/`. There must be none (FR-014).
-- [ ] T024 Gate: `npx eslint . --quiet --ignore-pattern ".claude/**"`, `npm test`, `cd supabase/functions; deno test -A instagram-feed`, and `vite build` with dummy variables.
+- [X] T022 [P] Check that nothing outside `/new` changes: `git diff --stat origin/main` touches only the new files, `src/pages/new-frontend/*`, `src/components/admin/WebsitePanel.jsx`, `src/lib/{siteReviews,instagramFeed}*`, `supabase/functions/instagram-feed/*`, the migration and its test, and the specs.
+- [X] T023 [P] Search the repo for leftover example reviews (`Placeholder`, `Space for a`) in `public/prototypes/agc-v28.html` and `src/`. There must be none (FR-014).
+- [X] T024 Gate: `npx eslint . --quiet --ignore-pattern ".claude/**"`, `npm test`, `cd supabase/functions; deno test -A instagram-feed`, and `vite build` with dummy variables.
 - [ ] T025 Commit per user story (US1, US2, US3, US4) on `sdd/016-home-instagram-reviews`.
 - [ ] T026 Push the branch and open a PR to `origin` (with the person's yes), with the Vercel preview link and the scenarios from quickstart.md.
-- [ ] T027 Update `specs/features/016-home-instagram-reviews/quickstart.md` if anything changed during implementation.
+- [X] T027 Update `specs/features/016-home-instagram-reviews/quickstart.md` if anything changed during implementation.
 
 ## Phase 8: Production (each step with the person's explicit yes; not part of implement)
 

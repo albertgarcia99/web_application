@@ -11,6 +11,7 @@ import MembershipManagementPanel from '@/components/admin/MembershipManagementPa
 import GroupManagementPanel from '@/components/admin/GroupManagementPanel';
 import MembershipCollectionsPanel from '@/components/admin/MembershipCollectionsPanel';
 import KidsAdminPanel from '@/components/admin/KidsAdminPanel';
+import WebsitePanel from '@/components/admin/WebsitePanel';
 import NewMasthead from './NewMasthead';
 
 // Same tabs and panels as src/pages/AdminDashboardPage.jsx, in the new layout.
@@ -44,6 +45,7 @@ const NewAdminPage = () => {
             <TabsTrigger value="kids">{tx('Kids')}</TabsTrigger>
             <TabsTrigger value="collections">{tx('Collections')}</TabsTrigger>
             <TabsTrigger value="integrations">{tx('Bexio integration')}</TabsTrigger>
+            <TabsTrigger value="website">{tx('Website')}</TabsTrigger>
             {coachAssignmentReady && <TabsTrigger value="coach-assignment">{tx('Coach assignment')}</TabsTrigger>}
           </TabsList>
           <TabsContent value="clients"><ClientManagementPanel /></TabsContent>
@@ -53,6 +55,7 @@ const NewAdminPage = () => {
           <TabsContent value="kids"><KidsAdminPanel /></TabsContent>
           <TabsContent value="collections"><MembershipCollectionsPanel /></TabsContent>
           <TabsContent value="integrations"><IntegrationsPanel /></TabsContent>
+          <TabsContent value="website"><WebsitePanel /></TabsContent>
           {coachAssignmentReady && <TabsContent value="coach-assignment"><CoachAssignmentPanel /></TabsContent>}
         </Tabs>
       </section>
