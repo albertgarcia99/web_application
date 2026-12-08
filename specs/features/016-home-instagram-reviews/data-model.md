@@ -1,6 +1,6 @@
 # Data model: 016
 
-Migration: `supabase/migrations/0033_f016_site_reviews_instagram.sql` (confirm the number before implementing; see plan).
+Migration: `supabase/migrations/0034_f016_site_reviews_instagram.sql` (number checked on 2026-12-08; re-check with `supabase migration list` before applying).
 
 ## Table `public.site_reviews`
 
@@ -53,12 +53,12 @@ stateDiagram-v2
   rejected --> published: admin changes their mind
 ```
 
-## View `public.public_site_reviews`
+## RPC `public.list_public_site_reviews(p_limit int default 3)`
 
-`SELECT id, rating, body, display_name, coalesce(decided_at, created_at) AS published_at FROM site_reviews WHERE status = 'published'`.
-- Owner: `postgres`.
-- `REVOKE ALL` first, then `GRANT SELECT` to `anon, authenticated`.
-- No `author_id`.
+A `SECURITY DEFINER` function (same pattern as `list_public_kids_groups` in 0029) instead of a view, so the table keeps no `anon` grant and the Supabase advisor does not flag a definer view.
+- Returns `id, rating, body, display_name, published_at = coalesce(decided_at, created_at)` for `status = 'published'`, newest first, limit clamped to 1–12.
+- `EXECUTE` for `anon, authenticated`.
+- No `author_id` and no email.
 
 ## RPC `public.site_reviews_admin_list()`
 

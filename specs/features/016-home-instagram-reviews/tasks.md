@@ -10,20 +10,20 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Check the next free migration number: `ls supabase/migrations` on `origin/main`, and the open branches (`git ls-tree` of `origin/sdd/*`, including 015 holiday discount). Rename `0033` in plan.md, data-model.md and quickstart.md if the number is taken, in `specs/features/016-home-instagram-reviews/`.
-- [ ] T002 Bring in the prototype with the empty slots from PR #17: if `sdd/new-frontend-translations` is not merged yet, copy `public/prototypes/agc-v28.html` from that branch (`git checkout origin/sdd/new-frontend-translations -- public/prototypes/agc-v28.html`) and say so in the commit. Check that the tiles `#instagram .genz-ig-tile[data-ig=0..3]` exist with `data-slot="instagram-N"`, and that `#reviews .reviews-grid` exists, empty, with the CSS `#reviews:has(.reviews-grid:empty){display:none}`.
+- [X] T001 Check the next free migration number: `ls supabase/migrations` on `origin/main`, and the open branches (`git ls-tree` of `origin/sdd/*`, including 015 holiday discount). Rename `0033` in plan.md, data-model.md and quickstart.md if the number is taken, in `specs/features/016-home-instagram-reviews/`.
+- [X] T002 Bring in the prototype with the empty slots from PR #17: if `sdd/new-frontend-translations` is not merged yet, copy `public/prototypes/agc-v28.html` from that branch (`git checkout origin/sdd/new-frontend-translations -- public/prototypes/agc-v28.html`) and say so in the commit. Check that the tiles `#instagram .genz-ig-tile[data-ig=0..3]` exist with `data-slot="instagram-N"`, and that `#reviews .reviews-grid` exists, empty, with the CSS `#reviews:has(.reviews-grid:empty){display:none}`.
 
 ## Phase 2: Foundational (blocks all stories)
 
-- [ ] T003 Write the migration `supabase/migrations/0033_f016_site_reviews_instagram.sql` according to [data-model.md](./data-model.md):
+- [ ] T003 Write the migration `supabase/migrations/0034_f016_site_reviews_instagram.sql` according to [data-model.md](./data-model.md):
   - The table `site_reviews`, with its CHECKs and `UNIQUE(author_id)`.
   - Its RLS: own select, insert and update while `pending`, plus admin select and update.
   - The triggers `site_reviews_before_insert` and `site_reviews_before_update`.
-  - The view `public_site_reviews` (REVOKE ALL, then GRANT SELECT to anon and authenticated).
+  - The function `list_public_site_reviews(p_limit)` (SECURITY DEFINER, EXECUTE for anon and authenticated) instead of a view.
   - The RPC `site_reviews_admin_list()` (SECURITY DEFINER, `is_admin()` check, REVOKE from PUBLIC and anon, GRANT to authenticated).
   - The singleton table `instagram_feed`, with RLS (admin select only) and the `id = 1` row inserted with `not_connected`.
   - Use `CREATE … IF NOT EXISTS` and `DROP POLICY IF EXISTS` as in 0003.
-- [ ] T004 [P] Write the SQL assertions in `tests/sql/0033_f016_site_reviews_instagram.test.sql`, covering points 1–6 of the RLS checklist in plan.md. Copy the style of `tests/sql/0032_f118_kids_write_privileges.test.sql`: BEGIN … ROLLBACK, impersonating anon, authenticated and admin with `set local role` and `request.jwt.claims`.
+- [ ] T004 [P] Write the SQL assertions in `tests/sql/0034_f016_site_reviews_instagram.test.sql`, covering points 1–6 of the RLS checklist in plan.md. Copy the style of `tests/sql/0032_f118_kids_write_privileges.test.sql`: BEGIN … ROLLBACK, impersonating anon, authenticated and admin with `set local role` and `request.jwt.claims`.
 - [ ] T005 [P] Add the new UI texts (English key, plus ES/DE/FR/IT) to `src/pages/new-frontend/uiStrings.js`:
   - Section «Your review»: «Stars», «Your review», «Name to show», «Send», «Save changes».
   - The 4 validation messages from `contracts/site-reviews.md` and the thank-you message.
@@ -135,7 +135,7 @@
 
 ## Phase 8: Production (each step with the person's explicit yes; not part of implement)
 
-- [ ] T031 Apply the migration with the CLI: `supabase migration list` first, then apply only this one and run `tests/sql/0033_…test.sql`. Before that, explain in Spanish what changes, whether it can be undone, and what happens if it fails.
+- [ ] T031 Apply the migration with the CLI: `supabase migration list` first, then apply only this one and run `tests/sql/0034_…test.sql`. Before that, explain in Spanish what changes, whether it can be undone, and what happens if it fails.
 - [ ] T032 Deploy `instagram-feed` (Deno tests first), after explaining that no emails or charges go out.
 - [ ] T033 Guide the person to generate the Instagram token in their browser (Meta, signed in as the account owner) and paste it in Admin → «Website». Claude does not see it.
 

@@ -14,11 +14,11 @@ npm test
 cd supabase/functions; deno test -A instagram-feed
 ```
 
-The SQL assertions in `tests/sql/0033_f016_site_reviews_instagram.test.sql` are run after applying the migration (with explicit permission).
+The SQL assertions in `tests/sql/0034_f016_site_reviews_instagram.test.sql` are run after applying the migration (with explicit permission).
 
 ## Prerequisites in production (each one with the person's explicit permission)
 
-1. Migration `0033_f016_site_reviews_instagram.sql` applied.
+1. Migration `0034_f016_site_reviews_instagram.sql` applied.
 2. Function `instagram-feed` deployed.
 3. In `/new/admin`, «Website» tab: the person pastes the Instagram token they generated in their browser, logged in to Meta.
 

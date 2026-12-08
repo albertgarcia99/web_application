@@ -38,7 +38,7 @@
 
 ## R-04 Public reviews without personal data
 
-- **Decision**: the view `public_site_reviews` (owner `postgres`, same pattern as `booking_slots`, migrations 0006/0009). It has `id, rating, body, display_name, published_at` and only rows with `status='published'`, with `GRANT SELECT` to `anon, authenticated`. The base table has no public policy.
+- **Decision** (changed during implementation): the SECURITY DEFINER function `list_public_site_reviews(p_limit)`, same pattern as `list_public_kids_groups` (0029). It returns `id, rating, body, display_name, published_at` and only rows with `status='published'`, with `EXECUTE` for `anon, authenticated`. The base table has no public grant or policy, and the Supabase advisor does not flag a definer view.
 - **Alternatives considered**: an RLS policy plus column grants on the table. It is fragile because `authenticated` also needs `author_id` for their own review. Rejected.
 
 ## R-05 Status rules

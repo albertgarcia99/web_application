@@ -16,7 +16,7 @@ The home page of the new web (`/new`) is the static prototype `public/prototypes
    - If there is no data, the tiles are removed and only the central link stays.
 2. **Reviews** («Words that matter», `#reviews .reviews-grid`):
    - A new table `site_reviews`, with RLS and triggers that force «pending» on every write by the author.
-   - The public reads reviews through the view `public_site_reviews` (published only, no author data).
+   - The public reads reviews through the function `list_public_site_reviews` (published only, no author data).
    - Authors write and edit their own review in `/new/profile`.
    - Admins moderate in a new «Website» tab of `/new/admin`.
    - With 0 published reviews the section stays hidden: the CSS `#reviews:has(.reviews-grid:empty)` is already in place (PR #17).
@@ -33,14 +33,14 @@ The home page of the new web (`/new`) is the static prototype `public/prototypes
 - No new npm packages.
 
 **Storage**:
-- Postgres: new migration `0033_f016_site_reviews_instagram.sql`.
-  > TODO: confirm the number before implementing. The feature 015 branch (holiday discount) also uses numbers around 0032/0033.
+- Postgres: new migration `0034_f016_site_reviews_instagram.sql`.
+  > Number checked on 2026-12-08: main ends at 0032, and feature 015 (holiday discount) will take 0033 when it renumbers its 0032. Re-check with `supabase migration list` before applying.
 - Supabase Vault for the token.
 
 **Testing**:
 - Vitest for `src/lib/siteReviews.js`, `src/lib/instagramFeed.js` and `homeFill.js`, with a mocked client.
 - Deno test for `supabase/functions/instagram-feed`, with a mocked `fetch`.
-- SQL assertions in `tests/sql/0033_f016_site_reviews_instagram.test.sql`.
+- SQL assertions in `tests/sql/0034_f016_site_reviews_instagram.test.sql`.
 
 **Target Platform**: browser (Vercel) and Supabase Edge Functions.
 
@@ -72,7 +72,7 @@ The home page of the new web (`/new`) is the static prototype `public/prototypes
 
 **RLS and Edge Function contract verification checklist (required)**:
 
-1. `anon` cannot `select` from `site_reviews`. It can select from `public_site_reviews`, and only rows with `status='published'` appear.
+1. `anon` cannot `select` from `site_reviews`. It can call `list_public_site_reviews`, and only rows with `status='published'` appear.
 2. An `authenticated` user who is not the author does not see other people's reviews in `site_reviews`.
 3. The author can `insert` only with `author_id = auth.uid()`. The trigger leaves `status='pending'` even if `published` is sent.
 4. The author can `update` only while the review is `pending`, and the status stays `pending`.
@@ -103,12 +103,12 @@ specs/features/016-home-instagram-reviews/
 
 ```text
 supabase/
-├── migrations/0033_f016_site_reviews_instagram.sql   # site_reviews, triggers, RLS, view, admin RPC, instagram_feed
+├── migrations/0034_f016_site_reviews_instagram.sql   # site_reviews, triggers, RLS, view, admin RPC, instagram_feed
 └── functions/instagram-feed/
     ├── index.ts        # feed (public) · connect / status / disconnect (admin)
     ├── instagram.ts    # pure helpers: map the response to 4 posts, decide when to refresh
     └── index.test.ts
-tests/sql/0033_f016_site_reviews_instagram.test.sql
+tests/sql/0034_f016_site_reviews_instagram.test.sql
 
 src/
 ├── lib/

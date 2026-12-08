@@ -4,7 +4,7 @@ These functions use the Supabase client in the browser, governed by the RLS in [
 
 | Function | Who | What it does | Result |
 |---|---|---|---|
-| `listPublishedReviews(limit = 3)` | anyone | `from('public_site_reviews').select('id, rating, body, display_name, published_at').order('published_at', desc).limit(limit)` | `[{id, rating, body, display_name, published_at}]` (on error: `[]`) |
+| `listPublishedReviews(limit = 3)` | anyone | `rpc('list_public_site_reviews', { p_limit: limit })` | `[{id, rating, body, display_name, published_at}]` (on error: `[]`) |
 | `getMyReview(userId)` | signed-in user | `from('site_reviews').select('id, rating, body, display_name, status, updated_at').eq('author_id', userId).maybeSingle()` | review or `null` |
 | `saveMyReview(userId, {rating, body, displayName}, existingId?)` | signed-in user | Validates on the client (1–5 stars, 1–500 characters of text, 1–60 for the name), then inserts or updates. The server always leaves the review `pending`. | the saved review |
 | `listAllReviewsForAdmin()` | admin | `rpc('site_reviews_admin_list')` | reviews plus `author_email` and `author_name` |
