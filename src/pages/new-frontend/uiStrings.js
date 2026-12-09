@@ -514,4 +514,26 @@ export const UI_STRINGS = {
   'Group of 2': ['Grupo de 2', 'Gruppe zu 2', 'Groupe de 2', 'Gruppo da 2'],
   'Group of 3-4': ['Grupo de 3-4', 'Gruppe zu 3-4', 'Groupe de 3-4', 'Gruppo da 3-4'],
   '1 Private Session': ['1 sesión privada', '1 Privatlektion', '1 séance privée', '1 sessione privata'],
+
+  // Camp texts written in Admin (Weihnachts - Padel camp, 2026-12-09).
+  // Keyed by the exact English text in the database: if the text is edited in
+  // Admin, add the new text here or it shows as typed.
+  'Mo–Mi, 09:00–12:00 padel camp. 12:00–13:00 optional lunch or supervised waiting time.': [
+    'Lu–Mi, 09:00–12:00 campus de pádel. 12:00–13:00 comida opcional o espera vigilada.',
+    'Mo–Mi, 09:00–12:00 Padel-Camp. 12:00–13:00 optionales Mittagessen oder betreute Wartezeit.',
+    'Lu–Me, 09:00–12:00 camp de padel. 12:00–13:00 repas facultatif ou attente surveillée.',
+    'Lu–Me, 09:00–12:00 camp di padel. 12:00–13:00 pranzo facoltativo o attesa sorvegliata.',
+  ],
+  'Suitable for beginners and experienced junior players. Groups are organised according to age and playing level whenever possible.': [
+    'Para principiantes y jugadores junior con experiencia. Siempre que sea posible, los grupos se organizan por edad y nivel de juego.',
+    'Für Anfänger und erfahrene Junioren geeignet. Die Gruppen werden wenn möglich nach Alter und Spielniveau eingeteilt.',
+    'Pour les débutants et les jeunes joueurs expérimentés. Dans la mesure du possible, les groupes sont formés selon l’âge et le niveau de jeu.',
+    'Adatto a principianti e giovani giocatori esperti. Quando possibile, i gruppi sono organizzati per età e livello di gioco.',
+  ],
+  'A week full of padel, games and team spirit. Players work on technique, ball control, movement and game situations through structured training, challenges and match play.': [
+    'Una semana llena de pádel, juegos y espíritu de equipo. Los jugadores trabajan la técnica, el control de la bola, el movimiento y las situaciones de juego con entrenamientos estructurados, retos y partidos.',
+    'Eine Woche voller Padel, Spiele und Teamgeist. Die Kinder arbeiten an Technik, Ballkontrolle, Bewegung und Spielsituationen – mit strukturiertem Training, Challenges und Matchspiel.',
+    'Une semaine pleine de padel, de jeux et d’esprit d’équipe. Les joueurs travaillent la technique, le contrôle de balle, les déplacements et les situations de jeu grâce à des entraînements structurés, des défis et des matchs.',
+    'Una settimana piena di padel, giochi e spirito di squadra. I giocatori lavorano su tecnica, controllo della palla, movimento e situazioni di gioco con allenamenti strutturati, sfide e partite.',
+  ],
 };
