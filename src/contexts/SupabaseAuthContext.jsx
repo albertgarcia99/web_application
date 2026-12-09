@@ -52,7 +52,7 @@ export const AuthProvider = ({ children }) => {
         if (event === 'PASSWORD_RECOVERY') {
           const path = window.location.pathname;
           if (path !== MAIN_RESET_PATH && path !== NEW_RESET_PATH) {
-            window.location.replace(path.startsWith('/new') ? NEW_RESET_PATH : MAIN_RESET_PATH);
+            window.location.replace(NEW_RESET_PATH);
             return true;
           }
         }
