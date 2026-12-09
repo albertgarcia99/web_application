@@ -175,6 +175,12 @@ export const HOME_STRINGS = {
     'Un jeune joueur prépare un coup droit à AGC Padel Academy',
     'Un giovane giocatore prepara un dritto ad AGC Padel Academy',
   ],
+  'Kids training at AGC Padel Academy': [
+    'Niños entrenando en AGC Padel Academy',
+    'Kinder beim Training in der AGC Padel Academy',
+    'Des enfants à l’entraînement à AGC Padel Academy',
+    'Bambini in allenamento ad AGC Padel Academy',
+  ],
   'Adult coaching at AGC Padel Academy': [
     'Entrenamiento de adultos en AGC Padel Academy',
     'Erwachsenentraining bei AGC Padel Academy',
