@@ -103,7 +103,7 @@ const NewLoginPage = () => {
   return (
     <>
       <Helmet>
-        <title>AGC Padel Academy — Login</title>
+        <title>{tx('AGC Padel Academy — Login')}</title>
       </Helmet>
       <NewMasthead title={tx('Login')} lead={tx('Sign in or register to continue a booking or a camp registration.')} />
       <section className="nf-page">

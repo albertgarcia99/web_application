@@ -25,7 +25,7 @@ const NewAuthCallbackPage = () => {
   return (
     <>
       <Helmet>
-        <title>AGC Padel Academy — Confirming</title>
+        <title>{tx('AGC Padel Academy — Confirming')}</title>
       </Helmet>
       <NewMasthead title={error ? tx('Confirmation link issue') : tx('Email confirmed')} lead={error || tx('Redirecting you to the home page…')} />
       <section className="nf-page">

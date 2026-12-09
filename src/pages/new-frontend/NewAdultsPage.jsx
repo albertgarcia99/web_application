@@ -112,9 +112,9 @@ const NewAdultsPage = () => {
     <div className="nf-grid nf-grid-3">
       {items.map((lesson) => (
         <article key={lesson.id} className="nf-card">
-          <h3>{lesson.name}</h3>
+          <h3>{tx(lesson.name)}</h3>
           <div className="nf-price">{lesson.price_amount} CHF</div>
-          <p>{lesson.description}</p>
+          <p>{tx(lesson.description)}</p>
           <p>{tx('Cancellation: 48 h')}</p>
           <button type="button" className="nf-pill border-0" onClick={() => openBooking(lesson)}>{action}</button>
         </article>
@@ -125,7 +125,7 @@ const NewAdultsPage = () => {
   return (
     <>
       <Helmet>
-        <title>AGC Padel Academy — Adult Training</title>
+        <title>{tx('AGC Padel Academy — Adult Training')}</title>
       </Helmet>
       <NewMasthead title={t.adults.title} lead={t.adults.lead} />
       <div className="nf-page">
@@ -154,7 +154,7 @@ const NewAdultsPage = () => {
       </div>
 
       <NewDialog open={Boolean(selected) && Boolean(profile)} title={tx('Confirm booking')} onClose={() => !booking && setSelected(null)}>
-        <p>{selected?.name}</p>
+        <p>{selected?.name ? tx(selected.name) : null}</p>
         {profile && (
           <div className="nf-note">
             <p>{profile.full_name}</p>

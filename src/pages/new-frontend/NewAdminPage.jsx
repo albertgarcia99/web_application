@@ -33,7 +33,7 @@ const NewAdminPage = () => {
   return (
     <>
       <Helmet>
-        <title>Admin Dashboard - Management</title>
+        <title>{tx('Admin Dashboard - Management')}</title>
       </Helmet>
       <NewMasthead title={tx('Admin')} lead={tx('Clients, memberships, groups, camps, kids, collections, coach assignment and the Bexio accounting integration.')} />
       <section className="nf-page nf-skin">

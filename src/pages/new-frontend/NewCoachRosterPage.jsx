@@ -51,7 +51,7 @@ const NewCoachRosterPage = () => {
   return (
     <>
       <Helmet>
-        <title>Session roster - AGC Padel Academy</title>
+        <title>{tx('Session roster - AGC Padel Academy')}</title>
       </Helmet>
       <NewMasthead title={tx('Session roster')} lead={tx('Participants for sessions assigned to you. Financial details are not shown here.')} />
       <section className="nf-page">

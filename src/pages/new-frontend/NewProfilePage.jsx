@@ -65,7 +65,7 @@ const NewProfilePage = () => {
   return (
     <>
       <Helmet>
-        <title>My Profile - AGC Padel Academy</title>
+        <title>{tx('My Profile - AGC Padel Academy')}</title>
       </Helmet>
       <NewMasthead title={tx('Profile')} lead={tx('Manage your personal information and billing details.')} />
       <section className="nf-page">
