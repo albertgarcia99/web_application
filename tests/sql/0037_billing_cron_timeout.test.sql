@@ -1,4 +1,4 @@
--- Assertions for 0036_billing_cron_timeout.
+-- Assertions for 0037_billing_cron_timeout.
 -- Run after the migration is applied. Every SELECT must return true.
 
 SELECT count(*) = 1 AS one_collection_job

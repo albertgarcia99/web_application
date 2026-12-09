@@ -1,4 +1,4 @@
--- 0036: the hourly membership billing run and the 6-hourly Bexio payment check
+-- 0037: the hourly membership billing run and the 6-hourly Bexio payment check
 -- wait up to 60 seconds for the Edge Function, as 0004 and 0025 intended.
 --
 -- Production had both jobs without timeout_milliseconds (pg_net default 5 s),
