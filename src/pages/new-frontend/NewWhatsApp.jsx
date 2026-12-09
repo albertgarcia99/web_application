@@ -1,5 +1,7 @@
 // Opens a WhatsApp chat with the academy phone (+41 76 611 40 61):
 // the app on phones, WhatsApp Web or the desktop app on computers.
+import { useTx } from './newLanguage';
+
 const WHATSAPP_URL = 'https://wa.me/41766114061';
 const WHATSAPP_LABEL = 'Contact with us using WhatsApp';
 
@@ -13,9 +15,11 @@ const WhatsAppMark = () => (
 );
 
 const WhatsAppBubble = () => {
+  const tx = useTx();
+  const label = tx(WHATSAPP_LABEL);
   const inner = (
     <>
-      <span className="nf-whatsapp-note" aria-hidden="true">{WHATSAPP_LABEL}</span>
+      <span className="nf-whatsapp-note" aria-hidden="true">{label}</span>
       <span className="nf-whatsapp-mark">
         <WhatsAppMark />
       </span>
@@ -24,14 +28,14 @@ const WhatsAppBubble = () => {
 
   if (!WHATSAPP_URL) {
     return (
-      <button type="button" className="nf-whatsapp" aria-label={WHATSAPP_LABEL}>
+      <button type="button" className="nf-whatsapp" aria-label={label}>
         {inner}
       </button>
     );
   }
 
   return (
-    <a className="nf-whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label={WHATSAPP_LABEL}>
+    <a className="nf-whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label={label}>
       {inner}
     </a>
   );

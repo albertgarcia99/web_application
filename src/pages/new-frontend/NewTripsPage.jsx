@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import NewMasthead from './NewMasthead';
-import { useNewLanguage } from './newLanguage';
+import { useNewLanguage, useTx } from './newLanguage';
 
 const PHOTOS = [
   { src: '/images/trips/la-rapita-group.jpg', alt: 'The group at La Ràpita' },
@@ -11,10 +11,11 @@ const PHOTOS = [
 
 const NewTripsPage = () => {
   const { t } = useNewLanguage();
+  const tx = useTx();
   return (
     <>
       <Helmet>
-        <title>AGC Padel Academy — Trips</title>
+        <title>{tx('AGC Padel Academy — Trips')}</title>
       </Helmet>
       <NewMasthead title={t.trips.title} lead={t.trips.lead} />
       <section className="nf-page">

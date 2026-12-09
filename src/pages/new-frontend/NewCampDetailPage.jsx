@@ -239,7 +239,7 @@ const NewCampDetailPage = () => {
               <label className="nf-check">
                 <input type="checkbox" checked={memberClaimed} onChange={(event) => setMemberClaimed(event.target.checked)} />
                 <span>
-                  I have an active academy membership ({formatCampPrice(camp.member_price_amount, camp.currency)} instead of {formatCampPrice(camp.price_amount, camp.currency)}).
+                  {tx('I have an active academy membership ({member} instead of {full}).', { member: formatCampPrice(camp.member_price_amount, camp.currency), full: formatCampPrice(camp.price_amount, camp.currency) })}
                 </span>
               </label>
             )}

@@ -37,7 +37,7 @@ const NewContactPage = () => {
   return (
     <>
       <Helmet>
-        <title>AGC Padel Academy — Contact</title>
+        <title>{tx('AGC Padel Academy — Contact')}</title>
       </Helmet>
       <NewMasthead
         title={t.contact.title}
@@ -46,15 +46,15 @@ const NewContactPage = () => {
       <section className="nf-page">
         <div className="nf-grid nf-grid-2">
           <form className="nf-card nf-form" onSubmit={onSubmit}>
-            <label htmlFor="nf-name">Name</label>
+            <label htmlFor="nf-name">{tx('Name')}</label>
             <input id="nf-name" name="name" autoComplete="name" required value={formData.name} onChange={onChange} />
-            <label htmlFor="nf-email">Email</label>
+            <label htmlFor="nf-email">{tx('Email')}</label>
             <input id="nf-email" name="email" type="email" autoComplete="email" required value={formData.email} onChange={onChange} />
-            <label htmlFor="nf-phone">Phone</label>
+            <label htmlFor="nf-phone">{tx('Phone')}</label>
             <input id="nf-phone" name="phone" type="tel" autoComplete="tel" required value={formData.phone} onChange={onChange} />
-            <label htmlFor="nf-subject">Subject</label>
+            <label htmlFor="nf-subject">{tx('Subject')}</label>
             <input id="nf-subject" name="subject" required value={formData.subject} onChange={onChange} />
-            <label htmlFor="nf-message">Message</label>
+            <label htmlFor="nf-message">{tx('Message')}</label>
             <textarea id="nf-message" name="message" required value={formData.message} onChange={onChange} />
             <button type="submit" className="nf-pill border-0" disabled={sending}>{sending ? tx('Sending…') : tx('Send message')}</button>
           </form>

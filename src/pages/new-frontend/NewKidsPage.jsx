@@ -87,7 +87,7 @@ const NewKidsPage = () => {
   return (
     <>
       <Helmet>
-        <title>AGC Padel Academy — Kids Academy</title>
+        <title>{tx('AGC Padel Academy — Kids Academy')}</title>
       </Helmet>
       <NewMasthead title={t.kids.title} lead={t.kids.lead} />
       <div className="nf-page">

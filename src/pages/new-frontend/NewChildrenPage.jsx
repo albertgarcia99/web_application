@@ -77,7 +77,7 @@ const NewChildrenPage = () => {
   return (
     <>
       <Helmet>
-        <title>My Children - AGC Padel Academy</title>
+        <title>{tx('My Children - AGC Padel Academy')}</title>
       </Helmet>
       <NewMasthead title={tx('My Children')} lead={tx('Save a child before registering them for a camp.')} />
       <section className="nf-page nf-skin">

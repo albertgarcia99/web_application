@@ -47,7 +47,7 @@ const NewResetPasswordPage = () => {
   return (
     <>
       <Helmet>
-        <title>AGC Padel Academy — Reset password</title>
+        <title>{tx('AGC Padel Academy — Reset password')}</title>
       </Helmet>
       <NewMasthead title={tx('Reset password')} lead={done ? tx('Your password has been updated.') : tx('Choose a new password for your account.')} />
       <section className="nf-page">

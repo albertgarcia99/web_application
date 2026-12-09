@@ -1,10 +1,11 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { TOURNAMENTS_ENABLED } from '@/lib/featureFlags';
 import { fetchInstagramFeed } from '@/lib/instagramFeed';
 import { listPublishedReviews } from '@/lib/siteReviews';
 import { fillInstagram, fillReviews } from './homeFill';
+import { translateHome, watchHome } from './homeTranslate';
 import { COACH } from './newContent';
 import { useNewLanguage, useTx } from './newLanguage';
 
@@ -40,6 +41,10 @@ const HomeAbout = () => {
 const NewHomePage = () => {
   const frameRef = useRef(null);
   const tx = useTx();
+  const { code } = useNewLanguage();
+  // The iframe loads once; read the language at load time from a ref.
+  const codeRef = useRef(code);
+  codeRef.current = code;
   const navigate = useNavigate();
   const { user } = useAuth();
   // The iframe loads once; read the session at click time, not at load time.
@@ -80,6 +85,10 @@ const NewHomePage = () => {
         }
       }
     }
+
+    // The design is written in English: show it in the chosen language.
+    translateHome(doc, codeRef.current);
+    watchHome(doc);
 
     // Real Instagram posts around the link; with none, only the link stays.
     fetchInstagramFeed()
@@ -124,11 +133,16 @@ const NewHomePage = () => {
     }
   };
 
+  useEffect(() => {
+    const doc = frameRef.current?.contentDocument;
+    if (doc?.readyState === 'complete') translateHome(doc, code);
+  }, [code]);
+
   return (
     <>
       <iframe
         ref={frameRef}
-        title="AGC Padel Academy new homepage"
+        title={tx('AGC Padel Academy new homepage')}
         src="/prototypes/agc-v28.html?embed=1"
         onLoad={onLoad}
         className="nf-home-frame w-full border-0 bg-[#c2cea5] block"

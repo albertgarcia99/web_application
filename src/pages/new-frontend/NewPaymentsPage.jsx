@@ -141,7 +141,7 @@ const NewPaymentsPage = () => {
   return (
     <>
       <Helmet>
-        <title>My Payments | AGC Padel Academy</title>
+        <title>{tx('My Payments | AGC Padel Academy')}</title>
       </Helmet>
       <NewMasthead title={tx('My Payments')} lead={tx('Invoices for lessons and camp registrations. Pay with the QR slip.')} />
       <section className="nf-page nf-skin">
@@ -191,7 +191,7 @@ const NewPaymentsPage = () => {
         <p>
           {campToCancel
             ? campPaymentTitle(campToCancel)
-            : bookingToCancel?.lesson_name}
+            : tx(bookingToCancel?.lesson_name || '')}
         </p>
         <p>{tx('This cancels the unpaid invoice. Paid invoices cannot be cancelled here.')}</p>
         <div className="nf-row">
@@ -212,7 +212,7 @@ const LessonCard = ({ booking, invoiceLoadingId, cancelLoadingId, onInvoice, onC
   const canViewInvoice = Boolean(booking.receipt_url || doc || state === 'pending');
   return (
     <article className="nf-card">
-      <h3>{booking.lesson_name}</h3>
+      <h3>{tx(booking.lesson_name || '')}</h3>
       <p>{paymentCardDate(booking)} · {booking.price}{doc?.document_nr ? ` · ${doc.document_nr}` : ''}</p>
       <span className={`nf-badge is-${state}`}>{tx(badgeLabel[state] || state)}</span>
       <div className="nf-row">

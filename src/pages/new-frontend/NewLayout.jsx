@@ -15,7 +15,7 @@ import LanguageFlag from './LanguageFlag';
 import NewLogo from './NewLogo';
 import WhatsAppBubble from './NewWhatsApp';
 import { LANGUAGES, metaFor } from './newContent';
-import { NewLanguageProvider, useNewLanguage } from './newLanguage';
+import { NewLanguageProvider, useNewLanguage, useTx } from './newLanguage';
 import './new-shell.css';
 
 const NAV = [
@@ -131,6 +131,7 @@ const NewLayoutShell = () => {
   const { pathname } = useLocation();
   const { user, loading } = useAuth();
   const { code, setCode, t } = useNewLanguage();
+  const tx = useTx();
   const isHome = pathname === '/new';
   const language = LANGUAGES.find((lang) => lang.code === code) || LANGUAGES[0];
   const meta = metaFor(code);
@@ -195,7 +196,7 @@ const NewLayoutShell = () => {
               <button
                 type="button"
                 className="nf-icon-btn"
-                aria-label="Open profile menu"
+                aria-label={tx('Open profile menu')}
                 aria-expanded={accountOpen}
                 onClick={() => setAccountOpen((current) => !current)}
               >
@@ -210,7 +211,7 @@ const NewLayoutShell = () => {
           ) : (
             <Link to="/new/login" className="nf-cta">{t.nav.login}</Link>
           )}
-          <button type="button" className="nf-icon-btn nf-hamb" aria-label="Open menu" onClick={() => setOpen((v) => !v)}>
+          <button type="button" className="nf-icon-btn nf-hamb" aria-label={tx('Open menu')} onClick={() => setOpen((v) => !v)}>
             <Menu className="h-4 w-4" />
           </button>
         </div>

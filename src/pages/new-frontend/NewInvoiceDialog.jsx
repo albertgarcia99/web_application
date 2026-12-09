@@ -70,7 +70,7 @@ const NewInvoiceDialog = ({ open, onClose, bookingId = null, campRegistrationId 
       <p className="nf-lead">{tx('Scroll the invoice to the QR page to pay by bank transfer.')}</p>
       {loading && <p>{tx('Loading the invoice…')}</p>}
       {error && <p className="nf-error">{error}</p>}
-      {previewUrl && <iframe title="Invoice preview" src={previewUrl} className="nf-invoice-frame" />}
+      {previewUrl && <iframe title={tx('Invoice preview')} src={previewUrl} className="nf-invoice-frame" />}
       <div className="nf-row">
         <button type="button" className="nf-pill is-quiet" onClick={onClose}>{tx('Close')}</button>
         <button type="button" className="nf-pill border-0" onClick={download} disabled={!previewUrl}>{tx('Download')}</button>
