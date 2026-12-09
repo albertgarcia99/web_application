@@ -143,11 +143,11 @@ const NewKidsPage = () => {
                   {camp.camp_type && <p className="nf-kicker">{camp.camp_type}</p>}
                   <h3>{camp.name}</h3>
                   <p className="nf-camp-meta">{camp.start_date} → {camp.end_date}</p>
-                  {camp.schedule_text && <p className="nf-camp-meta">{camp.schedule_text}</p>}
+                  {camp.schedule_text && <p className="nf-camp-meta">{tx(camp.schedule_text)}</p>}
                   {(camp.min_age != null || camp.max_age != null) && (
                     <p className="nf-camp-meta">{tx('Ages')} {camp.min_age ?? '—'}–{camp.max_age ?? '—'}</p>
                   )}
-                  {camp.eligibility_text && <p className="nf-camp-meta">{camp.eligibility_text}</p>}
+                  {camp.eligibility_text && <p className="nf-camp-meta">{tx(camp.eligibility_text)}</p>}
                   <p className={`nf-camp-status is-${status}`}>{statusCopy(camp, status, tx)}</p>
                   {action.disabled ? (
                     <button type="button" className="nf-pill" disabled>{action.label}</button>

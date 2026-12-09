@@ -205,10 +205,10 @@ const NewCampDetailPage = () => {
       <NewMasthead title={camp.name} lead={`${camp.start_date} → ${camp.end_date}`} />
       <section className="nf-page">
         <Link to="/new/kids" className="nf-back">{tx('All camps')}</Link>
-        {camp.schedule_text && <p>{camp.schedule_text}</p>}
+        {camp.schedule_text && <p>{tx(camp.schedule_text)}</p>}
         {(camp.min_age != null || camp.max_age != null) && <p>Ages {camp.min_age ?? '—'}–{camp.max_age ?? '—'}</p>}
-        {camp.eligibility_text && <p>{camp.eligibility_text}</p>}
-        {camp.description && <p className="nf-lead">{camp.description}</p>}
+        {camp.eligibility_text && <p>{tx(camp.eligibility_text)}</p>}
+        {camp.description && <p className="nf-lead">{tx(camp.description)}</p>}
         <p className={`nf-camp-status is-${status}`}>
           {status === 'full' ? CAMP_FULL_LABEL : status === 'open' ? tx('Registration open') : tx('Registration closed')}
         </p>
