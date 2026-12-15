@@ -149,6 +149,11 @@ const NewLayoutShell = () => {
 
   // Admin and coach screens are work tools: they stay without animation.
   const animated = !pathname.startsWith('/new/admin') && !pathname.startsWith('/new/coach');
+  // Every page opens at the top (links with #section keep their place).
+  useLayoutEffect(() => {
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+
   // Before the first paint of each page, so nothing flashes before it fades in.
   useLayoutEffect(() => {
     if (!animated || !shellRef.current) return undefined;
@@ -157,7 +162,8 @@ const NewLayoutShell = () => {
       win: window,
       root: shellRef.current,
       selector: REVEAL_SELECTOR,
-      sideSelector: '.nf-kicker',
+      sideSelector: '.nf-kicker, main h1, main h2',
+      pairSelector: 'main .nf-card, main img, main table, .nf-foot-grid > div',
       exclude: REVEAL_EXCLUDE,
     });
   }, [pathname, animated]);

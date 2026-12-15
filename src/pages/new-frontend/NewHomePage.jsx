@@ -110,7 +110,8 @@ const NewHomePage = () => {
       frame,
       root: doc.body,
       selector: HOME_REVEAL,
-      sideSelector: '.eyebrow',
+      sideSelector: '.eyebrow, h2',
+      pairSelector: '.cat, .review, .genz-ig-tile, .agc-v25-kids-photo, .genz-adult-photo, .agc-kine-stage',
     });
 
     // The design is written in English: show it in the chosen language.

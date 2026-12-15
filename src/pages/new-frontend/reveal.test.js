@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { REVEAL_CSS, hasEntered, staggerDelay, startReveal } from './reveal';
+import { REVEAL_CSS, fromRight, hasEntered, staggerDelay, startReveal } from './reveal';
 
 describe('staggerDelay', () => {
   it('cascades in small steps and stops growing', () => {
@@ -19,7 +19,20 @@ describe('hasEntered', () => {
   });
 });
 
+describe('fromRight', () => {
+  it('alternates left and right by the order among siblings', () => {
+    const parent = { children: [] };
+    const items = [0, 1, 2, 3].map(() => ({ parentElement: parent }));
+    parent.children = items;
+    expect(items.map(fromRight)).toEqual([false, true, false, true]);
+  });
+});
+
 describe('REVEAL_CSS', () => {
+  it('slides without any blur', () => {
+    expect(REVEAL_CSS).not.toContain('blur');
+  });
+
   it('turns itself off for visitors who ask for reduced motion', () => {
     expect(REVEAL_CSS).toContain('prefers-reduced-motion: reduce');
   });

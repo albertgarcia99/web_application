@@ -1,6 +1,7 @@
-// Soft "reveal on scroll" for the new website: as the visitor scrolls, titles,
-// texts, cards and photos fade in, slide up a little and lose a light blur.
-// Kickers slide in from the left. Visual only: no element changes size or
+// Soft "reveal on scroll" for the new website: as the visitor scrolls, things
+// slide into place while they fade in. Titles and kickers come from the left,
+// texts rise from below, and cards and photos come in from the sides, one from
+// the left and the next from the right. Visual only: no element changes size or
 // place in the layout, and once an element has appeared every class and style
 // added here is removed, so it behaves exactly as before.
 //
@@ -10,6 +11,7 @@
 
 const HIDDEN = 'agc-rv';
 const SIDE = 'agc-rv-side';
+const RIGHT = 'agc-rv-right';
 const SHOWN = 'agc-rv-in';
 const DONE = 'agcRv';
 
@@ -18,10 +20,12 @@ const STEP = 80;
 const MAX_STEPS = 6;
 
 export const REVEAL_CSS = `
-.${HIDDEN}{opacity:0;translate:0 28px;filter:blur(8px)}
-.${HIDDEN}.${SIDE}{translate:-36px 0}
-.${HIDDEN}.${SHOWN}{opacity:1;translate:0 0;filter:blur(0);transition:opacity ${DURATION}ms ease,translate ${DURATION}ms cubic-bezier(.2,.7,.2,1),filter ${DURATION}ms ease}
-@media (prefers-reduced-motion: reduce){.${HIDDEN}{opacity:1;translate:none;filter:none}}
+.${HIDDEN}{opacity:0;translate:0 40px}
+.${HIDDEN}.${SIDE}{translate:-64px 0}
+.${HIDDEN}.${RIGHT}{translate:64px 0}
+.${HIDDEN}.${SHOWN}{opacity:1;translate:0 0;transition:opacity ${DURATION}ms ease,translate ${DURATION}ms cubic-bezier(.16,.84,.3,1)}
+.agc-rv-root{overflow-x:clip}
+@media (prefers-reduced-motion: reduce){.${HIDDEN}{opacity:1;translate:none}}
 `;
 
 /** Delay for the n-th element that appears in the same moment (a gentle cascade). */
@@ -32,6 +36,12 @@ export function staggerDelay(index) {
 /** True when an element (top/bottom in window pixels) has entered the window. */
 export function hasEntered(top, bottom, windowHeight) {
   return top < windowHeight * 0.92 && bottom > 0;
+}
+
+/** Odd-placed among its siblings comes from the right (left, right, left…). */
+export function fromRight(el) {
+  const siblings = el.parentElement ? Array.from(el.parentElement.children) : [el];
+  return siblings.indexOf(el) % 2 === 1;
 }
 
 function addStyle(doc) {
@@ -49,13 +59,16 @@ function addStyle(doc) {
  * - frame: the iframe element when the elements live inside it
  * - selector: what appears; only the outermost match of a group is used
  * - sideSelector: matches that slide in from the left
+ * - pairSelector: matches that alternate: left, right, left… by their order
  * - exclude: elements inside these are left alone (forms, dialogs…)
  * Returns a function that stops it and shows everything still hidden.
  */
-export function startReveal({ doc, win, frame = null, root, selector, sideSelector = '', exclude = '' }) {
+export function startReveal({ doc, win, frame = null, root, selector, sideSelector = '', pairSelector = '', exclude = '' }) {
   if (!doc || !win || !root || !doc.head) return () => {};
   if (win.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return () => {};
   addStyle(doc);
+  // Things sliding in from the sides must not widen the page on phones.
+  root.classList.add('agc-rv-root');
 
   const pending = new Set();
   const timers = new Set();
@@ -63,7 +76,7 @@ export function startReveal({ doc, win, frame = null, root, selector, sideSelect
   let stopped = false;
 
   const finish = (el) => {
-    el.classList.remove(HIDDEN, SIDE, SHOWN);
+    el.classList.remove(HIDDEN, SIDE, RIGHT, SHOWN);
     el.style.removeProperty('transition-delay');
   };
 
@@ -132,6 +145,7 @@ export function startReveal({ doc, win, frame = null, root, selector, sideSelect
       el.dataset[DONE] = '1';
       el.classList.add(HIDDEN);
       if (sideSelector && el.matches(sideSelector)) el.classList.add(SIDE);
+      else if (pairSelector && el.matches(pairSelector)) el.classList.add(fromRight(el) ? RIGHT : SIDE);
       pending.add(el);
     }
     schedule();
