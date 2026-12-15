@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain — 2 open (single-garment prices, automatic closing date)
+- [x] No [NEEDS CLARIFICATION] markers remain (answered 2026-12-15)
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -32,4 +32,4 @@
 ## Notes
 
 - Mentions of Bexio and the QR bank-transfer slip refer to the academy's existing invoicing, not to new technology choices.
-- The 2 open questions must be answered before `/speckit-plan`.
+- Single prices and ordering rounds answered on 2026-12-15 (see spec Clarifications).

@@ -16,7 +16,10 @@
 
 ## Clarifications
 
-_None yet._
+### Session 2026-12-15
+
+- Q: Single-garment prices? → A: The owner asked for the same margin as the pack, and single pieces must cost more than inside a pack. Proposed and stored as initial values (editable in Admin, FR-003): the pack price is split over its garments in proportion to their supplier cost (LESEL quote 0385 and WhatsApp prices of 14–15/12/2026, garment + logo), then about 12–14 % is added for buying separately and rounded. **Adults:** T-shirt or tank top 19 CHF · hoodie 42 CHF · long trousers or leggings 42 CHF · padel shorts or padel skirt 42 CHF (145 CHF bought separately vs. 129 CHF pack). **Children:** T-shirt 17 CHF · hoodie 39 CHF · long trousers 39 CHF · shorts or padel skirt 29 CHF (124 CHF separately vs. 109 CHF pack).
+- Q: How does ordering open and close? → A: **In rounds, by hand.** The admin opens an ordering round; while it is open clients can order; the admin closes it and nobody can order until the admin opens the next round. Each round becomes one single order to the supplier, so the admin needs the exact quantities of that round in one place, ready to send in one email. First round: open now for about two weeks, closed on 30 December 2026; a next round perhaps at the end of January or in February. No automatic closing date.
 
 ---
 
@@ -32,11 +35,11 @@ A signed-in client opens the Clothing page, sees the collection photos, the size
 
 **Acceptance Scenarios**:
 
-1. **Given** ordering is open, **When** a signed-in client orders an adult pack in size M, **Then** the order is saved as *Ordered* with a total of 129 CHF and the client sees that nothing has to be paid yet.
+1. **Given** a round is open, **When** a signed-in client orders an adult pack in size M, **Then** the order is saved as *Ordered* with a total of 129 CHF and the client sees that nothing has to be paid yet.
 2. **Given** a client with a child on their account, **When** they order a children's pack for that child in size 10/12, **Then** the line is linked to that child, the price is 109 CHF, and the child's name is shown on the order.
 3. **Given** a client adds a pack and an extra hoodie, **When** they send the order, **Then** the total is the pack price plus the hoodie's single price, and the page shows the total before sending.
 4. **Given** a visitor who is not signed in, **When** they open the Clothing page, **Then** they see the collection, the prices, the size chart and the Google Form, and a sign-in invitation to order on the website.
-5. **Given** an order in state *Ordered* and ordering still open, **When** the client changes a size or cancels the order, **Then** the change is saved; **When** ordering is closed, **Then** the client can no longer change or cancel it on the website.
+5. **Given** an order in state *Ordered* and the round still open, **When** the client changes a size or cancels the order, **Then** the change is saved; **When** the round is closed, **Then** the client can no longer change or cancel it on the website.
 
 ---
 
@@ -54,7 +57,8 @@ The admin sees all orders in Admin: who ordered, what, which cut, variant and si
 2. **Given** an order in *Ordered*, **When** the admin marks it *Arrived*, **Then** one invoice for the order total is issued and emailed to the client, and the order moves to *Invoiced — waiting for payment*.
 3. **Given** the admin marks an order *Arrived* twice (double click, retry), **Then** only one invoice exists for that order.
 4. **Given** a client who ordered on the Google Form and has no website order, **When** the admin creates an order on that client's behalf, **Then** it behaves like any other order (states, invoice on arrival).
-5. **Given** ordering is open, **When** the admin closes it, **Then** clients can no longer place, change or cancel orders, and the Clothing page says that ordering is closed (the page and Google Form link stay visible only if the admin keeps them on).
+5. **Given** a round is open, **When** the admin closes it, **Then** clients can no longer place, change or cancel orders, and the Clothing page says that ordering is closed until the next round.
+6. **Given** a closed round, **When** the admin opens the round summary, **Then** they get the exact quantities of that round per garment, cut, variant and size, ready to copy into one email to the supplier, and later rounds start with no orders.
 
 ---
 
@@ -97,7 +101,7 @@ When the clothing has arrived, the client receives the invoice by email and also
 - **FR-001**: The new website MUST have a Clothing page reachable from the navigation, in the five website languages, showing the collection photos, the size chart, pack and single prices, and the message that payment is due only when the clothing has arrived and before pick-up.
 - **FR-002**: The Clothing page MUST also offer the academy's Google Form (embedded or as a clear link) for people who prefer it. The admin can change or hide the form link.
 - **FR-003**: Packs MUST have one price for children (initially **109 CHF**) and one for adults (initially **129 CHF**). Each garment MUST also have a single price for extra pieces. The admin MUST be able to change these prices from Admin; prices are stored as money amounts in CHF.
-- **FR-004**: The catalogue MUST describe, per cut (men, women, boys, girls), which garments and variants exist and which sizes each one offers, matching the size chart. [NEEDS CLARIFICATION: Single-garment prices — what price per garment for extra pieces (T-shirt / tank top, hoodie, long trousers / leggings, shorts / skirt), children and adults? The earlier plan mentioned single items at about 115/135 CHF for a full set bought separately.]
+- **FR-004**: The catalogue MUST describe, per cut (men, women, boys, girls), which garments and variants exist and which sizes each one offers, matching the size chart. Initial single prices are those in Clarifications 2026-12-15 (adults 19 / 42 / 42 / 42 CHF; children 17 / 39 / 39 / 29 CHF); a garment bought singly MUST cost more than its share inside a pack.
 
 **Ordering**
 
@@ -105,8 +109,9 @@ When the clothing has arrived, the client receives the invoice by email and also
 - **FR-006**: An order MUST contain one or more lines. A pack line holds one choice of variant and size per garment of the pack. A single-garment line holds one garment, variant and size.
 - **FR-007**: The order total MUST be shown before sending, and the price of each line MUST be fixed when the order is sent.
 - **FR-008**: Sending an order MUST NOT create an invoice or ask for payment. The confirmation screen and the client's order view MUST say that the invoice comes when the clothing has arrived and must be paid before pick-up.
-- **FR-009**: While ordering is open, the client MUST be able to change sizes/variants or cancel an order in state *Ordered*. After ordering closes, or once the order is *Arrived* or later, the client cannot change it.
-- **FR-010**: The admin MUST be able to open and close ordering. [NEEDS CLARIFICATION: Should ordering close automatically on a date (for example 30 December 2026, the same deadline as the Google Form), or only when the admin closes it by hand?]
+- **FR-009**: While a round is open, the client MUST be able to change sizes/variants or cancel an order in state *Ordered*. After the round closes, or once the order is *Arrived* or later, the client cannot change it.
+- **FR-010**: Ordering MUST work in **rounds**. The admin opens a round by hand and closes it by hand; there is no automatic closing date. At most one round is open at a time. Clients can place orders only while a round is open, and every order belongs to the round in which it was placed. When no round is open, the Clothing page says that ordering is closed and that a next round will be announced.
+- **FR-010a**: For each round, Admin MUST show the exact quantities per garment, cut, variant and size, and offer them as a text or file the admin can copy into one email to the supplier. Orders of a closed round stay visible and keep their states (arrival, invoice, payment, pick-up) independently of later rounds.
 
 **Admin**
 
@@ -132,8 +137,9 @@ When the clothing has arrived, the client receives the invoice by email and also
 ### Key Entities
 
 - **Clothing catalogue**: garments (T-shirt, tank top, hoodie, long trousers, leggings, padel shorts, padel skirt), the cuts they exist in (men, women, boys, girls), their sizes, and their single price; plus the two pack prices (children, adults) and which garments and variants each pack contains per cut.
-- **Ordering settings**: open or closed; Google Form link; whether the page is visible.
-- **Clothing order**: client, created date, state, total, and lines. Linked to at most one invoice.
+- **Ordering round**: opened and closed by the admin (dates kept); holds the orders placed while it was open; at most one open at a time.
+- **Ordering settings**: Google Form link; whether the page is visible.
+- **Clothing order**: client, round, created date, state, total, and lines. Linked to at most one invoice.
 - **Order line**: pack or single garment, cut, chosen variants and sizes, optional child, price fixed at ordering.
 - **Invoice**: the existing invoice record, linked to the clothing order the same way camp and Kids invoices are linked to their registrations.
 
@@ -146,7 +152,7 @@ When the clothing has arrived, the client receives the invoice by email and also
 - **SC-001**: A client can place a pack order with sizes in under 3 minutes on a phone.
 - **SC-002**: 100 % of orders have no invoice and no amount to pay until the admin marks them *Arrived*.
 - **SC-003**: Marking an order *Arrived* produces exactly one invoice for the exact order total, every time, including retries.
-- **SC-004**: The admin can read the quantities to order from the supplier (per garment, cut, variant and size) from one screen, without a spreadsheet.
+- **SC-004**: For each round, the admin can copy the exact quantities to order from the supplier (per garment, cut, variant and size) into one email from one screen, without a spreadsheet.
 - **SC-005**: A paid order shows as ready for pick-up without any admin action, as soon as the payment is matched.
 - **SC-006**: The Clothing page and the order flow read correctly in all five website languages.
 
