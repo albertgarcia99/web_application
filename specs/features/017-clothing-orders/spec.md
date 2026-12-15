@@ -1,0 +1,170 @@
+# Feature Specification: AGC Clothing Orders (pay on arrival)
+
+**Feature Branch**: `sdd/017-clothing-orders`
+
+**Created**: 2026-12-15
+
+**Status**: Draft
+
+**Input**: Decision of the product owner in conversation, 2026-12-15 (no GitHub issue yet). The academy is launching its own clothing collection (black, green AGC logo; men, women and children). Today interest and sizes are collected with a Google Form (open until 30 December 2026). The owner wants the website to (1) let clients order the clothing themselves, (2) keep the Google Form available on the same page, and (3) let clients pay through the website **only when the clothing has arrived**, and always before they pick it up. Chosen approach: "Option B — full order on the website". Pack prices: **109 CHF for children, 129 CHF for adults**.
+
+> **Forward spec (delta).** Invoicing, the QR bank-transfer slip, Bexio and automatic payment matching stay as described in [`007-bexio-integration`](../007-bexio-integration/spec.md). Client identity stays as in [`009-client-management`](../009-client-management/spec.md). Children as reusable dependents of a parent come from [`010-padel-camps`](../010-padel-camps/spec.md). Admin access stays as in [`008-roles-and-permissions`](../008-roles-and-permissions/spec.md). This file states only what the clothing orders add. New pages live only in the new website (`/new`), which has been the only public website since 2026-12-09.
+
+> **Source of the collection.** Garments, cuts and the "pack" composition come from the owner's clothing plan and the client message prepared on 2026-12-15 (outside this repository). Confirmed there: pack = T-shirt (women: T-shirt or tank top) + hoodie + long trousers (women: long trousers or leggings) + padel shorts (women: padel skirt; girls: shorts or padel skirt). Single garments can be ordered on top of a pack and are charged separately. The supplier's prices are fixed only until January 2027.
+
+---
+
+## Clarifications
+
+_None yet._
+
+---
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 — A client orders clothing on the website without paying (Priority: P1)
+
+A signed-in client opens the Clothing page, sees the collection photos, the size chart and the prices, and orders one or more packs and/or single garments for themselves or for one of their children. For each item they choose the cut (men / women / children) and the size, and for the women's and girls' options the variant (T-shirt or tank top, trousers or leggings, shorts or skirt). They send the order and see a clear message: **nothing has to be paid now; when the clothing arrives the academy will send the invoice, and it must be paid before pick-up.** They can see their order and its state on their account.
+
+**Why this priority**: Without orders there is nothing to buy from the supplier or to charge. It also replaces copying Google Form answers by hand.
+
+**Independent Test**: Sign in as a client, order one adult pack and one children's pack with sizes, and check that the order appears on the client's account as "Ordered — nothing to pay yet", that no invoice was created, and that the admin sees it.
+
+**Acceptance Scenarios**:
+
+1. **Given** ordering is open, **When** a signed-in client orders an adult pack in size M, **Then** the order is saved as *Ordered* with a total of 129 CHF and the client sees that nothing has to be paid yet.
+2. **Given** a client with a child on their account, **When** they order a children's pack for that child in size 10/12, **Then** the line is linked to that child, the price is 109 CHF, and the child's name is shown on the order.
+3. **Given** a client adds a pack and an extra hoodie, **When** they send the order, **Then** the total is the pack price plus the hoodie's single price, and the page shows the total before sending.
+4. **Given** a visitor who is not signed in, **When** they open the Clothing page, **Then** they see the collection, the prices, the size chart and the Google Form, and a sign-in invitation to order on the website.
+5. **Given** an order in state *Ordered* and ordering still open, **When** the client changes a size or cancels the order, **Then** the change is saved; **When** ordering is closed, **Then** the client can no longer change or cancel it on the website.
+
+---
+
+### User Story 2 — The admin manages the orders and the clothing arrives (Priority: P1)
+
+The admin sees all orders in Admin: who ordered, what, which cut, variant and size, and each order's state. They can see the totals per garment, cut and size to place the order with the supplier. They can open and close ordering. When the clothing arrives, the admin marks orders (one by one or several at once) as *Arrived*. That sends each client the invoice by email, with the QR bank-transfer slip, through the same invoicing used for camps and memberships.
+
+**Why this priority**: The owner must be able to buy from the supplier and to start collecting money only when the clothing is physically there.
+
+**Independent Test**: With some orders in *Ordered*, open Admin, read the summary per garment and size, mark one order *Arrived*, and check that exactly one invoice for that order's total is created and sent to the client's email.
+
+**Acceptance Scenarios**:
+
+1. **Given** several orders, **When** the admin opens the clothing orders view, **Then** they see every order with client, child (if any), lines, total and state, and a summary of quantities per garment, cut, variant and size.
+2. **Given** an order in *Ordered*, **When** the admin marks it *Arrived*, **Then** one invoice for the order total is issued and emailed to the client, and the order moves to *Invoiced — waiting for payment*.
+3. **Given** the admin marks an order *Arrived* twice (double click, retry), **Then** only one invoice exists for that order.
+4. **Given** a client who ordered on the Google Form and has no website order, **When** the admin creates an order on that client's behalf, **Then** it behaves like any other order (states, invoice on arrival).
+5. **Given** ordering is open, **When** the admin closes it, **Then** clients can no longer place, change or cancel orders, and the Clothing page says that ordering is closed (the page and Google Form link stay visible only if the admin keeps them on).
+
+---
+
+### User Story 3 — The client pays on the website and picks the clothing up (Priority: P2)
+
+When the clothing has arrived, the client receives the invoice by email and also finds it on the website under their payments, with the same invoice preview and QR slip used for other invoices. They pay by bank transfer. When the payment is matched, the order shows *Paid — ready for pick-up*. When the client collects it at the academy, the admin marks it *Picked up*.
+
+**Why this priority**: This is where the money comes in. It depends on Stories 1 and 2.
+
+**Independent Test**: Mark an order *Arrived*, check the invoice appears on the client's payments list, simulate a matched payment, and check that the order becomes *Paid — ready for pick-up* and that the admin can then mark it *Picked up*.
+
+**Acceptance Scenarios**:
+
+1. **Given** an order in *Invoiced*, **When** the client opens their payments, **Then** they see the clothing invoice with its amount and can open the invoice preview with the QR slip.
+2. **Given** the invoice is fully paid and matched, **Then** the order becomes *Paid — ready for pick-up* without admin action, and the admin list shows it as ready.
+3. **Given** an order not yet paid, **When** the admin tries to mark it *Picked up*, **Then** the system warns that it is not paid and asks for explicit confirmation.
+4. **Given** an order in *Ordered* (clothing not arrived), **Then** no invoice exists and the client sees no amount to pay.
+
+---
+
+### Edge Cases
+
+- **Price changes after ordering**: the price of each line is fixed at the moment the client sends the order. Later price changes by the admin apply only to new orders.
+- **Supplier cannot deliver an item or size**: the admin can change or remove a line of an *Ordered* order before marking it *Arrived*; the client sees the updated order. Changes after the invoice is issued are handled outside this feature (cancel the invoice and issue a new one through the existing billing tools).
+- **Partial arrival**: an order is invoiced as a whole. If only part arrives, the admin waits, or removes the missing lines before marking it *Arrived*.
+- **Client never pays**: the order stays *Invoiced*; it shows in the admin list as unpaid. Existing invoice reminders (if any) apply; no extra automation in this feature.
+- **Client cancels after arrival**: not possible on the website; the admin handles it with the existing invoice cancellation.
+- **Teenager sizes**: children's cuts go up to the largest children's size on the size chart; from about 12–13 years clients choose adult sizes and the adult price applies.
+- **Client without email on profile**: the invoice email uses the profile email (migration 0036 already fills it from the login email). The order cannot be sent if the profile has no email.
+- **Several orders by the same client**: allowed; each order has its own invoice.
+
+---
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+**Catalogue and page**
+
+- **FR-001**: The new website MUST have a Clothing page reachable from the navigation, in the five website languages, showing the collection photos, the size chart, pack and single prices, and the message that payment is due only when the clothing has arrived and before pick-up.
+- **FR-002**: The Clothing page MUST also offer the academy's Google Form (embedded or as a clear link) for people who prefer it. The admin can change or hide the form link.
+- **FR-003**: Packs MUST have one price for children (initially **109 CHF**) and one for adults (initially **129 CHF**). Each garment MUST also have a single price for extra pieces. The admin MUST be able to change these prices from Admin; prices are stored as money amounts in CHF.
+- **FR-004**: The catalogue MUST describe, per cut (men, women, boys, girls), which garments and variants exist and which sizes each one offers, matching the size chart. [NEEDS CLARIFICATION: Single-garment prices — what price per garment for extra pieces (T-shirt / tank top, hoodie, long trousers / leggings, shorts / skirt), children and adults? The earlier plan mentioned single items at about 115/135 CHF for a full set bought separately.]
+
+**Ordering**
+
+- **FR-005**: Only signed-in clients MUST be able to order on the website. An order belongs to the client; each line MAY name one of the client's children.
+- **FR-006**: An order MUST contain one or more lines. A pack line holds one choice of variant and size per garment of the pack. A single-garment line holds one garment, variant and size.
+- **FR-007**: The order total MUST be shown before sending, and the price of each line MUST be fixed when the order is sent.
+- **FR-008**: Sending an order MUST NOT create an invoice or ask for payment. The confirmation screen and the client's order view MUST say that the invoice comes when the clothing has arrived and must be paid before pick-up.
+- **FR-009**: While ordering is open, the client MUST be able to change sizes/variants or cancel an order in state *Ordered*. After ordering closes, or once the order is *Arrived* or later, the client cannot change it.
+- **FR-010**: The admin MUST be able to open and close ordering. [NEEDS CLARIFICATION: Should ordering close automatically on a date (for example 30 December 2026, the same deadline as the Google Form), or only when the admin closes it by hand?]
+
+**Admin**
+
+- **FR-011**: Only admins MUST see all orders. Admin MUST show each order with client, child, lines, total and state, filters by state, and a summary of quantities per garment, cut, variant and size.
+- **FR-012**: The admin MUST be able to create an order on behalf of an existing client (for Google Form answers) and to change or remove lines of an order in state *Ordered*.
+- **FR-013**: The admin MUST be able to mark one or several *Ordered* orders as *Arrived*. That MUST issue exactly one invoice per order for its total and email it to the client, using the existing invoicing (Bexio, QR bank-transfer slip). Retrying MUST NOT create a second invoice.
+- **FR-014**: The admin MUST be able to mark a paid order as *Picked up*. Marking an unpaid order *Picked up* MUST need an explicit confirmation.
+
+**Payment**
+
+- **FR-015**: The clothing invoice MUST appear on the client's payments on the website with the same preview and QR slip as other invoices.
+- **FR-016**: When the invoice is fully paid and matched by the existing payment matching, the order MUST become *Paid — ready for pick-up* automatically.
+- **FR-017**: No card, TWINT or online payment provider is added; payment is by bank transfer only.
+
+**States**
+
+- **FR-018**: An order MUST be in exactly one state: *Ordered* → *Invoiced (arrived, waiting for payment)* → *Paid (ready for pick-up)* → *Picked up*, or *Cancelled* (only from *Ordered*).
+
+**Privacy and security**
+
+- **FR-019**: A client MUST see only their own orders and invoices. Children's names on orders are visible only to the parent and to admins.
+
+### Key Entities
+
+- **Clothing catalogue**: garments (T-shirt, tank top, hoodie, long trousers, leggings, padel shorts, padel skirt), the cuts they exist in (men, women, boys, girls), their sizes, and their single price; plus the two pack prices (children, adults) and which garments and variants each pack contains per cut.
+- **Ordering settings**: open or closed; Google Form link; whether the page is visible.
+- **Clothing order**: client, created date, state, total, and lines. Linked to at most one invoice.
+- **Order line**: pack or single garment, cut, chosen variants and sizes, optional child, price fixed at ordering.
+- **Invoice**: the existing invoice record, linked to the clothing order the same way camp and Kids invoices are linked to their registrations.
+
+---
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: A client can place a pack order with sizes in under 3 minutes on a phone.
+- **SC-002**: 100 % of orders have no invoice and no amount to pay until the admin marks them *Arrived*.
+- **SC-003**: Marking an order *Arrived* produces exactly one invoice for the exact order total, every time, including retries.
+- **SC-004**: The admin can read the quantities to order from the supplier (per garment, cut, variant and size) from one screen, without a spreadsheet.
+- **SC-005**: A paid order shows as ready for pick-up without any admin action, as soon as the payment is matched.
+- **SC-006**: The Clothing page and the order flow read correctly in all five website languages.
+
+---
+
+## Assumptions
+
+- Prices include whatever VAT the academy charges, as on its other invoices; this feature does not change VAT handling.
+- The invoice payment terms (due date, text) are the ones the existing invoicing already uses.
+- Children ordered for must already exist in the parent's children list (created from the existing Children page); the order form offers a link to add one.
+- A child of 12–13 years or older who needs adult sizes is ordered as an adult line, at the adult price.
+- The collection photos and the size chart images are the ones prepared on 2026-12-15 and will be added to the website as images.
+- The Google Form answers are not imported automatically; the admin re-creates those orders on the website when needed (FR-012).
+- The old website (without routes) is not changed.
+
+## Out of Scope
+
+- Card, TWINT or any online payment provider.
+- Stock management, shipping or home delivery (pick-up at the academy only).
+- Automatic import of Google Form answers.
+- Partial invoices per line; returns and exchanges after invoicing (handled with existing invoice cancellation).
