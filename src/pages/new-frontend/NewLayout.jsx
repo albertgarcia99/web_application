@@ -16,6 +16,7 @@ import NewLogo from './NewLogo';
 import WhatsAppBubble from './NewWhatsApp';
 import { LANGUAGES, metaFor } from './newContent';
 import { NewLanguageProvider, useNewLanguage, useTx } from './newLanguage';
+import { startReveal } from './reveal';
 import './new-shell.css';
 
 const NAV = [
@@ -127,6 +128,13 @@ const AccountLinks = ({ onNavigate, className }) => {
   );
 };
 
+// What appears softly on scroll on every page (the home design has its own list).
+const REVEAL_SELECTOR = [
+  'main h1', 'main h2', 'main h3', 'main .nf-kicker', 'main p', 'main .nf-card',
+  'main .nf-pill', 'main img', 'main table', 'main li', '.nf-foot-grid > div', '.nf-legal',
+].join(', ');
+const REVEAL_EXCLUDE = 'form, [role="dialog"], .nf-modal, .nf-nav, .nf-whatsapp, iframe';
+
 const NewLayoutShell = () => {
   const { pathname } = useLocation();
   const { user, loading } = useAuth();
@@ -137,9 +145,31 @@ const NewLayoutShell = () => {
   const meta = metaFor(code);
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const shellRef = useRef(null);
+
+  // Admin and coach screens are work tools: they stay without animation.
+  const animated = !pathname.startsWith('/new/admin') && !pathname.startsWith('/new/coach');
+  // Every page opens at the top (links with #section keep their place).
+  useLayoutEffect(() => {
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  // Before the first paint of each page, so nothing flashes before it fades in.
+  useLayoutEffect(() => {
+    if (!animated || !shellRef.current) return undefined;
+    return startReveal({
+      doc: document,
+      win: window,
+      root: shellRef.current,
+      selector: REVEAL_SELECTOR,
+      sideSelector: '.nf-kicker, main h1, main h2',
+      pairSelector: 'main .nf-card, main img, main table, .nf-foot-grid > div',
+      exclude: REVEAL_EXCLUDE,
+    });
+  }, [pathname, animated]);
 
   return (
-    <div className={`nf ${isHome ? 'nf-home' : 'nf-inner'} flex flex-col flex-grow`}>
+    <div ref={shellRef} className={`nf ${isHome ? 'nf-home' : 'nf-inner'} flex flex-col flex-grow`}>
       <Helmet>
         <title>{meta.title}</title>
         <meta name="description" content={meta.description} />

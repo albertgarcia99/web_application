@@ -6,6 +6,7 @@ import { fetchInstagramFeed } from '@/lib/instagramFeed';
 import { listPublishedReviews } from '@/lib/siteReviews';
 import { fillInstagram, fillReviews } from './homeFill';
 import { translateHome, watchHome } from './homeTranslate';
+import { startReveal } from './reveal';
 import { COACH } from './newContent';
 import { useNewLanguage, useTx } from './newLanguage';
 
@@ -38,6 +39,19 @@ const HomeAbout = () => {
   );
 };
 
+// The home design's parts that appear softly on scroll. The top photos (#home)
+// stay as they are; the moving photo shapes keep their own motion.
+const HOME_REVEAL = [
+  '#categories h2', '#categories p', '#categories .cat',
+  '#kids h2', '#kids p', '#kids .agc-v25-kids-photo', '#kids .agc-v25-kids-link',
+  '#adults .genz-adult-photo', '#adults h2', '#adults p', '#adults .genz-pill',
+  '#moments h2', '#moments p', '#moments .agc-kine-stage',
+  '#reviews h2', '#reviews p', '#reviews .review',
+  '#instagram h2', '#instagram p', '#instagram .genz-pill', '#instagram .genz-ig-center', '#instagram .genz-ig-tile',
+  '#join h2', '#join p', '#join .pill',
+  'section:not(#home) .eyebrow',
+].join(', ');
+
 const NewHomePage = () => {
   const frameRef = useRef(null);
   const tx = useTx();
@@ -50,6 +64,8 @@ const NewHomePage = () => {
   // The iframe loads once; read the session at click time, not at load time.
   const userRef = useRef(user);
   userRef.current = user;
+  const stopRevealRef = useRef(null);
+  useEffect(() => () => stopRevealRef.current?.(), []);
 
   const onLoad = () => {
     const frame = frameRef.current;
@@ -85,6 +101,18 @@ const NewHomePage = () => {
         }
       }
     }
+
+    // Soft appearance of each part while scrolling down the home page.
+    stopRevealRef.current?.();
+    stopRevealRef.current = startReveal({
+      doc,
+      win: window,
+      frame,
+      root: doc.body,
+      selector: HOME_REVEAL,
+      sideSelector: '.eyebrow, h2',
+      pairSelector: '.cat, .review, .genz-ig-tile, .agc-v25-kids-photo, .genz-adult-photo, .agc-kine-stage',
+    });
 
     // The design is written in English: show it in the chosen language.
     translateHome(doc, codeRef.current);
