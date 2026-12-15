@@ -1,8 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('@/lib/customSupabaseClient', () => ({ supabase: { rpc: vi.fn(), auth: {}, functions: {} } }));
+vi.mock('@/lib/customSupabaseClient', () => ({
+  supabase: {
+    rpc: vi.fn(),
+    auth: { getSession: vi.fn() },
+    functions: { invoke: vi.fn() },
+  },
+}));
+
+const { supabase } = await import('@/lib/customSupabaseClient');
 
 const {
+  cancelClothingOrder,
+  saveClothingOrder,
   changeLineCut,
   clothingErrorMessage,
   emptyPackLine,
@@ -98,5 +108,32 @@ describe('labels and summary', () => {
   it('maps database error codes to readable messages', () => {
     expect(clothingErrorMessage(new Error('round_closed'))).toBe('Ordering is closed at the moment.');
     expect(clothingErrorMessage(new Error('weird'))).toBe('Something went wrong. Please try again.');
+  });
+});
+
+describe('order confirmation email', () => {
+  it('asks the server to email the client after a save and after a cancel', async () => {
+    supabase.auth.getSession.mockResolvedValue({ data: { session: { access_token: 'tok' } } });
+    supabase.functions.invoke.mockResolvedValue({ data: { sent: true }, error: null });
+    supabase.rpc.mockResolvedValueOnce({ data: { id: 'order-1' }, error: null });
+    const saved = await saveClothingOrder({ lines: [], language: 'ES' });
+    expect(saved.id).toBe('order-1');
+    supabase.rpc.mockResolvedValueOnce({ data: { id: 'order-1', status: 'cancelled' }, error: null });
+    await cancelClothingOrder('order-1');
+    await vi.waitFor(() => expect(supabase.functions.invoke).toHaveBeenCalledTimes(2));
+    expect(supabase.functions.invoke).toHaveBeenCalledWith('clothing-order-email', {
+      headers: { Authorization: 'Bearer tok' },
+      body: { order_id: 'order-1' },
+    });
+  });
+
+  it('a failed email never fails the save', async () => {
+    supabase.auth.getSession.mockResolvedValue({ data: { session: { access_token: 'tok' } } });
+    supabase.functions.invoke.mockRejectedValue(new Error('offline'));
+    supabase.rpc.mockResolvedValueOnce({ data: { id: 'order-2' }, error: null });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await expect(saveClothingOrder({ lines: [] })).resolves.toEqual({ id: 'order-2' });
+    await vi.waitFor(() => expect(warn).toHaveBeenCalled());
+    warn.mockRestore();
   });
 });

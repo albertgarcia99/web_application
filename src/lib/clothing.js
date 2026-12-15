@@ -203,14 +203,41 @@ async function rpc(name, params) {
 
 export const fetchClothingCatalog = () => rpc('clothing_catalog');
 export const fetchMyClothingOrders = () => rpc('clothing_my_orders');
-export const saveClothingOrder = ({ orderId = null, lines, clientId = null, language = 'DE' }) =>
-  rpc('clothing_save_order', {
+/**
+ * Asks the server to email the client a summary of the order (placed, changed or
+ * cancelled). The order is already saved: a failed email never blocks the page.
+ */
+export async function sendClothingOrderEmail(orderId) {
+  if (!orderId) return;
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) return;
+    const { error } = await supabase.functions.invoke('clothing-order-email', {
+      headers: { Authorization: `Bearer ${session.access_token}` },
+      body: { order_id: orderId },
+    });
+    if (error) console.warn('Clothing order email not sent:', error.message);
+  } catch (error) {
+    console.warn('Clothing order email not sent:', error?.message);
+  }
+}
+
+export async function saveClothingOrder({ orderId = null, lines, clientId = null, language = 'DE' }) {
+  const order = await rpc('clothing_save_order', {
     p_order_id: orderId,
     p_lines: toSaveLines(lines),
     p_client_id: clientId,
     p_language: language,
   });
-export const cancelClothingOrder = (orderId) => rpc('clothing_cancel_order', { p_order_id: orderId });
+  void sendClothingOrderEmail(order?.id);
+  return order;
+}
+
+export async function cancelClothingOrder(orderId) {
+  const order = await rpc('clothing_cancel_order', { p_order_id: orderId });
+  void sendClothingOrderEmail(order?.id ?? orderId);
+  return order;
+}
 
 export const fetchClothingRounds = () => rpc('clothing_admin_rounds');
 export const openClothingRound = (name) => rpc('clothing_admin_open_round', { p_name: name });

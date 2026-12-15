@@ -55,6 +55,10 @@ Each: `{ id, round_name, created_at, status, state, total, lines: [{ kind, cut, 
 - `bexio-reconcile`: documents with `clothing_bill_id` → update status; on `paid` → `clothing_mark_bill_paid(document_id)`. Pending `clothing_invoice_issue` operations → `retryClothingOperation(bill_id)`.
 - `billing-invoice-document`: accepts `clothing_bill_id` (owner of the bill or admin).
 
+## Edge Function `clothing-order-email` (migration 0039)
+
+`POST { order_id }` with the caller's JWT. Allowed for the order's client or an active admin (403 otherwise). Reads `clothing_order_for_email(p_order_id)` (service role only): the order JSON plus `language`, `client_email`, `client_first_name`, `client_name`. Kind: `cancelled` (once per order), else `placed` for the first sent email and `updated` afterwards. No email when the order is invoiced (`not_open`) or the client has no email (`no_email`). Logs to `notifications_log.clothing_order_id`. The website calls it after `clothing_save_order` / `clothing_cancel_order`; errors are only logged in the browser console.
+
 ## Email
 
 Subject (de) "Deine AGC Kleidung ist da – Rechnung {nr}", in es/de/fr/it/en; body: items arrived, total, pay with the attached QR invoice, pick up at the academy after payment. Sent once per bill (`notifications_log.clothing_bill_id`).

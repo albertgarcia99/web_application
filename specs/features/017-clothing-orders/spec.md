@@ -25,6 +25,10 @@
 
 ---
 
+### Session 2026-12-16
+
+- Q: Does the client get an email when they order? → A: Yes (owner decision). An automatic email confirms the order with its summary and says that nothing is paid now and that the invoice arrives by email when the clothing arrives. A change sends the updated summary; a cancellation sends a short confirmation. An order the Admin places or changes for a client emails the client too. Sent in the order language.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 — A client orders clothing on the website without paying (Priority: P1)
@@ -135,6 +139,7 @@ When the clothing has arrived, the client receives the invoice by email and also
 
 **Privacy and security**
 
+- **FR-020**: When an order is placed, changed or cancelled (by the client or by an admin for them), the system MUST email the client: placed and changed list every line, the total, that nothing is paid now and that the invoice arrives by email when the clothing arrives; cancelled confirms the cancellation (sent once). No email once the invoice exists. Each email is logged. A failed email never undoes the order.
 - **FR-019**: A client MUST see only their own orders and invoices. Children's names on orders are visible only to the parent and to admins.
 
 ### Key Entities
