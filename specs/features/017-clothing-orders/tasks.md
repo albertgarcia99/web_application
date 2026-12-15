@@ -49,6 +49,14 @@
 - [X] T020 Build the site locally and check the page, builder and Admin tab render without console errors (data calls fail without the migration; check layout and closed state)
 - [X] T021 Push branch, open the pull request with the production steps and quickstart scenarios
 
+## Phase 7: Order confirmation email (2026-12-16, FR-020)
+
+- [X] T022 Write `supabase/migrations/0039_f017_clothing_order_email.sql` (`notifications_log.clothing_order_id`, exactly-one check, `clothing_order_for_email`) and `tests/sql/0039_f017_clothing_order_email.test.sql`
+- [X] T023 [P] Write `supabase/functions/_shared/clothing/order-email.ts` (placed / updated / cancelled texts in 5 languages)
+- [X] T024 Write `supabase/functions/clothing-order-email/` (`index.ts`, `handler.ts`, `index.test.ts`): owner or admin, kind, once-only cancel, log
+- [X] T025 Call the function after save and cancel in `src/lib/clothing.js` (+ tests in `src/lib/clothing.test.js`)
+- [X] T026 Gate (lint, vitest, build, deno test) and pull request with migration 0039 and the deploy as production steps
+
 ## Dependencies
 
 T002 → everything that calls the database. T004 → T005–T009. T010–T013 → T014. T011 → T015. US1 and US2 UI can go in parallel after T004. US3 after T011.
