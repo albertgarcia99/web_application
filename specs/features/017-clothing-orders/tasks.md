@@ -47,7 +47,7 @@
 
 - [X] T019 Run `npm run lint`, `npm test`, `npm run build`, `deno test` in `supabase/functions/`; fix findings
 - [X] T020 Build the site locally and check the page, builder and Admin tab render without console errors (data calls fail without the migration; check layout and closed state)
-- [ ] T021 Push branch, open the pull request with the production steps and quickstart scenarios
+- [X] T021 Push branch, open the pull request with the production steps and quickstart scenarios
 
 ## Dependencies
 
