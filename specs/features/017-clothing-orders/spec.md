@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: Decision of the product owner in conversation, 2026-12-15 (no GitHub issue yet). The academy is launching its own clothing collection (black, green AGC logo; men, women and children). Today interest and sizes are collected with a Google Form (open until 30 December 2026). The owner wants the website to (1) let clients order the clothing themselves, (2) keep the Google Form available on the same page, and (3) let clients pay through the website **only when the clothing has arrived**, and always before they pick it up. Chosen approach: "Option B — full order on the website". Pack prices: **109 CHF for children, 129 CHF for adults**.
+**Input**: Decision of the product owner in conversation, 2026-12-15 (no GitHub issue yet). The academy is launching its own clothing collection (black, green AGC logo; men, women and children). Today interest and sizes are collected with a Google Form (open until 30 December 2026). The owner wants the website to (1) let clients order the clothing themselves, and (2) let clients pay through the website **only when the clothing has arrived**, and always before they pick it up. Chosen approach: "Option B — full order on the website". Pack prices: **109 CHF for children, 129 CHF for adults**. Follow-up 2026-12-15: the Google Form was never sent to clients and is dropped; ordering is website-only.
 
 > **Forward spec (delta).** Invoicing, the QR bank-transfer slip, Bexio and automatic payment matching stay as described in [`007-bexio-integration`](../007-bexio-integration/spec.md). Client identity stays as in [`009-client-management`](../009-client-management/spec.md). Children as reusable dependents of a parent come from [`010-padel-camps`](../010-padel-camps/spec.md). Admin access stays as in [`008-roles-and-permissions`](../008-roles-and-permissions/spec.md). This file states only what the clothing orders add. New pages live only in the new website (`/new`), which has been the only public website since 2026-12-09.
 
@@ -21,6 +21,7 @@
 - Q: Single-garment prices? → A: The owner asked for the same margin as the pack, and single pieces must cost more than inside a pack. Proposed and stored as initial values (editable in Admin, FR-003): the pack price is split over its garments in proportion to their supplier cost (LESEL quote 0385 and WhatsApp prices of 14–15/12/2026, garment + logo), then about 12–14 % is added for buying separately and rounded. **Adults:** T-shirt or tank top 19 CHF · hoodie 42 CHF · long trousers or leggings 42 CHF · padel shorts or padel skirt 42 CHF (145 CHF bought separately vs. 129 CHF pack). **Children:** T-shirt 17 CHF · hoodie 39 CHF · long trousers 39 CHF · shorts or padel skirt 29 CHF (124 CHF separately vs. 109 CHF pack).
 - Q: How does ordering open and close? → A: **In rounds, by hand.** The admin opens an ordering round; while it is open clients can order; the admin closes it and nobody can order until the admin opens the next round. Each round becomes one single order to the supplier, so the admin needs the exact quantities of that round in one place, ready to send in one email. First round: open now for about two weeks, closed on 30 December 2026; a next round perhaps at the end of January or in February. No automatic closing date.
 - Q: One invoice or several? → A: **One invoice per client per round.** One order may mix packs and single pieces for the parent and for several of their children; and if the same client places several orders in the same round, everything that client ordered in that round is billed together in a single invoice when the round's clothing arrives.
+- Q: Keep the Google Form on the page, or connect it to the website? → A: **Neither.** The form was never sent to clients; ordering happens only on the website, from the first round on. The Google Form is dropped. (Connecting it was discussed and rejected: answers cannot be tied reliably to an account and its children, sizes and variants cannot be checked per cut, no total is shown, and changes create duplicates.)
 
 ---
 
@@ -30,7 +31,7 @@
 
 A signed-in client opens the Clothing page, sees the collection photos, the size chart and the prices, and orders one or more packs and/or single garments for themselves or for one of their children. For each item they choose the cut (men / women / children) and the size, and for the women's and girls' options the variant (T-shirt or tank top, trousers or leggings, shorts or skirt). They send the order and see a clear message: **nothing has to be paid now; when the clothing arrives the academy will send the invoice, and it must be paid before pick-up.** They can see their order and its state on their account.
 
-**Why this priority**: Without orders there is nothing to buy from the supplier or to charge. It also replaces copying Google Form answers by hand.
+**Why this priority**: Without orders there is nothing to buy from the supplier or to charge. It also replaces collecting sizes with a separate form.
 
 **Independent Test**: Sign in as a client, order one adult pack and one children's pack with sizes, and check that the order appears on the client's account as "Ordered — nothing to pay yet", that no invoice was created, and that the admin sees it.
 
@@ -39,7 +40,7 @@ A signed-in client opens the Clothing page, sees the collection photos, the size
 1. **Given** a round is open, **When** a signed-in client orders an adult pack in size M, **Then** the order is saved as *Ordered* with a total of 129 CHF and the client sees that nothing has to be paid yet.
 2. **Given** a client with a child on their account, **When** they order a children's pack for that child in size 10/12, **Then** the line is linked to that child, the price is 109 CHF, and the child's name is shown on the order.
 3. **Given** a client adds a pack and an extra hoodie, **When** they send the order, **Then** the total is the pack price plus the hoodie's single price, and the page shows the total before sending.
-4. **Given** a visitor who is not signed in, **When** they open the Clothing page, **Then** they see the collection, the prices, the size chart and the Google Form, and a sign-in invitation to order on the website.
+4. **Given** a visitor who is not signed in, **When** they open the Clothing page, **Then** they see the collection, the prices, the size chart, and an invitation to sign in or create an account to order to order on the website.
 5. **Given** an order in state *Ordered* and the round still open, **When** the client changes a size or cancels the order, **Then** the change is saved; **When** the round is closed, **Then** the client can no longer change or cancel it on the website.
 
 ---
@@ -57,7 +58,7 @@ The admin sees all orders in Admin: who ordered, what, which cut, variant and si
 1. **Given** several orders, **When** the admin opens the clothing orders view, **Then** they see every order with client, child (if any), lines, total and state, and a summary of quantities per garment, cut, variant and size.
 2. **Given** a client with one or more orders in *Ordered* in a round (for example their own adult pack, a children's pack for their son and an extra hoodie), **When** the admin marks them *Arrived*, **Then** one single invoice for the sum of all that client's orders in that round is issued and emailed to the client, and the order moves to *Invoiced — waiting for payment*.
 3. **Given** the admin marks an order *Arrived* twice (double click, retry), **Then** only one invoice exists for that client in that round.
-4. **Given** a client who ordered on the Google Form and has no website order, **When** the admin creates an order on that client's behalf, **Then** it behaves like any other order (states, invoice on arrival).
+4. **Given** a client who asks the academy in person or by message instead of ordering online, **When** the admin creates an order on that client's behalf, **Then** it behaves like any other order (states, invoice on arrival).
 5. **Given** a round is open, **When** the admin closes it, **Then** clients can no longer place, change or cancel orders, and the Clothing page says that ordering is closed until the next round.
 6. **Given** a closed round, **When** the admin opens the round summary, **Then** they get the exact quantities of that round per garment, cut, variant and size, ready to copy into one email to the supplier, and later rounds start with no orders.
 
@@ -100,7 +101,7 @@ When the clothing has arrived, the client receives the invoice by email and also
 **Catalogue and page**
 
 - **FR-001**: The new website MUST have a Clothing page reachable from the navigation, in the five website languages, showing the collection photos, the size chart, pack and single prices, and the message that payment is due only when the clothing has arrived and before pick-up.
-- **FR-002**: The Clothing page MUST also offer the academy's Google Form (embedded or as a clear link) for people who prefer it. The admin can change or hide the form link.
+- **FR-002**: Orders MUST be placed only on the website (by the client, or by the admin on the client's behalf). No external form is offered or connected.
 - **FR-003**: Packs MUST have one price for children (initially **109 CHF**) and one for adults (initially **129 CHF**). Each garment MUST also have a single price for extra pieces. The admin MUST be able to change these prices from Admin; prices are stored as money amounts in CHF.
 - **FR-004**: The catalogue MUST describe, per cut (men, women, boys, girls), which garments and variants exist and which sizes each one offers, matching the size chart. Initial single prices are those in Clarifications 2026-12-15 (adults 19 / 42 / 42 / 42 CHF; children 17 / 39 / 39 / 29 CHF); a garment bought singly MUST cost more than its share inside a pack.
 
@@ -117,7 +118,7 @@ When the clothing has arrived, the client receives the invoice by email and also
 **Admin**
 
 - **FR-011**: Only admins MUST see all orders. Admin MUST show each order with client, child, lines, total and state, filters by state, and a summary of quantities per garment, cut, variant and size.
-- **FR-012**: The admin MUST be able to create an order on behalf of an existing client (for Google Form answers) and to change or remove lines of an order in state *Ordered*.
+- **FR-012**: The admin MUST be able to create an order on behalf of an existing client (for clients who ask in person or by message) and to change or remove lines of an order in state *Ordered*.
 - **FR-013**: The admin MUST be able to mark the *Ordered* orders of a round as *Arrived* (all at once, or client by client). For each client, that MUST issue exactly **one invoice for everything the client ordered in that round** (all their orders and lines, for themselves and their children, packs and single pieces) and email it to the client, using the existing invoicing (Bexio, QR bank-transfer slip). Retrying MUST NOT create a second invoice.
 - **FR-013a**: One order MUST be able to hold several packs and single pieces for different people (the client and any of their children).
 - **FR-014**: The admin MUST be able to mark a paid order as *Picked up*. Marking an unpaid order *Picked up* MUST need an explicit confirmation.
@@ -140,7 +141,6 @@ When the clothing has arrived, the client receives the invoice by email and also
 
 - **Clothing catalogue**: garments (T-shirt, tank top, hoodie, long trousers, leggings, padel shorts, padel skirt), the cuts they exist in (men, women, boys, girls), their sizes, and their single price; plus the two pack prices (children, adults) and which garments and variants each pack contains per cut.
 - **Ordering round**: opened and closed by the admin (dates kept); holds the orders placed while it was open; at most one open at a time.
-- **Ordering settings**: Google Form link; whether the page is visible.
 - **Clothing order**: client, round, created date, state, total, and lines. Linked to the one invoice of its client and round.
 - **Order line**: pack or single garment, cut, chosen variants and sizes, optional child, price fixed at ordering.
 - **Invoice**: the existing invoice record, one per client per round, linked to that client's orders of the round, the same way camp and Kids invoices are linked to their registrations.
@@ -167,12 +167,11 @@ When the clothing has arrived, the client receives the invoice by email and also
 - Children ordered for must already exist in the parent's children list (created from the existing Children page); the order form offers a link to add one.
 - A child of 12–13 years or older who needs adult sizes is ordered as an adult line, at the adult price.
 - The collection photos and the size chart images are the ones prepared on 2026-12-15 and will be added to the website as images.
-- The Google Form answers are not imported automatically; the admin re-creates those orders on the website when needed (FR-012).
 - The old website (without routes) is not changed.
 
 ## Out of Scope
 
 - Card, TWINT or any online payment provider.
 - Stock management, shipping or home delivery (pick-up at the academy only).
-- Automatic import of Google Form answers.
+- Any Google Form or other external order form, and importing answers from one.
 - Partial invoices per line; returns and exchanges after invoicing (handled with existing invoice cancellation).
