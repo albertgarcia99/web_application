@@ -71,6 +71,7 @@ export interface BillingDocumentRow {
   camp_registration_id?: string | null;
   membership_period_intent_id?: string | null;
   kids_enrolment_id?: string | null;
+  clothing_bill_id?: string | null;
   provider: string;
   external_id: string;
   document_nr: string | null;
@@ -87,6 +88,7 @@ export interface BillingOperationRow {
   camp_registration_id?: string | null;
   membership_period_intent_id?: string | null;
   kids_enrolment_id?: string | null;
+  clothing_bill_id?: string | null;
   billing_document_id?: string | null;
   status: string;
   attempts: number;
