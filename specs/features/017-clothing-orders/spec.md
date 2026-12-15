@@ -20,6 +20,7 @@
 
 - Q: Single-garment prices? → A: The owner asked for the same margin as the pack, and single pieces must cost more than inside a pack. Proposed and stored as initial values (editable in Admin, FR-003): the pack price is split over its garments in proportion to their supplier cost (LESEL quote 0385 and WhatsApp prices of 14–15/12/2026, garment + logo), then about 12–14 % is added for buying separately and rounded. **Adults:** T-shirt or tank top 19 CHF · hoodie 42 CHF · long trousers or leggings 42 CHF · padel shorts or padel skirt 42 CHF (145 CHF bought separately vs. 129 CHF pack). **Children:** T-shirt 17 CHF · hoodie 39 CHF · long trousers 39 CHF · shorts or padel skirt 29 CHF (124 CHF separately vs. 109 CHF pack).
 - Q: How does ordering open and close? → A: **In rounds, by hand.** The admin opens an ordering round; while it is open clients can order; the admin closes it and nobody can order until the admin opens the next round. Each round becomes one single order to the supplier, so the admin needs the exact quantities of that round in one place, ready to send in one email. First round: open now for about two weeks, closed on 30 December 2026; a next round perhaps at the end of January or in February. No automatic closing date.
+- Q: One invoice or several? → A: **One invoice per client per round.** One order may mix packs and single pieces for the parent and for several of their children; and if the same client places several orders in the same round, everything that client ordered in that round is billed together in a single invoice when the round's clothing arrives.
 
 ---
 
@@ -49,13 +50,13 @@ The admin sees all orders in Admin: who ordered, what, which cut, variant and si
 
 **Why this priority**: The owner must be able to buy from the supplier and to start collecting money only when the clothing is physically there.
 
-**Independent Test**: With some orders in *Ordered*, open Admin, read the summary per garment and size, mark one order *Arrived*, and check that exactly one invoice for that order's total is created and sent to the client's email.
+**Independent Test**: With some orders in *Ordered*, open Admin, read the summary per garment and size, mark one order *Arrived*, and check that exactly one invoice for that client's round total is created and sent to the client's email.
 
 **Acceptance Scenarios**:
 
 1. **Given** several orders, **When** the admin opens the clothing orders view, **Then** they see every order with client, child (if any), lines, total and state, and a summary of quantities per garment, cut, variant and size.
-2. **Given** an order in *Ordered*, **When** the admin marks it *Arrived*, **Then** one invoice for the order total is issued and emailed to the client, and the order moves to *Invoiced — waiting for payment*.
-3. **Given** the admin marks an order *Arrived* twice (double click, retry), **Then** only one invoice exists for that order.
+2. **Given** a client with one or more orders in *Ordered* in a round (for example their own adult pack, a children's pack for their son and an extra hoodie), **When** the admin marks them *Arrived*, **Then** one single invoice for the sum of all that client's orders in that round is issued and emailed to the client, and the order moves to *Invoiced — waiting for payment*.
+3. **Given** the admin marks an order *Arrived* twice (double click, retry), **Then** only one invoice exists for that client in that round.
 4. **Given** a client who ordered on the Google Form and has no website order, **When** the admin creates an order on that client's behalf, **Then** it behaves like any other order (states, invoice on arrival).
 5. **Given** a round is open, **When** the admin closes it, **Then** clients can no longer place, change or cancel orders, and the Clothing page says that ordering is closed until the next round.
 6. **Given** a closed round, **When** the admin opens the round summary, **Then** they get the exact quantities of that round per garment, cut, variant and size, ready to copy into one email to the supplier, and later rounds start with no orders.
@@ -88,7 +89,7 @@ When the clothing has arrived, the client receives the invoice by email and also
 - **Client cancels after arrival**: not possible on the website; the admin handles it with the existing invoice cancellation.
 - **Teenager sizes**: children's cuts go up to the largest children's size on the size chart; from about 12–13 years clients choose adult sizes and the adult price applies.
 - **Client without email on profile**: the invoice email uses the profile email (migration 0036 already fills it from the login email). The order cannot be sent if the profile has no email.
-- **Several orders by the same client**: allowed; each order has its own invoice.
+- **Several orders by the same client in one round**: allowed; they are billed together in one invoice (one invoice per client per round). Orders in different rounds get different invoices.
 
 ---
 
@@ -117,7 +118,8 @@ When the clothing has arrived, the client receives the invoice by email and also
 
 - **FR-011**: Only admins MUST see all orders. Admin MUST show each order with client, child, lines, total and state, filters by state, and a summary of quantities per garment, cut, variant and size.
 - **FR-012**: The admin MUST be able to create an order on behalf of an existing client (for Google Form answers) and to change or remove lines of an order in state *Ordered*.
-- **FR-013**: The admin MUST be able to mark one or several *Ordered* orders as *Arrived*. That MUST issue exactly one invoice per order for its total and email it to the client, using the existing invoicing (Bexio, QR bank-transfer slip). Retrying MUST NOT create a second invoice.
+- **FR-013**: The admin MUST be able to mark the *Ordered* orders of a round as *Arrived* (all at once, or client by client). For each client, that MUST issue exactly **one invoice for everything the client ordered in that round** (all their orders and lines, for themselves and their children, packs and single pieces) and email it to the client, using the existing invoicing (Bexio, QR bank-transfer slip). Retrying MUST NOT create a second invoice.
+- **FR-013a**: One order MUST be able to hold several packs and single pieces for different people (the client and any of their children).
 - **FR-014**: The admin MUST be able to mark a paid order as *Picked up*. Marking an unpaid order *Picked up* MUST need an explicit confirmation.
 
 **Payment**
@@ -139,9 +141,9 @@ When the clothing has arrived, the client receives the invoice by email and also
 - **Clothing catalogue**: garments (T-shirt, tank top, hoodie, long trousers, leggings, padel shorts, padel skirt), the cuts they exist in (men, women, boys, girls), their sizes, and their single price; plus the two pack prices (children, adults) and which garments and variants each pack contains per cut.
 - **Ordering round**: opened and closed by the admin (dates kept); holds the orders placed while it was open; at most one open at a time.
 - **Ordering settings**: Google Form link; whether the page is visible.
-- **Clothing order**: client, round, created date, state, total, and lines. Linked to at most one invoice.
+- **Clothing order**: client, round, created date, state, total, and lines. Linked to the one invoice of its client and round.
 - **Order line**: pack or single garment, cut, chosen variants and sizes, optional child, price fixed at ordering.
-- **Invoice**: the existing invoice record, linked to the clothing order the same way camp and Kids invoices are linked to their registrations.
+- **Invoice**: the existing invoice record, one per client per round, linked to that client's orders of the round, the same way camp and Kids invoices are linked to their registrations.
 
 ---
 
@@ -151,7 +153,7 @@ When the clothing has arrived, the client receives the invoice by email and also
 
 - **SC-001**: A client can place a pack order with sizes in under 3 minutes on a phone.
 - **SC-002**: 100 % of orders have no invoice and no amount to pay until the admin marks them *Arrived*.
-- **SC-003**: Marking an order *Arrived* produces exactly one invoice for the exact order total, every time, including retries.
+- **SC-003**: Marking a round's orders *Arrived* produces exactly one invoice per client for the exact sum of that client's orders in the round, every time, including retries.
 - **SC-004**: For each round, the admin can copy the exact quantities to order from the supplier (per garment, cut, variant and size) into one email from one screen, without a spreadsheet.
 - **SC-005**: A paid order shows as ready for pick-up without any admin action, as soon as the payment is matched.
 - **SC-006**: The Clothing page and the order flow read correctly in all five website languages.
