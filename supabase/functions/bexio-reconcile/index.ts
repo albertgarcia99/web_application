@@ -32,8 +32,9 @@ import {
   loadMembershipIntent,
 } from "../_shared/billing/membership-store.ts";
 import { createKidsDb } from "../_shared/kids/rest.ts";
-import { kidsNotifierDeps } from "../_shared/kids/billing-wiring.ts";
+import { kidsNotifierDeps, sendKidsEmail } from "../_shared/kids/billing-wiring.ts";
 import { chargeKidsLateFee, issueKidsInvoiceAndNotify } from "../_shared/kids/invoice-notifier.ts";
+import { createPostgrestClothingRepo, issueClothingInvoiceAndNotifyOrThrow } from "../_shared/billing/clothing-billing.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -236,6 +237,23 @@ async function activateKidsEnrolment(documentId: string, now: Date): Promise<boo
   return result.activated === true;
 }
 
+/** Feature 017: the paid clothing invoice makes the bill "ready for pick-up" (once). */
+async function markClothingBillPaid(documentId: string, _now: Date): Promise<boolean> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/clothing_mark_bill_paid`, {
+    method: "POST",
+    headers: {
+      apikey: SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_document_id: documentId }),
+  });
+  if (!res.ok) throw new Error(`clothing_mark_bill_paid ${res.status}`);
+  const marked = (await res.json()) === true;
+  log({ event: "clothing_paid", documentId, marked });
+  return marked;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
@@ -273,6 +291,17 @@ Deno.serve(async (req: Request) => {
       retryKidsOperation: async (op) => {
         if (op.kind === "kids_late_fee_issue") await chargeKidsLateFee(kids, op.kids_enrolment_id!);
         else await issueKidsInvoiceAndNotify(kids, op.kids_enrolment_id!);
+      },
+      markClothingBillPaid,
+      retryClothingOperation: async (op) => {
+        await issueClothingInvoiceAndNotifyOrThrow({
+          provider,
+          config,
+          repo: createPostgrestClothingRepo(SUPABASE_URL, SERVICE_ROLE_KEY),
+          getPdf: (externalId) => provider.getInvoicePdf({ externalId }),
+          sendEmail: sendKidsEmail,
+          log,
+        }, op.clothing_bill_id!);
       },
       loadMembershipIntent,
       applyMembershipDecision: (input) => applyMembershipDecision({

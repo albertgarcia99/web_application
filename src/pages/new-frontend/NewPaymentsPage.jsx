@@ -13,6 +13,7 @@ import {
   paymentCardDate,
   paymentInvoiceState,
 } from '@/lib/payments';
+import { STATE_LABELS, fetchMyClothingOrders, formatChf } from '@/lib/clothing';
 import MembershipCollectionSection from '@/components/payments/MembershipCollectionSection.jsx';
 import NewMasthead from './NewMasthead';
 import NewDialog from './NewDialog';
@@ -31,6 +32,7 @@ const NewPaymentsPage = () => {
   const { toast } = useToast();
   const [bookings, setBookings] = useState([]);
   const [campRegistrations, setCampRegistrations] = useState([]);
+  const [clothingBills, setClothingBills] = useState([]);
   const [loading, setLoading] = useState(true);
   const [invoiceLoadingId, setInvoiceLoadingId] = useState(null);
   const [cancelLoadingId, setCancelLoadingId] = useState(null);
@@ -58,6 +60,20 @@ const NewPaymentsPage = () => {
         setBookings(fallback.data || []);
       } else {
         setBookings(bookingsData || []);
+      }
+      try {
+        // One clothing invoice per ordering round, shown once it has been issued.
+        const orders = await fetchMyClothingOrders();
+        const bills = new Map();
+        for (const order of Array.isArray(orders) ? orders : []) {
+          if (order.bill?.invoiced_at && !bills.has(order.bill.id)) {
+            bills.set(order.bill.id, { ...order.bill, round_name: order.round_name, state: order.state });
+          }
+        }
+        setClothingBills([...bills.values()]);
+      } catch (clothingError) {
+        console.error('Clothing payments fetch error:', clothingError);
+        setClothingBills([]);
       }
       try {
         setCampRegistrations(await listParentCampRegistrations(user.id));
@@ -147,8 +163,19 @@ const NewPaymentsPage = () => {
       <section className="nf-page nf-skin">
         <MembershipCollectionSection />
         {loading && <p className="nf-lead">{tx('Loading payments…')}</p>}
-        {!loading && items.length === 0 && <p className="nf-lead">{tx('You have not made any bookings or camp registrations yet.')}</p>}
+        {!loading && items.length === 0 && clothingBills.length === 0 && <p className="nf-lead">{tx('You have not made any bookings or camp registrations yet.')}</p>}
         <div className="nf-stack">
+          {clothingBills.map((bill) => (
+            <article key={`clothing-${bill.id}`} className="nf-card">
+              <h3>{tx('AGC clothing')} · {bill.round_name}</h3>
+              <p>{formatChf(bill.total)}{bill.document_nr ? ` · ${bill.document_nr}` : ''}</p>
+              <span className={`nf-badge ${bill.paid_at ? 'is-paid' : 'is-pending'}`}>{tx(STATE_LABELS[bill.state] || bill.state)}</span>
+              <div className="nf-row">
+                <button type="button" className="nf-pill border-0" onClick={() => setPreview({ clothingBillId: bill.id })}>{tx('Invoice (PDF)')}</button>
+              </div>
+              {!bill.paid_at && <p>{tx('Pay with the QR slip on the invoice. You can pick the clothing up at the academy once it is paid.')}</p>}
+            </article>
+          ))}
           {items.map((item) => (
             item.kind === 'camp' ? (
               <CampCard
@@ -176,6 +203,7 @@ const NewPaymentsPage = () => {
         open={Boolean(preview)}
         bookingId={preview?.bookingId}
         campRegistrationId={preview?.campRegistrationId}
+        clothingBillId={preview?.clothingBillId}
         invoiceUrl={preview?.invoiceUrl}
         onClose={() => setPreview(null)}
       />
