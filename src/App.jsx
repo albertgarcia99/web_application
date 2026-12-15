@@ -6,6 +6,7 @@ import NewKidsPage from '@/pages/new-frontend/NewKidsPage';
 import NewKidsRegisterPage from '@/pages/new-frontend/NewKidsRegisterPage';
 import NewAdultsPage from '@/pages/new-frontend/NewAdultsPage';
 import NewTripsPage from '@/pages/new-frontend/NewTripsPage';
+import NewClothingPage from '@/pages/new-frontend/NewClothingPage';
 import NewTournamentsPage from '@/pages/new-frontend/NewTournamentsPage';
 import NewContactPage from '@/pages/new-frontend/NewContactPage';
 import NewTermsPage from '@/pages/new-frontend/NewTermsPage';
@@ -79,6 +80,7 @@ function App() {
               <Route path="kids/:slug" element={<NewCampDetailPage />} />
               <Route path="adults" element={<NewAdultsPage />} />
               <Route path="trips" element={<NewTripsPage />} />
+              <Route path="clothing" element={<NewClothingPage />} />
               <Route
                 path="tournaments"
                 element={TOURNAMENTS_ENABLED ? <NewTournamentsPage /> : <Navigate to="/new" replace />}

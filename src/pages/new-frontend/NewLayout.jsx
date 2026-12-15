@@ -23,6 +23,7 @@ const NAV = [
   { to: '/new/kids', key: 'kids' },
   { to: '/new/adults', key: 'adults' },
   { to: '/new/trips', key: 'trips' },
+  { to: '/new/clothing', key: 'clothing' },
   { to: '/new/tournaments', key: 'tournaments' },
   { to: '/new/contact', key: 'contact' },
 ].filter((item) => TOURNAMENTS_ENABLED || item.key !== 'tournaments');
@@ -243,6 +244,7 @@ const NewLayoutShell = () => {
             <p><Link to="/new/adults">{t.footer.adults}</Link></p>
             <p><Link to="/new/trips">{t.footer.trips}</Link></p>
             {TOURNAMENTS_ENABLED && <p><Link to="/new/tournaments">{t.footer.tournaments}</Link></p>}
+            <p><Link to="/new/clothing">{t.footer.clothing}</Link></p>
           </div>
           <div>
             <p><Link to="/new/contact">{t.footer.contact}</Link></p>

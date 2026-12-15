@@ -723,3 +723,26 @@ html.nf-overlay body::-webkit-scrollbar {
 @media (max-width: 580px) {
   .nf-mast-lead { padding: 16px 18px; font-size: 16px; border-radius: 20px; }
 }
+
+/* Clothing (spec 017) */
+.nf-clothing { display: grid; gap: 24px; }
+.nf-clothing-hero { margin: 0; }
+.nf-clothing-hero img { width: 100%; height: auto; border-radius: 24px; display: block; }
+.nf-clothing-chart { width: 100%; height: auto; border-radius: 12px; }
+.nf-clothing-packs ul { margin: 6px 0 12px; padding-left: 18px; list-style: disc; }
+.nf-clothing-line { display: grid; gap: 12px; }
+.nf-clothing-line-head { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nf-clothing-price { font-weight: 800; color: var(--nf-olive); }
+.nf-clothing-fields,
+.nf-clothing-items { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.nf-clothing-item { display: grid; gap: 8px; align-content: start; }
+.nf-clothing-fields label,
+.nf-clothing-item label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.nf-clothing-garment { font-size: 13px; font-weight: 700; padding-top: 2px; }
+.nf-clothing-hint { font-size: 13px; opacity: .75; margin: 0; }
+.nf-clothing-lines { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 10px; }
+.nf-clothing-lines li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--nf-line); padding-top: 10px; }
+.nf-clothing-inline { grid-template-columns: 1fr; max-width: 520px; margin-top: 12px; }
+.nf-clothing-summary { white-space: pre-wrap; font-size: 13px; background: #f7f7f2; border-radius: 14px; padding: 14px; max-height: 360px; overflow: auto; }
+.nf-clothing-clients { list-style: none; padding: 0; display: grid; gap: 6px; }
+.nf-clothing-price-input { width: 90px; border: 1px solid var(--nf-line); border-radius: 10px; padding: 6px 8px; margin-right: 6px; }

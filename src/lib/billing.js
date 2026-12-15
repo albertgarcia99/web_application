@@ -107,6 +107,14 @@ export async function fetchCampInvoicePdfBlob(registrationId) {
   return URL.createObjectURL(blob);
 }
 
+// Clothing invoice (spec 017): one per client and ordering round.
+export async function fetchClothingInvoicePdfBlob(billId) {
+  const res = await requestInvoiceDocument({ clothing_bill_id: billId });
+  if (!res.ok) await throwInvoiceDocumentError(res);
+  const blob = await res.blob();
+  return URL.createObjectURL(blob);
+}
+
 // Membership-period invoice. Posts only membership_period_intent_id.
 // qr_pay_hidden may arrive as JSON or as the x-qr-pay-hidden header on a PDF.
 export async function fetchMembershipPeriodDocument(intentId) {

@@ -12,6 +12,7 @@ import GroupManagementPanel from '@/components/admin/GroupManagementPanel';
 import AdultNoClassDaysPanel from '@/components/admin/AdultNoClassDaysPanel';
 import MembershipCollectionsPanel from '@/components/admin/MembershipCollectionsPanel';
 import KidsAdminPanel from '@/components/admin/KidsAdminPanel';
+import ClothingAdminPanel from '@/components/admin/ClothingAdminPanel';
 import WebsitePanel from '@/components/admin/WebsitePanel';
 import NewMasthead from './NewMasthead';
 
@@ -45,6 +46,7 @@ const NewAdminPage = () => {
             <TabsTrigger value="no-class-days">{tx('No-class days')}</TabsTrigger>
             <TabsTrigger value="camps">{tx('Camps')}</TabsTrigger>
             <TabsTrigger value="kids">{tx('Kids')}</TabsTrigger>
+            <TabsTrigger value="clothing">{tx('Clothing')}</TabsTrigger>
             <TabsTrigger value="collections">{tx('Collections')}</TabsTrigger>
             <TabsTrigger value="integrations">{tx('Bexio integration')}</TabsTrigger>
             <TabsTrigger value="website">{tx('Website')}</TabsTrigger>
@@ -56,6 +58,7 @@ const NewAdminPage = () => {
           <TabsContent value="no-class-days"><AdultNoClassDaysPanel /></TabsContent>
           <TabsContent value="camps"><CampManagementPanel /></TabsContent>
           <TabsContent value="kids"><KidsAdminPanel /></TabsContent>
+          <TabsContent value="clothing"><ClothingAdminPanel /></TabsContent>
           <TabsContent value="collections"><MembershipCollectionsPanel /></TabsContent>
           <TabsContent value="integrations"><IntegrationsPanel /></TabsContent>
           <TabsContent value="website"><WebsitePanel /></TabsContent>
