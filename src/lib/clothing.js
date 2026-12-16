@@ -250,13 +250,12 @@ export const setClothingPrice = (ageGroup, item, amount) =>
 export const markClothingPickedUp = (billId, confirmUnpaid = false) =>
   rpc('clothing_admin_mark_picked_up', { p_bill_id: billId, p_confirm_unpaid: confirmUnpaid });
 
-/** Admin: the round's clothing has arrived → one invoice per client (Edge Function). */
-export async function markClothingArrived(roundId) {
+async function invokeClothingAdmin(body) {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session?.access_token) throw new Error('not_signed_in');
   const { data, error } = await supabase.functions.invoke('clothing-admin', {
     headers: { Authorization: `Bearer ${session.access_token}` },
-    body: { action: 'mark_arrived', round_id: roundId },
+    body,
   });
   if (error) {
     let detail = error.message;
@@ -271,3 +270,12 @@ export async function markClothingArrived(roundId) {
   }
   return data;
 }
+
+/** Admin: the round's clothing has arrived → one invoice per client (Edge Function). */
+export const markClothingArrived = (roundId) => invokeClothingAdmin({ action: 'mark_arrived', round_id: roundId });
+
+/** Admin (feature 018): how many clients would get the "new round open" email, and when it was sent. */
+export const clothingNoticePreview = (roundId) => invokeClothingAdmin({ action: 'notice_preview', round_id: roundId });
+
+/** Admin (feature 018): emails every active client (once per round) that the round is open. */
+export const notifyClothingRound = (roundId) => invokeClothingAdmin({ action: 'notify_round', round_id: roundId });
