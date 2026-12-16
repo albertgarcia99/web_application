@@ -743,6 +743,6 @@ html.nf-overlay body::-webkit-scrollbar {
 .nf-clothing-lines { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 10px; }
 .nf-clothing-lines li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--nf-line); padding-top: 10px; }
 .nf-clothing-inline { grid-template-columns: 1fr; max-width: 520px; margin-top: 12px; }
-.nf-clothing-summary { white-space: pre-wrap; font-size: 13px; background: #f7f7f2; border-radius: 14px; padding: 14px; max-height: 360px; overflow: auto; }
+.nf-clothing-summary { white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.55; color: #1a1d17; background: #ffffff; border: 1px solid #b9c4ae; border-radius: 14px; padding: 16px; max-height: 420px; overflow: auto; opacity: 1; text-shadow: none; }
 .nf-clothing-clients { list-style: none; padding: 0; display: grid; gap: 6px; }
 .nf-clothing-price-input { width: 90px; border: 1px solid var(--nf-line); border-radius: 10px; padding: 6px 8px; margin-right: 6px; }
