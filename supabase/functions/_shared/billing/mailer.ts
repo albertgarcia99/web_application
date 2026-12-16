@@ -118,6 +118,39 @@ async function sendResend(
   return { sent: true };
 }
 
+/** Resend accepts at most 100 emails per batch call. */
+export const RESEND_BATCH_LIMIT = 100;
+
+/**
+ * Sends up to 100 emails in one Resend call (no attachments). The whole batch
+ * succeeds or fails together. Used for the clothing round notice (feature 018).
+ */
+export async function sendResendBatch(
+  inputs: SendEmailInput[],
+  env: { resendKey?: string | null } = { resendKey: (Deno.env.get('RESEND_API_KEY') ?? '').trim() || null },
+  fetchFn: typeof fetch = fetch,
+): Promise<SendEmailResult> {
+  if (inputs.length === 0) return { sent: true };
+  if (inputs.length > RESEND_BATCH_LIMIT) return { sent: false, error: 'batch_too_large' };
+  if (!env.resendKey) return { sent: false, skipped: true, error: 'No email API key configured (RESEND_API_KEY missing)' };
+  const res = await fetchFn('https://api.resend.com/emails/batch', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.resendKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(inputs.map((input) => ({
+      from: `${FROM_NAME} <${FROM_EMAIL}>`,
+      to: [input.to],
+      subject: input.subject,
+      html: input.html,
+      ...(input.text ? { text: input.text } : {}),
+    }))),
+  });
+  if (!res.ok) {
+    const error = await res.text().catch(() => `status ${res.status}`);
+    return { sent: false, error };
+  }
+  return { sent: true };
+}
+
 export const INVOICE_EMAIL_SUBJECT_PREFIX = 'Your AGC invoice / Ihre AGC-Rechnung';
 
 /** Prefix used to match both the current bilingual subject and the older English-only subject. */
