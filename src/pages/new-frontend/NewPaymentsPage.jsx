@@ -19,6 +19,7 @@ import NewMasthead from './NewMasthead';
 import NewDialog from './NewDialog';
 import NewInvoiceDialog from './NewInvoiceDialog';
 import { useTx } from './newLanguage';
+import { calendarEventForBooking, calendarEventForCamp, downloadIcs, googleCalendarUrl } from '@/lib/calendar';
 
 const badgeLabel = {
   paid: 'Paid',
@@ -233,6 +234,18 @@ const NewPaymentsPage = () => {
   );
 };
 
+/** "Add to my calendar" (feature 018): calendar file, plus a Google Calendar link. */
+const AddToCalendar = ({ event }) => {
+  const tx = useTx();
+  if (!event) return null;
+  return (
+    <>
+      <button type="button" className="nf-pill is-quiet" onClick={() => downloadIcs(event)}>{tx('Add to my calendar')}</button>
+      <a className="nf-text-btn" href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer">{tx('Google Calendar')}</a>
+    </>
+  );
+};
+
 const LessonCard = ({ booking, invoiceLoadingId, cancelLoadingId, onInvoice, onCancel }) => {
   const tx = useTx();
   const state = paymentInvoiceState(booking);
@@ -252,6 +265,7 @@ const LessonCard = ({ booking, invoiceLoadingId, cancelLoadingId, onInvoice, onC
         {state === 'pending' && (
           <button type="button" className="nf-text-btn" disabled={cancelLoadingId === booking.id} onClick={onCancel}>{tx('Cancel booking')}</button>
         )}
+        <AddToCalendar event={calendarEventForBooking(booking)} />
       </div>
       {state === 'pending' && <p>{tx('Pay with the QR slip on the invoice. This booking is confirmed automatically after the bank transfer is recorded in Bexio. You can cancel it while it is still unpaid.')}</p>}
       {state === 'paid' && <p>{tx('This invoice is paid. Cancellation after payment is not available here yet.')}</p>}
@@ -277,6 +291,7 @@ const CampCard = ({ registration, invoiceLoadingId, cancelLoadingId, onInvoice, 
         {unpaid && (
           <button type="button" className="nf-text-btn" disabled={cancelLoadingId === registration.id} onClick={onCancel}>{tx('Cancel registration')}</button>
         )}
+        <AddToCalendar event={calendarEventForCamp(registration)} />
       </div>
       {state === 'pending' && <p>{tx('Pay with the QR slip on the invoice. This camp registration is confirmed automatically after the bank transfer is recorded in Bexio. You can cancel it while it is still unpaid.')}</p>}
       {state === 'paid' && <p>{tx('This invoice is paid. Cancellation after payment is not available here yet.')}</p>}
