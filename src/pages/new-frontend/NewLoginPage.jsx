@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
+import { passwordErrorMessage } from '@/lib/passwordErrors';
 import { useToast } from '@/components/ui/use-toast';
 import PasswordField from '@/components/auth/PasswordField';
 import NewMasthead from './NewMasthead';
@@ -82,8 +83,20 @@ const NewLoginPage = () => {
     event.preventDefault();
     setLoading(true);
     try {
-      const { error } = await resetPassword(resetEmail, newResetUrl());
-      if (!error) setMode('auth');
+      const { error } = await resetPassword(resetEmail, newResetUrl(), { notify: false });
+      if (error) {
+        toast({
+          variant: 'destructive',
+          title: tx('Could not send reset email'),
+          description: tx(passwordErrorMessage(error, 'Something went wrong. Please try again.')),
+        });
+        return;
+      }
+      toast({
+        title: tx('Reset email sent'),
+        description: tx('Check your inbox (and spam folder) for a link to reset your password. Open the newest email: each link works only once.'),
+      });
+      setMode('auth');
     } finally {
       setLoading(false);
     }

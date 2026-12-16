@@ -184,12 +184,14 @@ export const AuthProvider = ({ children }) => {
     return { error: null };
   }, [toast]);
 
-  const resetPassword = useCallback(async (email, redirectTo = `${window.location.origin}${MAIN_RESET_PATH}`) => {
+  // notify: false lets a page show its own (translated) messages instead of these toasts.
+  const resetPassword = useCallback(async (email, redirectTo = `${window.location.origin}${MAIN_RESET_PATH}`, { notify = true } = {}) => {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo,
     });
 
     if (error) {
+      if (!notify) return { error };
       const isRateLimit = /once every|rate limit|too many/i.test(error.message || '');
       toast({
         variant: 'destructive',
@@ -201,6 +203,7 @@ export const AuthProvider = ({ children }) => {
       return { error };
     }
 
+    if (!notify) return { error: null };
     toast({
       title: 'Reset email sent',
       description: 'Check your inbox (and spam folder) for a link to reset your password.',
@@ -208,10 +211,11 @@ export const AuthProvider = ({ children }) => {
     return { error: null };
   }, [toast]);
 
-  const updatePassword = useCallback(async (newPassword) => {
+  const updatePassword = useCallback(async (newPassword, { notify = true } = {}) => {
     const { error } = await supabase.auth.updateUser({ password: newPassword });
 
     if (error) {
+      if (!notify) return { error };
       toast({
         variant: 'destructive',
         title: 'Could not update password',
@@ -220,6 +224,7 @@ export const AuthProvider = ({ children }) => {
       return { error };
     }
 
+    if (!notify) return { error: null };
     toast({
       title: 'Password updated',
       description: 'You can now sign in with your new password.',
