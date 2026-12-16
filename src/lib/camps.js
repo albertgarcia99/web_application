@@ -272,7 +272,7 @@ export function campInvoicePreviewFromSubmit(result) {
 export async function listParentCampRegistrations(parentId) {
   const { data, error } = await supabase
     .from('camp_registrations')
-    .select('id, camp_name, camp_start_date, child_first_name, child_last_name, status, payment_status, total_amount, currency, created_at, billing_documents(status, document_nr)')
+    .select('id, camp_name, camp_start_date, camp_end_date, camp_schedule_text, child_first_name, child_last_name, status, payment_status, total_amount, currency, created_at, billing_documents(status, document_nr)')
     .eq('parent_id', parentId)
     .order('created_at', { ascending: false });
   if (error) throw error;

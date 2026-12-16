@@ -13,6 +13,8 @@ import {
   fetchClothingBills,
   fetchClothingCatalog,
   fetchClothingRounds,
+  clothingNoticePreview,
+  notifyClothingRound,
   fetchClothingSummary,
   formatChf,
   fromSavedLine,
@@ -53,6 +55,7 @@ const ClothingAdminPanel = () => {
   const [clientSearch, setClientSearch] = useState('');
   const [clientResults, setClientResults] = useState([]);
   const [priceDraft, setPriceDraft] = useState({});
+  const [notice, setNotice] = useState(null); // { recipients, notified_at } of the open round
 
   const round = rounds.find((r) => r.id === roundId) || null;
   const openRound = rounds.find((r) => !r.closed_at) || null;
@@ -93,6 +96,21 @@ const ClothingAdminPanel = () => {
   useEffect(() => { loadRounds().catch(fail); }, [loadRounds, fail]);
   useEffect(() => { loadRound(roundId).catch(fail); }, [roundId, loadRound, fail]);
 
+  // "New round open" email (feature 018). If the function is not available, the button stays hidden.
+  const openRoundId = openRound?.id || '';
+  const loadNotice = useCallback(async () => {
+    if (!openRoundId) {
+      setNotice(null);
+      return;
+    }
+    try {
+      setNotice(await clothingNoticePreview(openRoundId));
+    } catch {
+      setNotice(null);
+    }
+  }, [openRoundId]);
+  useEffect(() => { loadNotice(); }, [loadNotice]);
+
   const visibleOrders = useMemo(
     () => (stateFilter === 'all' ? orders : orders.filter((o) => o.state === stateFilter)),
     [orders, stateFilter],
@@ -123,6 +141,21 @@ const ClothingAdminPanel = () => {
     setConfirm(null);
     await refresh();
     toast({ title: tx('Ordering round closed') });
+  });
+
+  const doNotify = () => run(async () => {
+    const result = await notifyClothingRound(confirm.round.id);
+    setConfirm(null);
+    await loadNotice();
+    if (result?.failed) {
+      toast({
+        title: tx('Some emails could not be sent'),
+        description: tx('Sent to {sent} clients; {failed} could not be sent. Try again in a few minutes.', { sent: result.sent, failed: result.failed }),
+        variant: 'destructive',
+      });
+    } else {
+      toast({ title: tx('Email sent to {n} clients', { n: result?.sent ?? 0 }) });
+    }
   });
 
   const doArrived = () => run(async () => {
@@ -191,14 +224,35 @@ const ClothingAdminPanel = () => {
     <div className="nf-stack nf-clothing-admin">
       <article className="nf-card">
         <h3>{tx('Ordering rounds')}</h3>
-        {openRound ? (
+        {openRound && (
           <p>
             {tx('Open now: {name}', { name: openRound.name })}{' '}
             <button type="button" className="nf-pill is-quiet" disabled={busy} onClick={() => setConfirm({ kind: 'close', round: openRound })}>
               {tx('Close round')}
             </button>
           </p>
-        ) : (
+        )}
+        {openRound && notice && !notice.notified_at && (
+          <p>
+            <button type="button" className="nf-pill border-0" disabled={busy || notice.recipients === 0} onClick={() => setConfirm({ kind: 'notify', round: openRound, recipients: notice.recipients })}>
+              {tx('Notify clients by email')}
+            </button>
+          </p>
+        )}
+        {openRound && notice?.notified_at && (
+          <p>
+            {tx('Clients notified on {date}', { date: new Date(notice.notified_at).toLocaleDateString('de-CH') })}
+            {notice.recipients > 0 && (
+              <>
+                {' '}
+                <button type="button" className="nf-text-btn" disabled={busy} onClick={() => setConfirm({ kind: 'notify', round: openRound, recipients: notice.recipients })}>
+                  {tx('Notify the {n} clients who have not received it', { n: notice.recipients })}
+                </button>
+              </>
+            )}
+          </p>
+        )}
+        {!openRound && (
           <div className="nf-form nf-clothing-inline">
             <label htmlFor="clothing-round-name">{tx('No round is open. Name of the new round')}</label>
             <input id="clothing-round-name" value={newRoundName} placeholder={tx('e.g. December 2026')} onChange={(e) => setNewRoundName(e.target.value)} />
@@ -389,6 +443,9 @@ const ClothingAdminPanel = () => {
         {confirm?.kind === 'close' && (
           <p>{tx('Close the round "{name}"? Clients can no longer order, change or cancel. You can still add or change orders for clients here until the clothing arrives.', { name: confirm.round.name })}</p>
         )}
+        {confirm?.kind === 'notify' && (
+          <p>{tx('Email {n} clients that the round "{name}" is open? Each client receives it only once.', { n: confirm.recipients, name: confirm.round.name })}</p>
+        )}
         {confirm?.kind === 'arrived' && (
           <p>{tx('Send the invoices for "{name}"? Each of the {n} clients receives one invoice by email for everything they ordered in this round.', { name: confirm.round.name, n: confirm.round.clients })}</p>
         )}
@@ -408,6 +465,7 @@ const ClothingAdminPanel = () => {
               if (confirm?.kind === 'open') doOpen();
               if (confirm?.kind === 'close') doClose();
               if (confirm?.kind === 'arrived') doArrived();
+              if (confirm?.kind === 'notify') doNotify();
               if (confirm?.kind === 'unpaid') doPickedUp(confirm.bill, true);
               if (confirm?.kind === 'cancelOrder') doCancelOrder();
             }}

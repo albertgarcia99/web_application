@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { TOURNAMENTS_ENABLED } from '@/lib/featureFlags';
+import { syncClient } from '@/lib/clientNotifications';
 import LanguageFlag from './LanguageFlag';
 import NewLogo from './NewLogo';
 import WhatsAppBubble from './NewWhatsApp';
@@ -147,6 +148,12 @@ const NewLayoutShell = () => {
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const shellRef = useRef(null);
+
+  // Feature 018: remember the client's language for emails; welcome email for new accounts.
+  const userId = user?.id;
+  useEffect(() => {
+    if (!loading && userId) void syncClient(userId, code);
+  }, [loading, userId, code]);
 
   // Admin and coach screens are work tools: they stay without animation.
   const animated = !pathname.startsWith('/new/admin') && !pathname.startsWith('/new/coach');

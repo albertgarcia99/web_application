@@ -5,6 +5,7 @@
 
 import { CORS, createKidsDb } from '../_shared/kids/rest.ts';
 import { loadBexio, sendKidsEmail } from '../_shared/kids/billing-wiring.ts';
+import { sendResendBatch } from '../_shared/billing/mailer.ts';
 import { createPostgrestClothingRepo, issueClothingInvoiceAndNotify } from '../_shared/billing/clothing-billing.ts';
 import { createClothingAdminHandler } from './handler.ts';
 
@@ -19,6 +20,7 @@ let bexio: Awaited<ReturnType<typeof loadBexio>> | null = null;
 const handler = createClothingAdminHandler({
   db,
   log,
+  sendBatch: (inputs) => sendResendBatch(inputs),
   issueInvoiceAndNotify: async (billId) => {
     bexio ??= await loadBexio(SUPABASE_URL, SERVICE_ROLE_KEY);
     return await issueClothingInvoiceAndNotify({
