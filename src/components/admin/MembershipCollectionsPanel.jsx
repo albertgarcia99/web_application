@@ -2,6 +2,7 @@ import { useTx } from '@/pages/new-frontend/newLanguage';
 import { useCallback, useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import MembershipPaymentsByMonth from './MembershipPaymentsByMonth';
 import {
   COLLECTION_COPY,
   formatDiscountLine,
@@ -47,6 +48,8 @@ const MembershipCollectionsPanel = () => {
   }, [load]);
 
   return (
+    <>
+    <MembershipPaymentsByMonth />
     <Card className="bg-gray-900 border-gray-800 text-white">
       <CardHeader>
         <CardTitle>{tx('Collections')}</CardTitle>
@@ -101,6 +104,7 @@ const MembershipCollectionsPanel = () => {
         })}
       </CardContent>
     </Card>
+    </>
   );
 };
 
