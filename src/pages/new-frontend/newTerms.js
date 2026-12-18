@@ -80,8 +80,8 @@ export const TERMS = {
               {
                 text: '**Cancelling:** you can cancel from your profile or by telling the Academy.',
                 items: [
-                  'If you cancel **on or before the 20th**, your place lasts until the end of the current month and the next month is **not charged**.',
-                  'If you cancel **after the 20th**, the next month **is charged** and your place lasts until the end of that month.',
+                  'Notice is **one full month**: whatever day you cancel, the **following month is charged** and your place lasts until the end of that month.',
+                  'Example: if you cancel on any day in December, January is charged and February is not. If you cancel on 1 January, February is still charged.',
                 ],
               },
               'Cancelling a single session does **not** cancel the membership.',
@@ -282,8 +282,8 @@ export const TERMS = {
               {
                 text: '**Baja:** puedes darte de baja desde tu perfil o avisando a la Academia.',
                 items: [
-                  'Si te das de baja **hasta el día 20 incluido**, la plaza dura hasta el final del mes en curso y el mes siguiente **no se cobra**.',
-                  'Si te das de baja **después del día 20**, el mes siguiente **sí se cobra** y la plaza dura hasta el final de ese mes.',
+                  'El preaviso es de **un mes completo**: te des de baja el día que sea, **el mes siguiente se cobra** y la plaza dura hasta el final de ese mes.',
+                  'Ejemplo: si te das de baja cualquier día de diciembre, enero se cobra y febrero no. Si te das de baja el 1 de enero, febrero todavía se cobra.',
                 ],
               },
               'Cancelar una sesión suelta **no** da de baja la membresía.',
@@ -484,8 +484,8 @@ export const TERMS = {
               {
                 text: '**Kündigung:** Sie können im Profil oder bei der Academy kündigen.',
                 items: [
-                  'Kündigen Sie **bis und mit dem 20.**, bleibt Ihr Platz bis Ende des laufenden Monats, und der nächste Monat wird **nicht verrechnet**.',
-                  'Kündigen Sie **nach dem 20.**, wird der nächste Monat **noch verrechnet**, und Ihr Platz bleibt bis zu dessen Ende.',
+                  'Die Kündigungsfrist beträgt **einen ganzen Monat**: An welchem Tag Sie auch kündigen, **der folgende Monat wird verrechnet**, und Ihr Platz bleibt bis zu dessen Ende.',
+                  'Beispiel: Kündigen Sie an irgendeinem Tag im Dezember, wird der Januar verrechnet, der Februar nicht. Kündigen Sie am 1. Januar, wird der Februar noch verrechnet.',
                 ],
               },
               'Die Absage einer einzelnen Lektion kündigt die Mitgliedschaft **nicht**.',
@@ -686,8 +686,8 @@ export const TERMS = {
               {
                 text: '**Résiliation :** vous pouvez résilier depuis votre profil ou en prévenant l’Académie.',
                 items: [
-                  'Si vous résiliez **au plus tard le 20**, votre place dure jusqu’à la fin du mois en cours et le mois suivant **n’est pas facturé**.',
-                  'Si vous résiliez **après le 20**, le mois suivant **est facturé** et votre place dure jusqu’à la fin de ce mois.',
+                  'Le préavis est d’**un mois complet** : quel que soit le jour de la résiliation, **le mois suivant est facturé** et votre place dure jusqu’à la fin de ce mois.',
+                  'Exemple : si vous résiliez n’importe quel jour de décembre, janvier est facturé et février ne l’est pas. Si vous résiliez le 1er janvier, février est encore facturé.',
                 ],
               },
               'Annuler une séance **ne** résilie **pas** l’abonnement.',
@@ -888,8 +888,8 @@ export const TERMS = {
               {
                 text: '**Disdetta:** puoi disdire dal tuo profilo o avvisando l’Accademia.',
                 items: [
-                  'Se disdici **entro il 20 compreso**, il tuo posto dura fino alla fine del mese in corso e il mese successivo **non viene fatturato**.',
-                  'Se disdici **dopo il 20**, il mese successivo **viene fatturato** e il tuo posto dura fino alla fine di quel mese.',
+                  'Il preavviso è di **un mese intero**: in qualunque giorno disdici, **il mese successivo viene fatturato** e il tuo posto dura fino alla fine di quel mese.',
+                  'Esempio: se disdici in qualsiasi giorno di dicembre, gennaio viene fatturato e febbraio no. Se disdici il 1° gennaio, febbraio viene ancora fatturato.',
                 ],
               },
               'Annullare una singola lezione **non** disdice l’abbonamento.',
