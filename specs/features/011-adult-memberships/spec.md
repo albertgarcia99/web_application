@@ -18,6 +18,10 @@
 
 ## Clarifications
 
+### Session 2026-12-18 (supersedes the "20th of the month" cutoff below)
+
+- Q: How much notice does a client need to cancel? → A: **One full month** (owner decision). Whatever the day of month M, the membership ends on the last day of month M+1, and month M+1 is still charged. Example: cancelling on any day of December ends it on 31 January; cancelling on 1 January ends it on 28 February. Implemented by migration `0041_membership_one_month_notice.sql`; website and terms texts updated in all five languages. Earlier mentions of the 20th cutoff in this folder describe the old rule.
+
 ### Session 2026-10-05
 
 Answers given by the product owner on GitHub issue #14 (CLARIFICATION REQUIRED thread).

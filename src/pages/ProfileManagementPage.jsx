@@ -46,7 +46,7 @@ export function MyMembershipSection({ userId }) {
   }, [toast, userId]);
 
   const onCancel = async (membershipId) => {
-    if (!window.confirm(tx('Cancel this membership? The end date follows the 20th cutoff.'))) return;
+    if (!window.confirm(tx('Cancel this membership? Notice is one full month: the next month is still charged and your place lasts until its end.'))) return;
     setCancellingId(membershipId);
     try {
       await cancelMyMembership(membershipId);
