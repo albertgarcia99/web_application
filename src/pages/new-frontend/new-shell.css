@@ -519,6 +519,78 @@ html.nf-overlay body::-webkit-scrollbar {
 .nf-skin .text-red-400 { color: #9b3b3b !important; }
 .nf-skin .bg-green-500 { background: var(--nf-pistachio) !important; color: var(--nf-forest) !important; }
 
+/* Readable admin and account boxes on the light skin (owner request 2026-12-18).
+   The app theme is dark; inside .nf-skin the shared UI tokens switch to light
+   ones so hovers, muted text, tabs and outline buttons keep dark text on light. */
+.nf-skin {
+  --background: 0 0% 100%;
+  --foreground: 90 9% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 90 9% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 90 9% 15%;
+  --secondary: 90 20% 94%;
+  --secondary-foreground: 90 9% 15%;
+  --muted: 90 20% 94%;
+  --muted-foreground: 110 7% 38%;
+  --accent: 90 25% 92%;
+  --accent-foreground: 90 9% 15%;
+  --border: 90 22% 86%;
+  --input: 90 22% 80%;
+}
+.nf-skin .text-gray-500,
+.nf-skin .text-gray-600,
+.nf-skin .text-muted-foreground,
+.nf-skin input::placeholder,
+.nf-skin textarea::placeholder { color: var(--nf-muted) !important; }
+.nf-skin .text-foreground,
+.nf-skin .text-card-foreground,
+.nf-skin .text-popover-foreground,
+.nf-skin .text-accent-foreground,
+.nf-skin .text-secondary-foreground { color: var(--nf-ink) !important; }
+
+/* Pale text tones made for a dark background become dark tones of the same colour. */
+.nf-skin .text-green-200,
+.nf-skin .text-green-300,
+.nf-skin .text-green-600,
+.nf-skin .text-green-700 { color: #2f5d37 !important; }
+.nf-skin .text-red-200,
+.nf-skin .text-red-500,
+.nf-skin .text-red-700 { color: #9b3b3b !important; }
+.nf-skin .text-yellow-200,
+.nf-skin .text-yellow-300,
+.nf-skin .text-yellow-400,
+.nf-skin .text-yellow-400\/90,
+.nf-skin .text-yellow-800,
+.nf-skin .text-amber-200,
+.nf-skin .text-amber-300,
+.nf-skin .text-amber-400 { color: #7a5200 !important; }
+.nf-skin .text-blue-200,
+.nf-skin .text-blue-300,
+.nf-skin .text-blue-400 { color: #1f4f86 !important; }
+
+/* Dark labels and boxes become light tinted ones with dark text. */
+.nf-skin .bg-gray-700,
+.nf-skin .bg-gray-900\/60 { background-color: #eef2e8 !important; color: var(--nf-ink) !important; }
+.nf-skin .bg-green-900,
+.nf-skin .bg-green-500\/10,
+.nf-skin .bg-green-500\/15 { background-color: #e5f3e7 !important; color: #2f5d37 !important; }
+.nf-skin .bg-red-900,
+.nf-skin .bg-red-500\/10,
+.nf-skin .bg-red-500\/15,
+.nf-skin .hover\:bg-red-950:hover { background-color: #fbe9e9 !important; color: #9b3b3b !important; }
+.nf-skin .bg-yellow-900,
+.nf-skin .bg-yellow-500\/15,
+.nf-skin .bg-amber-900,
+.nf-skin .bg-amber-500\/15 { background-color: #fff4d6 !important; color: #7a5200 !important; }
+.nf-skin .bg-blue-900 { background-color: #e6eef8 !important; color: #1f4f86 !important; }
+.nf-skin .bg-gray-500\/15 { background-color: #eef0ec !important; color: var(--nf-ink) !important; }
+.nf-skin .border-yellow-700,
+.nf-skin .border-yellow-500\/40 { border-color: #e0c27a !important; }
+.nf-skin .border-red-800,
+.nf-skin .border-red-900 { border-color: #e3b4b4 !important; }
+.nf-skin .border-green-800 { border-color: #b9d6bd !important; }
+
 .nf-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
 .nf-check input { width: 18px; height: 18px; margin-top: 3px; }
 .nf-check small { display: block; font-weight: 500; color: var(--nf-muted); }
