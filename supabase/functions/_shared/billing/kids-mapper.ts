@@ -6,6 +6,7 @@
 import type { ContactInput, ExternalContactRef, InvoiceInput } from './accounting-provider.ts';
 import type { BexioConfig } from './bexio/bexio-mappers.ts';
 import { chf, kidsCopy, swissDate } from '../kids/kids-copy.ts';
+import { REMINDER_FEE_CHF } from './reminder-fee.ts';
 
 export interface KidsEnrolmentBillingRow {
   id: string;
@@ -55,9 +56,13 @@ export function kidsLateFeeApiReference(enrolmentId: string): string {
   return `agc:kids-enrolment:${enrolmentId}:late-fee`;
 }
 
-/** Late fee in CHF, rounded to the cent: late_fee_pct × total_amount. */
-export function kidsLateFeeAmount(e: Pick<KidsEnrolmentBillingRow, 'total_amount' | 'late_fee_pct'>): number {
-  return Math.round(cents(e.total_amount) * Number(e.late_fee_pct) / 100) / 100;
+/**
+ * Reminder fee in CHF for a semester invoice unpaid one month after its date:
+ * a fixed amount agreed in the Terms (owner decision 2026-12-27). The
+ * late_fee_pct setting is no longer used for the amount.
+ */
+export function kidsLateFeeAmount(_e: Pick<KidsEnrolmentBillingRow, 'total_amount' | 'late_fee_pct'>): number {
+  return REMINDER_FEE_CHF;
 }
 
 export function kidsEnrolmentToInvoiceInput(

@@ -26,7 +26,7 @@ describe('membership payments by month', () => {
     expect(paymentTotals(rows)).toEqual({ paid: 100, unpaid: 120, paidCount: 1, unpaidCount: 1 });
   });
 
-  it('puts the 10% surcharge in its month', () => {
+  it('puts the reminder fee in its month', () => {
     const rows = paymentRows(SUBJECTS, '2026-11');
     expect(rows.find((r) => r.kind === 'fee')).toMatchObject({ amount: 10, state: 'unpaid' });
   });

@@ -36,7 +36,7 @@ export function paymentMonths(subjects) {
   return [...months].sort().reverse();
 }
 
-/** One row per invoice of that month (the monthly price, or the 10% surcharge). */
+/** One row per invoice of that month (the monthly price, or the reminder fee). */
 export function paymentRows(subjects, month) {
   const rows = [];
   for (const s of subjects ?? []) {

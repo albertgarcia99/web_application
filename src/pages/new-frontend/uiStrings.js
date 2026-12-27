@@ -710,7 +710,7 @@ export const UI_STRINGS = {
   'Refresh': ['Actualizar', 'Aktualisieren', 'Actualiser', 'Aggiorna'],
   '{n} invoices': ['{n} facturas', '{n} Rechnungen', '{n} factures', '{n} fatture'],
   'Nothing to show for this month.': ['No hay nada que mostrar este mes.', 'Für diesen Monat gibt es nichts anzuzeigen.', 'Rien à afficher pour ce mois.', 'Niente da mostrare per questo mese.'],
-  '10% late surcharge': ['recargo del 10 % por retraso', '10 % Verzugszuschlag', 'majoration de 10 % pour retard', 'maggiorazione del 10% per ritardo'],
+  'Reminder fee': ['gasto de recordatorio', 'Mahngebühr', 'frais de rappel', 'spese di sollecito'],
   'Invoice not sent yet': ['Factura aún no enviada', 'Rechnung noch nicht versandt', 'Facture pas encore envoyée', 'Fattura non ancora inviata'],
   'Payment returned': ['Pago devuelto', 'Zahlung zurückgebucht', 'Paiement retourné', 'Pagamento restituito'],
 };

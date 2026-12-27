@@ -64,7 +64,7 @@ export const TERMS = {
               'All prices are in Swiss francs (CHF).',
               'Everything is paid **by invoice from CAG Padel Academy GmbH**, by **bank transfer** using the QR code on the invoice. The Academy does not take card payments or use online payment platforms.',
               'The invoice is sent by email when the booking or registration is confirmed.',
-              'Invoices other than memberships (single lessons, kids semesters, camps and trips) must be paid **within 30 days**. If they are still unpaid after that, a **10% surcharge** on the invoice amount is added.',
+              'Invoices other than memberships (single lessons, kids semesters, camps, trips and clothing) must be paid **within 30 days** of the invoice date. Payment reminders before that date are free. If an invoice is still unpaid after 30 days, you are in default and a **reminder fee of CHF 20** is added (once per unpaid invoice). From that date the Academy may also charge the statutory **default interest of 5% a year** (art. 104 of the Swiss Code of Obligations) and may recover unpaid amounts through debt collection proceedings.',
             ],
           },
         ],
@@ -76,7 +76,7 @@ export const TERMS = {
             ol: [
               'A membership gives a fixed place in a weekly group and renews automatically every month.',
               'The invoice for each month is issued **on the 1st of that month**.',
-              '**Non-payment:** if the invoice is still unpaid on the 1st of the following month, a **10% surcharge** on that month’s price is added. The membership continues and the following months are invoiced as usual until it is cancelled. The Academy may suspend the membership until it is paid.',
+              '**Non-payment:** each monthly invoice must be paid **by the last day of that month**. On the 20th you receive a free reminder. If the invoice is still unpaid on the 1st of the following month, you are in default and a **reminder fee of CHF 20** is added (once per unpaid invoice). The Academy may also charge the statutory **default interest of 5% a year** (art. 104 of the Swiss Code of Obligations) from that date. The membership continues and the following months are invoiced as usual until it is cancelled. The Academy may suspend the membership until it is paid and may recover unpaid amounts through debt collection proceedings.',
               {
                 text: '**Cancelling:** you can cancel from your profile or by telling the Academy.',
                 items: [
@@ -266,7 +266,7 @@ export const TERMS = {
               'Todos los precios están en francos suizos (CHF).',
               'Todo se paga **por factura de CAG Padel Academy GmbH**, por **transferencia bancaria** con el código QR de la factura. La Academia no cobra con tarjeta ni con plataformas de pago online.',
               'La factura se envía por email al confirmar la reserva o la inscripción.',
-              'Las facturas que no son de membresía (clases sueltas, semestre de niños, campus y viajes) se pagan en un **plazo de 30 días**. Si pasado ese plazo no están pagadas, se cobra un **recargo del 10 %** del importe de la factura.',
+              'Las facturas que no son de membresía (clases sueltas, semestre de niños, campus, viajes y ropa) se pagan en un **plazo de 30 días** desde la fecha de la factura. Los recordatorios de pago antes de esa fecha son gratuitos. Si pasados 30 días sigue sin pagar, quedas en mora y se cobra un **gasto de recordatorio de 20 CHF** (una sola vez por factura impagada). Desde esa fecha, la Academia también puede cobrar el **interés de demora legal del 5 % anual** (art. 104 del Código de Obligaciones suizo) y reclamar lo impagado por la vía de cobro oficial (Betreibung).',
             ],
           },
         ],
@@ -278,7 +278,7 @@ export const TERMS = {
             ol: [
               'La membresía da una plaza fija en un grupo semanal y se renueva sola cada mes.',
               '**El día 1 de cada mes** se emite la factura de ese mes.',
-              '**Impago:** si la factura sigue sin pagar el día 1 del mes siguiente, se cobra un **recargo del 10 %** del precio de ese mes. La membresía sigue y los meses siguientes se facturan igual hasta que se cancele. La Academia puede suspender la membresía hasta que se pague.',
+              '**Impago:** cada factura mensual se paga **hasta el último día de ese mes**. El día 20 recibes un recordatorio gratuito. Si la factura sigue sin pagar el día 1 del mes siguiente, quedas en mora y se cobra un **gasto de recordatorio de 20 CHF** (una sola vez por factura impagada). Desde esa fecha, la Academia también puede cobrar el **interés de demora legal del 5 % anual** (art. 104 del Código de Obligaciones suizo). La membresía sigue y los meses siguientes se facturan igual hasta que se cancele. La Academia puede suspender la membresía hasta que se pague y reclamar lo impagado por la vía de cobro oficial (Betreibung).',
               {
                 text: '**Baja:** puedes darte de baja desde tu perfil o avisando a la Academia.',
                 items: [
@@ -468,7 +468,7 @@ export const TERMS = {
               'Alle Preise sind in Schweizer Franken (CHF).',
               'Alles wird **per Rechnung der CAG Padel Academy GmbH** bezahlt, per **Banküberweisung** mit dem QR-Code auf der Rechnung. Die Academy nimmt keine Kartenzahlungen an und nutzt keine Online-Zahlungsplattformen.',
               'Die Rechnung wird bei Bestätigung der Buchung oder Anmeldung per E-Mail verschickt.',
-              'Rechnungen ausser Mitgliedschaften (Einzellektionen, Kindersemester, Camps und Reisen) sind **innert 30 Tagen** zu bezahlen. Sind sie danach noch offen, wird ein **Zuschlag von 10 %** des Rechnungsbetrags verrechnet.',
+              'Rechnungen ausser Mitgliedschaften (Einzellektionen, Kindersemester, Camps, Reisen und Bekleidung) sind **innert 30 Tagen** ab Rechnungsdatum zu bezahlen. Zahlungserinnerungen vor Ablauf der Frist sind kostenlos. Ist eine Rechnung nach 30 Tagen noch offen, befinden Sie sich in Verzug, und es wird eine **Mahngebühr von CHF 20** verrechnet (einmal pro offene Rechnung). Ab diesem Datum kann die Academy zudem den gesetzlichen **Verzugszins von 5 % pro Jahr** (Art. 104 OR) verlangen und offene Beträge auf dem Betreibungsweg einfordern.',
             ],
           },
         ],
@@ -480,7 +480,7 @@ export const TERMS = {
             ol: [
               'Die Mitgliedschaft gibt einen festen Platz in einer wöchentlichen Gruppe und verlängert sich jeden Monat automatisch.',
               'Die Rechnung für jeden Monat wird **am 1. des Monats** ausgestellt.',
-              '**Nichtzahlung:** Ist die Rechnung am 1. des Folgemonats noch offen, wird ein **Zuschlag von 10 %** des Monatspreises verrechnet. Die Mitgliedschaft läuft weiter, und die folgenden Monate werden wie gewohnt verrechnet, bis sie gekündigt wird. Die Academy kann die Mitgliedschaft bis zur Zahlung sperren.',
+              '**Nichtzahlung:** Jede Monatsrechnung ist **bis zum letzten Tag des betreffenden Monats** zu bezahlen. Am 20. erhalten Sie eine kostenlose Zahlungserinnerung. Ist die Rechnung am 1. des Folgemonats noch offen, befinden Sie sich in Verzug, und es wird eine **Mahngebühr von CHF 20** verrechnet (einmal pro offene Rechnung). Ab diesem Datum kann die Academy zudem den gesetzlichen **Verzugszins von 5 % pro Jahr** (Art. 104 OR) verlangen. Die Mitgliedschaft läuft weiter, und die folgenden Monate werden wie gewohnt verrechnet, bis sie gekündigt wird. Die Academy kann die Mitgliedschaft bis zur Zahlung sperren und offene Beträge auf dem Betreibungsweg einfordern.',
               {
                 text: '**Kündigung:** Sie können im Profil oder bei der Academy kündigen.',
                 items: [
@@ -670,7 +670,7 @@ export const TERMS = {
               'Tous les prix sont en francs suisses (CHF).',
               'Tout se paie **sur facture de CAG Padel Academy GmbH**, par **virement bancaire** avec le code QR de la facture. L’Académie n’accepte pas les cartes et n’utilise pas de plateforme de paiement en ligne.',
               'La facture est envoyée par e-mail à la confirmation de la réservation ou de l’inscription.',
-              'Les factures autres que les abonnements (cours à l’unité, semestres enfants, camps et voyages) se paient **dans les 30 jours**. Si elles ne sont pas payées après ce délai, une **majoration de 10 %** du montant de la facture s’ajoute.',
+              'Les factures autres que les abonnements (cours à l’unité, semestres enfants, camps, voyages et vêtements) se paient **dans les 30 jours** suivant la date de facture. Les rappels de paiement avant l’échéance sont gratuits. Si une facture n’est toujours pas payée après 30 jours, vous êtes en demeure et des **frais de rappel de CHF 20** s’ajoutent (une seule fois par facture impayée). À partir de cette date, l’Académie peut aussi demander l’**intérêt moratoire légal de 5 % par an** (art. 104 du Code des obligations) et recouvrer les montants impayés par voie de poursuite.',
             ],
           },
         ],
@@ -682,7 +682,7 @@ export const TERMS = {
             ol: [
               'L’abonnement donne une place fixe dans un groupe hebdomadaire et se renouvelle automatiquement chaque mois.',
               'La facture de chaque mois est émise **le 1er de ce mois**.',
-              '**Non-paiement :** si la facture n’est toujours pas payée le 1er du mois suivant, une **majoration de 10 %** du prix de ce mois s’ajoute. L’abonnement continue et les mois suivants sont facturés normalement jusqu’à sa résiliation. L’Académie peut suspendre l’abonnement jusqu’au paiement.',
+              '**Non-paiement :** chaque facture mensuelle se paie **au plus tard le dernier jour de ce mois**. Le 20, vous recevez un rappel gratuit. Si la facture n’est toujours pas payée le 1er du mois suivant, vous êtes en demeure et des **frais de rappel de CHF 20** s’ajoutent (une seule fois par facture impayée). À partir de cette date, l’Académie peut aussi demander l’**intérêt moratoire légal de 5 % par an** (art. 104 du Code des obligations). L’abonnement continue et les mois suivants sont facturés normalement jusqu’à sa résiliation. L’Académie peut suspendre l’abonnement jusqu’au paiement et recouvrer les montants impayés par voie de poursuite.',
               {
                 text: '**Résiliation :** vous pouvez résilier depuis votre profil ou en prévenant l’Académie.',
                 items: [
@@ -872,7 +872,7 @@ export const TERMS = {
               'Tutti i prezzi sono in franchi svizzeri (CHF).',
               'Tutto si paga **con fattura di CAG Padel Academy GmbH**, tramite **bonifico bancario** con il codice QR della fattura. L’Accademia non accetta carte e non usa piattaforme di pagamento online.',
               'La fattura viene inviata per email alla conferma della prenotazione o dell’iscrizione.',
-              'Le fatture diverse dagli abbonamenti (lezioni singole, semestri bambini, campi e viaggi) si pagano **entro 30 giorni**. Se dopo questo termine non sono pagate, si aggiunge un **supplemento del 10 %** dell’importo della fattura.',
+              'Le fatture diverse dagli abbonamenti (lezioni singole, semestri bambini, campi, viaggi e abbigliamento) si pagano **entro 30 giorni** dalla data della fattura. I promemoria di pagamento prima della scadenza sono gratuiti. Se dopo 30 giorni una fattura non è ancora pagata, sei in mora e si aggiungono **spese di sollecito di CHF 20** (una sola volta per fattura non pagata). Da quella data l’Accademia può anche chiedere l’**interesse di mora legale del 5 % annuo** (art. 104 del Codice delle obbligazioni) e recuperare gli importi non pagati tramite esecuzione.',
             ],
           },
         ],
@@ -884,7 +884,7 @@ export const TERMS = {
             ol: [
               'L’abbonamento dà un posto fisso in un gruppo settimanale e si rinnova automaticamente ogni mese.',
               'La fattura di ogni mese viene emessa **il 1° di quel mese**.',
-              '**Mancato pagamento:** se la fattura non è ancora pagata il 1° del mese successivo, si aggiunge un **supplemento del 10 %** del prezzo di quel mese. L’abbonamento continua e i mesi successivi vengono fatturati normalmente fino alla disdetta. L’Accademia può sospendere l’abbonamento fino al pagamento.',
+              '**Mancato pagamento:** ogni fattura mensile si paga **entro l’ultimo giorno di quel mese**. Il 20 ricevi un promemoria gratuito. Se la fattura non è ancora pagata il 1° del mese successivo, sei in mora e si aggiungono **spese di sollecito di CHF 20** (una sola volta per fattura non pagata). Da quella data l’Accademia può anche chiedere l’**interesse di mora legale del 5 % annuo** (art. 104 del Codice delle obbligazioni). L’abbonamento continua e i mesi successivi vengono fatturati normalmente fino alla disdetta. L’Accademia può sospendere l’abbonamento fino al pagamento e recuperare gli importi non pagati tramite esecuzione.',
               {
                 text: '**Disdetta:** puoi disdire dal tuo profilo o avvisando l’Accademia.',
                 items: [
