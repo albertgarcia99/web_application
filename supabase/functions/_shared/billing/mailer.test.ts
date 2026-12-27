@@ -98,7 +98,8 @@ Deno.test('kids emails: subject and body in the registration language, escaped',
     name: 'M', child: 'Ana', semester: 'S', documentNr: 'RE-7', total: '500.00', lateFeePct: '10',
   });
   assertEquals(reminder.subject.includes('RE-7'), true);
-  assertEquals(reminder.html.includes('10 %'), true);
+  assertEquals(reminder.html.includes('CHF 20.00'), true);
+  assertEquals(reminder.html.includes('10 %'), false);
 
   const fee = kidsLateFeeEmail('IT', {
     name: 'M', child: 'Ana', semester: 'S', documentNr: 'RE-7', feeDocumentNr: 'RE-8', fee: '50.00',

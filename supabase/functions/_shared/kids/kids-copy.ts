@@ -186,18 +186,18 @@ const EN: KidsCopy = {
       wrap(`<p>Hello ${esc(p.name)},</p><p>${esc(p.child)} has been placed for ${esc(p.semester)}:</p>${list(p.schedule)}<p>First week: ${esc(p.startWeek)} · ${p.sessions} sessions · total CHF ${esc(p.total)}.</p><p>The invoice ${esc(p.documentNr)} is attached. School holidays and school-free days on these days are not charged.</p>`),
     reminderSubject: (nr) => `Reminder: invoice ${nr}`,
     reminderHtml: (p) =>
-      wrap(`<p>Hello ${esc(p.name)},</p><p>We have not yet received the payment of invoice ${esc(p.documentNr)} (CHF ${esc(p.total)}) for ${esc(p.child)}, ${esc(p.semester)}.</p><p>If it is still unpaid one month after the invoice date, a late fee of ${esc(p.lateFeePct)} % will be charged. If you have already paid, please ignore this message.</p>`),
-    lateFeeSubject: (nr) => `Late fee for invoice ${nr}`,
+      wrap(`<p>Hello ${esc(p.name)},</p><p>We have not yet received the payment of invoice ${esc(p.documentNr)} (CHF ${esc(p.total)}) for ${esc(p.child)}, ${esc(p.semester)}.</p><p>If it is still unpaid one month after the invoice date, a reminder fee of CHF 20.00 will be charged, as set out in our Terms and Conditions. If you have already paid, please ignore this message.</p>`),
+    lateFeeSubject: (nr) => `Reminder fee for invoice ${nr}`,
     lateFeeHtml: (p) =>
-      wrap(`<p>Hello ${esc(p.name)},</p><p>Invoice ${esc(p.documentNr)} for ${esc(p.child)}, ${esc(p.semester)}, is still unpaid one month after the invoice date. As announced, we charge a late fee of CHF ${esc(p.fee)} (invoice ${esc(p.feeDocumentNr)}, attached).</p>`),
+      wrap(`<p>Hello ${esc(p.name)},</p><p>Invoice ${esc(p.documentNr)} for ${esc(p.child)}, ${esc(p.semester)}, is still unpaid one month after the invoice date. As set out in our Terms and Conditions, we charge a reminder fee of CHF ${esc(p.fee)} (invoice ${esc(p.feeDocumentNr)}, attached).</p>`),
   },
   invoice: {
     title: (s, c) => `Kids Academy ${s} — ${c}`,
     sessions: (n, r, m, d, w) => `${n} sessions × CHF ${r} (${m} min, ${d} ${d === 1 ? 'day' : 'days'}/week, from ${w})`,
     sibling: (pct) => `Sibling discount ${pct} %`,
     adjustment: (r) => `Adjustment: ${r}`,
-    lateFeeTitle: (s, c) => `Late fee Kids Academy ${s} — ${c}`,
-    lateFee: (pct, nr) => `Late fee ${pct} % — invoice ${nr}`,
+    lateFeeTitle: (s, c) => `Reminder fee Kids Academy ${s} — ${c}`,
+    lateFee: (_pct, nr) => `Reminder fee — invoice ${nr}`,
   },
 };
 
@@ -277,18 +277,18 @@ const ES: KidsCopy = {
       wrap(`<p>Hola ${esc(p.name)}:</p><p>${esc(p.child)} ya tiene grupo para ${esc(p.semester)}:</p>${list(p.schedule)}<p>Primera semana: ${esc(p.startWeek)} · ${p.sessions} clases · total CHF ${esc(p.total)}.</p><p>Adjuntamos la factura ${esc(p.documentNr)}. Las vacaciones y los días sin colegio que caen en estos días no se cobran.</p>`),
     reminderSubject: (nr) => `Recordatorio: factura ${nr}`,
     reminderHtml: (p) =>
-      wrap(`<p>Hola ${esc(p.name)}:</p><p>Todavía no hemos recibido el pago de la factura ${esc(p.documentNr)} (CHF ${esc(p.total)}) de ${esc(p.child)}, ${esc(p.semester)}.</p><p>Si sigue sin pagar un mes después de la fecha de la factura, se cobrará un recargo del ${esc(p.lateFeePct)} %. Si ya has pagado, ignora este mensaje.</p>`),
-    lateFeeSubject: (nr) => `Recargo por la factura ${nr}`,
+      wrap(`<p>Hola ${esc(p.name)}:</p><p>Todavía no hemos recibido el pago de la factura ${esc(p.documentNr)} (CHF ${esc(p.total)}) de ${esc(p.child)}, ${esc(p.semester)}.</p><p>Si sigue sin pagar un mes después de la fecha de la factura, se cobrará un gasto de recordatorio de CHF 20.00, según nuestras condiciones. Si ya has pagado, ignora este mensaje.</p>`),
+    lateFeeSubject: (nr) => `Gasto de recordatorio de la factura ${nr}`,
     lateFeeHtml: (p) =>
-      wrap(`<p>Hola ${esc(p.name)}:</p><p>La factura ${esc(p.documentNr)} de ${esc(p.child)}, ${esc(p.semester)}, sigue sin pagar un mes después de su fecha. Como avisamos, cobramos un recargo de CHF ${esc(p.fee)} (factura ${esc(p.feeDocumentNr)}, adjunta).</p>`),
+      wrap(`<p>Hola ${esc(p.name)}:</p><p>La factura ${esc(p.documentNr)} de ${esc(p.child)}, ${esc(p.semester)}, sigue sin pagar un mes después de su fecha. Según nuestras condiciones, cobramos un gasto de recordatorio de CHF ${esc(p.fee)} (factura ${esc(p.feeDocumentNr)}, adjunta).</p>`),
   },
   invoice: {
     title: (s, c) => `Kids Academy ${s} — ${c}`,
     sessions: (n, r, m, d, w) => `${n} clases × CHF ${r} (${m} min, ${d} ${d === 1 ? 'día' : 'días'}/semana, desde ${w})`,
     sibling: (pct) => `Descuento hermanos ${pct} %`,
     adjustment: (r) => `Ajuste: ${r}`,
-    lateFeeTitle: (s, c) => `Recargo Kids Academy ${s} — ${c}`,
-    lateFee: (pct, nr) => `Recargo ${pct} % — factura ${nr}`,
+    lateFeeTitle: (s, c) => `Gasto de recordatorio Kids Academy ${s} — ${c}`,
+    lateFee: (_pct, nr) => `Gasto de recordatorio — factura ${nr}`,
   },
 };
 
@@ -368,18 +368,18 @@ const DE: KidsCopy = {
       wrap(`<p>Guten Tag ${esc(p.name)}</p><p>${esc(p.child)} ist für ${esc(p.semester)} eingeteilt:</p>${list(p.schedule)}<p>Erste Woche: ${esc(p.startWeek)} · ${p.sessions} Lektionen · Total CHF ${esc(p.total)}.</p><p>Die Rechnung ${esc(p.documentNr)} ist angehängt. Schulferien und schulfreie Tage an diesen Tagen werden nicht verrechnet.</p>`),
     reminderSubject: (nr) => `Erinnerung: Rechnung ${nr}`,
     reminderHtml: (p) =>
-      wrap(`<p>Guten Tag ${esc(p.name)}</p><p>Die Zahlung der Rechnung ${esc(p.documentNr)} (CHF ${esc(p.total)}) für ${esc(p.child)}, ${esc(p.semester)}, ist noch nicht eingegangen.</p><p>Ist sie einen Monat nach dem Rechnungsdatum noch offen, wird ein Zuschlag von ${esc(p.lateFeePct)} % verrechnet. Falls Sie bereits bezahlt haben, betrachten Sie diese Nachricht als gegenstandslos.</p>`),
-    lateFeeSubject: (nr) => `Zuschlag zur Rechnung ${nr}`,
+      wrap(`<p>Guten Tag ${esc(p.name)}</p><p>Die Zahlung der Rechnung ${esc(p.documentNr)} (CHF ${esc(p.total)}) für ${esc(p.child)}, ${esc(p.semester)}, ist noch nicht eingegangen.</p><p>Ist sie einen Monat nach dem Rechnungsdatum noch offen, wird gemäss unseren AGB eine Mahngebühr von CHF 20.00 verrechnet. Falls Sie bereits bezahlt haben, betrachten Sie diese Nachricht als gegenstandslos.</p>`),
+    lateFeeSubject: (nr) => `Mahngebühr zur Rechnung ${nr}`,
     lateFeeHtml: (p) =>
-      wrap(`<p>Guten Tag ${esc(p.name)}</p><p>Die Rechnung ${esc(p.documentNr)} für ${esc(p.child)}, ${esc(p.semester)}, ist einen Monat nach dem Rechnungsdatum noch offen. Wie angekündigt verrechnen wir einen Zuschlag von CHF ${esc(p.fee)} (Rechnung ${esc(p.feeDocumentNr)}, im Anhang).</p>`),
+      wrap(`<p>Guten Tag ${esc(p.name)}</p><p>Die Rechnung ${esc(p.documentNr)} für ${esc(p.child)}, ${esc(p.semester)}, ist einen Monat nach dem Rechnungsdatum noch offen. Gemäss unseren AGB verrechnen wir eine Mahngebühr von CHF ${esc(p.fee)} (Rechnung ${esc(p.feeDocumentNr)}, im Anhang).</p>`),
   },
   invoice: {
     title: (s, c) => `Kids Academy ${s} — ${c}`,
     sessions: (n, r, m, d, w) => `${n} Lektionen × CHF ${r} (${m} Min., ${d} ${d === 1 ? 'Tag' : 'Tage'}/Woche, ab ${w})`,
     sibling: (pct) => `Geschwisterrabatt ${pct} %`,
     adjustment: (r) => `Anpassung: ${r}`,
-    lateFeeTitle: (s, c) => `Zuschlag Kids Academy ${s} — ${c}`,
-    lateFee: (pct, nr) => `Zuschlag ${pct} % — Rechnung ${nr}`,
+    lateFeeTitle: (s, c) => `Mahngebühr Kids Academy ${s} — ${c}`,
+    lateFee: (_pct, nr) => `Mahngebühr — Rechnung ${nr}`,
   },
 };
 
@@ -459,18 +459,18 @@ const FR: KidsCopy = {
       wrap(`<p>Bonjour ${esc(p.name)},</p><p>${esc(p.child)} a un groupe pour ${esc(p.semester)} :</p>${list(p.schedule)}<p>Première semaine : ${esc(p.startWeek)} · ${p.sessions} séances · total CHF ${esc(p.total)}.</p><p>La facture ${esc(p.documentNr)} est jointe. Les vacances et les jours sans école tombant ces jours-là ne sont pas facturés.</p>`),
     reminderSubject: (nr) => `Rappel : facture ${nr}`,
     reminderHtml: (p) =>
-      wrap(`<p>Bonjour ${esc(p.name)},</p><p>Nous n'avons pas encore reçu le paiement de la facture ${esc(p.documentNr)} (CHF ${esc(p.total)}) pour ${esc(p.child)}, ${esc(p.semester)}.</p><p>Si elle est encore impayée un mois après la date de facture, une majoration de ${esc(p.lateFeePct)} % sera facturée. Si vous avez déjà payé, merci d'ignorer ce message.</p>`),
-    lateFeeSubject: (nr) => `Majoration pour la facture ${nr}`,
+      wrap(`<p>Bonjour ${esc(p.name)},</p><p>Nous n'avons pas encore reçu le paiement de la facture ${esc(p.documentNr)} (CHF ${esc(p.total)}) pour ${esc(p.child)}, ${esc(p.semester)}.</p><p>Si elle est encore impayée un mois après la date de facture, des frais de rappel de CHF 20.00 seront facturés, conformément à nos conditions. Si vous avez déjà payé, merci d'ignorer ce message.</p>`),
+    lateFeeSubject: (nr) => `Frais de rappel pour la facture ${nr}`,
     lateFeeHtml: (p) =>
-      wrap(`<p>Bonjour ${esc(p.name)},</p><p>La facture ${esc(p.documentNr)} pour ${esc(p.child)}, ${esc(p.semester)}, est toujours impayée un mois après sa date. Comme annoncé, nous facturons une majoration de CHF ${esc(p.fee)} (facture ${esc(p.feeDocumentNr)}, jointe).</p>`),
+      wrap(`<p>Bonjour ${esc(p.name)},</p><p>La facture ${esc(p.documentNr)} pour ${esc(p.child)}, ${esc(p.semester)}, est toujours impayée un mois après sa date. Conformément à nos conditions, nous facturons des frais de rappel de CHF ${esc(p.fee)} (facture ${esc(p.feeDocumentNr)}, jointe).</p>`),
   },
   invoice: {
     title: (s, c) => `Kids Academy ${s} — ${c}`,
     sessions: (n, r, m, d, w) => `${n} séances × CHF ${r} (${m} min, ${d} ${d === 1 ? 'jour' : 'jours'}/semaine, dès le ${w})`,
     sibling: (pct) => `Rabais fratrie ${pct} %`,
     adjustment: (r) => `Ajustement : ${r}`,
-    lateFeeTitle: (s, c) => `Majoration Kids Academy ${s} — ${c}`,
-    lateFee: (pct, nr) => `Majoration ${pct} % — facture ${nr}`,
+    lateFeeTitle: (s, c) => `Frais de rappel Kids Academy ${s} — ${c}`,
+    lateFee: (_pct, nr) => `Frais de rappel — facture ${nr}`,
   },
 };
 
@@ -550,18 +550,18 @@ const IT: KidsCopy = {
       wrap(`<p>Buongiorno ${esc(p.name)},</p><p>${esc(p.child)} ha un gruppo per ${esc(p.semester)}:</p>${list(p.schedule)}<p>Prima settimana: ${esc(p.startWeek)} · ${p.sessions} lezioni · totale CHF ${esc(p.total)}.</p><p>In allegato la fattura ${esc(p.documentNr)}. Le vacanze e i giorni senza scuola in questi giorni non vengono fatturati.</p>`),
     reminderSubject: (nr) => `Promemoria: fattura ${nr}`,
     reminderHtml: (p) =>
-      wrap(`<p>Buongiorno ${esc(p.name)},</p><p>non abbiamo ancora ricevuto il pagamento della fattura ${esc(p.documentNr)} (CHF ${esc(p.total)}) per ${esc(p.child)}, ${esc(p.semester)}.</p><p>Se un mese dopo la data della fattura risulta ancora non pagata, verrà addebitata una maggiorazione del ${esc(p.lateFeePct)} %. Se ha già pagato, ignori questo messaggio.</p>`),
-    lateFeeSubject: (nr) => `Maggiorazione per la fattura ${nr}`,
+      wrap(`<p>Buongiorno ${esc(p.name)},</p><p>non abbiamo ancora ricevuto il pagamento della fattura ${esc(p.documentNr)} (CHF ${esc(p.total)}) per ${esc(p.child)}, ${esc(p.semester)}.</p><p>Se un mese dopo la data della fattura risulta ancora non pagata, verranno addebitate spese di sollecito di CHF 20.00, come previsto dalle nostre condizioni. Se ha già pagato, ignori questo messaggio.</p>`),
+    lateFeeSubject: (nr) => `Spese di sollecito per la fattura ${nr}`,
     lateFeeHtml: (p) =>
-      wrap(`<p>Buongiorno ${esc(p.name)},</p><p>la fattura ${esc(p.documentNr)} per ${esc(p.child)}, ${esc(p.semester)}, risulta ancora non pagata un mese dopo la sua data. Come annunciato, addebitiamo una maggiorazione di CHF ${esc(p.fee)} (fattura ${esc(p.feeDocumentNr)}, allegata).</p>`),
+      wrap(`<p>Buongiorno ${esc(p.name)},</p><p>la fattura ${esc(p.documentNr)} per ${esc(p.child)}, ${esc(p.semester)}, risulta ancora non pagata un mese dopo la sua data. Come previsto dalle nostre condizioni, addebitiamo spese di sollecito di CHF ${esc(p.fee)} (fattura ${esc(p.feeDocumentNr)}, allegata).</p>`),
   },
   invoice: {
     title: (s, c) => `Kids Academy ${s} — ${c}`,
     sessions: (n, r, m, d, w) => `${n} lezioni × CHF ${r} (${m} min, ${d} ${d === 1 ? 'giorno' : 'giorni'}/settimana, dal ${w})`,
     sibling: (pct) => `Sconto fratelli ${pct} %`,
     adjustment: (r) => `Rettifica: ${r}`,
-    lateFeeTitle: (s, c) => `Maggiorazione Kids Academy ${s} — ${c}`,
-    lateFee: (pct, nr) => `Maggiorazione ${pct} % — fattura ${nr}`,
+    lateFeeTitle: (s, c) => `Spese di sollecito Kids Academy ${s} — ${c}`,
+    lateFee: (_pct, nr) => `Spese di sollecito — fattura ${nr}`,
   },
 };
 

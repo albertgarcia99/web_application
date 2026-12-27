@@ -233,8 +233,8 @@ const profile = {
   EN: {
     title: 'Kids Academy', empty: 'No Kids enrolment yet.', register: 'Register a child',
     chooseStartWeek: 'Registered — choose the start week', groups: 'Days and times', notAssigned: 'The academy will assign the days soon.',
-    sessions: 'Sessions', estimated: 'estimated', total: 'Total', invoice: 'Invoice', lateFeeInvoice: 'Late-fee invoice',
-    openInvoice: 'Open invoice', registrationPdf: 'Registration (PDF)', reminderSent: 'Payment reminder sent on', lateFee: 'Late fee',
+    sessions: 'Sessions', estimated: 'estimated', total: 'Total', invoice: 'Invoice', lateFeeInvoice: 'Reminder-fee invoice',
+    openInvoice: 'Open invoice', registrationPdf: 'Registration (PDF)', reminderSent: 'Payment reminder sent on', lateFee: 'Reminder fee',
     continues: 'Continues next semester',
     cannotCancel: 'The current semester cannot be cancelled. Switch this off if your child will not continue next semester.',
     enrolFor: 'Enrol for {semester}', confirmAnswers: 'Are the answers of the registration form still correct? If something changed, fill in a new form.',
@@ -243,8 +243,8 @@ const profile = {
   ES: {
     title: 'Kids Academy', empty: 'Aún no hay ninguna inscripción Kids.', register: 'Inscribir a un niño o niña',
     chooseStartWeek: 'Inscrito/a — elige la semana de inicio', groups: 'Días y horario', notAssigned: 'La academia asignará los días pronto.',
-    sessions: 'Clases', estimated: 'estimado', total: 'Total', invoice: 'Factura', lateFeeInvoice: 'Factura del recargo',
-    openInvoice: 'Abrir factura', registrationPdf: 'Inscripción (PDF)', reminderSent: 'Recordatorio de pago enviado el', lateFee: 'Recargo',
+    sessions: 'Clases', estimated: 'estimado', total: 'Total', invoice: 'Factura', lateFeeInvoice: 'Factura del gasto de recordatorio',
+    openInvoice: 'Abrir factura', registrationPdf: 'Inscripción (PDF)', reminderSent: 'Recordatorio de pago enviado el', lateFee: 'Gasto de recordatorio',
     continues: 'Continúa el próximo semestre',
     cannotCancel: 'El semestre en curso no se puede anular. Desactívalo si tu hijo o hija no continuará el próximo semestre.',
     enrolFor: 'Inscribir para {semester}', confirmAnswers: '¿Siguen siendo correctas las respuestas del formulario? Si algo ha cambiado, rellena uno nuevo.',
@@ -263,8 +263,8 @@ const profile = {
   FR: {
     title: 'Kids Academy', empty: 'Aucune inscription Kids pour le moment.', register: 'Inscrire un enfant',
     chooseStartWeek: 'Inscrit(e) — choisir la semaine de début', groups: 'Jours et horaires', notAssigned: "L'académie attribuera bientôt les jours.",
-    sessions: 'Séances', estimated: 'estimé', total: 'Total', invoice: 'Facture', lateFeeInvoice: 'Facture des frais de retard',
-    openInvoice: 'Ouvrir la facture', registrationPdf: 'Inscription (PDF)', reminderSent: 'Rappel de paiement envoyé le', lateFee: 'Frais de retard',
+    sessions: 'Séances', estimated: 'estimé', total: 'Total', invoice: 'Facture', lateFeeInvoice: 'Facture des frais de rappel',
+    openInvoice: 'Ouvrir la facture', registrationPdf: 'Inscription (PDF)', reminderSent: 'Rappel de paiement envoyé le', lateFee: 'Frais de rappel',
     continues: 'Continue le semestre prochain',
     cannotCancel: "Le semestre en cours ne peut pas être annulé. Désactivez ceci si votre enfant ne continue pas le semestre prochain.",
     enrolFor: 'Inscrire pour {semester}', confirmAnswers: 'Les réponses du formulaire sont-elles toujours correctes ? Si quelque chose a changé, remplissez un nouveau formulaire.',
@@ -273,8 +273,8 @@ const profile = {
   IT: {
     title: 'Kids Academy', empty: 'Ancora nessuna iscrizione Kids.', register: 'Iscrivere un bambino',
     chooseStartWeek: 'Iscritto/a — scegliere la settimana di inizio', groups: 'Giorni e orari', notAssigned: "L'accademia assegnerà presto i giorni.",
-    sessions: 'Lezioni', estimated: 'stimato', total: 'Totale', invoice: 'Fattura', lateFeeInvoice: 'Fattura della mora',
-    openInvoice: 'Apri fattura', registrationPdf: 'Iscrizione (PDF)', reminderSent: 'Promemoria di pagamento inviato il', lateFee: 'Mora',
+    sessions: 'Lezioni', estimated: 'stimato', total: 'Totale', invoice: 'Fattura', lateFeeInvoice: 'Fattura delle spese di sollecito',
+    openInvoice: 'Apri fattura', registrationPdf: 'Iscrizione (PDF)', reminderSent: 'Promemoria di pagamento inviato il', lateFee: 'Spese di sollecito',
     continues: 'Continua il prossimo semestre',
     cannotCancel: 'Il semestre in corso non si può annullare. Disattivi questa opzione se suo figlio o sua figlia non continuerà il prossimo semestre.',
     enrolFor: 'Iscrivere per {semester}', confirmAnswers: 'Le risposte del modulo sono ancora corrette? Se qualcosa è cambiato, compili un nuovo modulo.',

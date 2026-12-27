@@ -93,12 +93,12 @@ Deno.test('semester invoice: refuses amounts that do not add up, or no final amo
   assertThrows(() => kidsEnrolmentToInvoiceInput({ ...ENROLMENT, sessions: null }, { externalId: '1' }, CONFIG, NOW));
 });
 
-Deno.test('late fee: one line, pct × total rounded to the cent, own api reference', () => {
-  assertEquals(kidsLateFeeAmount(ENROLMENT), 137.65);
-  assertEquals(kidsLateFeeAmount({ total_amount: '522.55', late_fee_pct: '10' }), 52.26);
+Deno.test('late fee: one line, fixed CHF 20 reminder fee, own api reference', () => {
+  assertEquals(kidsLateFeeAmount(ENROLMENT), 20);
+  assertEquals(kidsLateFeeAmount({ total_amount: '522.55', late_fee_pct: '10' }), 20);
   const input = kidsLateFeeToInvoiceInput({ ...ENROLMENT, invoice_document_nr: 'RE-00012' }, { externalId: '77' }, CONFIG, NOW);
   assertEquals(input.apiReference, `agc:kids-enrolment:${ENROLMENT.id}:late-fee`);
-  assertEquals(input.lines, [{ text: 'Late fee 10 % — invoice RE-00012', amount: 1, unitPrice: 137.65 }]);
+  assertEquals(input.lines, [{ text: 'Reminder fee — invoice RE-00012', amount: 1, unitPrice: 20 }]);
 });
 
 Deno.test('billing address contact: street, postcode and city from free text', () => {

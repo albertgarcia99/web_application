@@ -11,8 +11,10 @@
 export const ACADEMY_TIME_ZONE = 'Europe/Zurich';
 export const REMINDER_DAY = 20;
 export const REMINDER_HOUR = 8;
+import { REMINDER_FEE_CHF } from './reminder-fee.ts';
+
 /** Fixed reminder fee for an unpaid month, agreed in the Terms (migration 0042). */
-export const REMINDER_FEE = 20;
+export const REMINDER_FEE = REMINDER_FEE_CHF;
 
 export interface ZurichParts {
   year: number;

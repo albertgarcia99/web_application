@@ -243,18 +243,18 @@ Deno.test('semester invoice: Bexio down → pending operation, no document; retr
   assertEquals(repo.operations.get(`kids-enrolment:${E_ID}:invoice:v1`)?.attempts, 2);
 });
 
-Deno.test('late fee: 10 % of the total, once, refers to the semester invoice number', async () => {
+Deno.test('late fee: fixed CHF 20 reminder fee, once, refers to the semester invoice number', async () => {
   const provider = makeProvider();
   const repo = makeRepo();
   const deps = { provider, repo, config: CONFIG };
   await assertRejects(() => issueKidsLateFee(deps, E_ID), KidsNotBillableError, 'cannot get a late fee');
   await issueInvoiceForKidsEnrolment(deps, E_ID);
   const fee = await issueKidsLateFee(deps, E_ID);
-  assertEquals(fee.amount, 50);
+  assertEquals(fee.amount, 20);
   assertEquals(fee.document.api_reference, `agc:kids-enrolment:${E_ID}:late-fee`);
   assertEquals(provider.inputs[1].lines.length, 1);
   assert(provider.inputs[1].lines[0].text.includes('RE-1'));
-  assert(repo.events.includes('mark_fee:50'));
+  assert(repo.events.includes('mark_fee:20'));
   assertEquals(repo.operations.get(`kids-enrolment:${E_ID}:late-fee:v1`)?.kind, 'kids_late_fee_issue');
   const again = await issueKidsLateFee(deps, E_ID);
   assertEquals(again.reused, true);
