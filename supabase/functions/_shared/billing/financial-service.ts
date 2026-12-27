@@ -888,7 +888,7 @@ export function membershipIntentFromRow(row: MembershipIntentDbRow | null): Memb
   if (!row || !subject) return null;
   const charge = firstOf(row.membership_charge_intents);
   const label = row.claim_kind === 'cancel_fee'
-    ? `${subject.display_label} late payment fee (10%)`
+    ? `${subject.display_label} reminder fee`
     : subject.display_label;
   return {
     id: row.id,

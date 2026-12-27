@@ -5,13 +5,14 @@
  *
  * Notices only. Nothing in this module decides a charge, a fee or a
  * Membership change (FR-037). The fee shown in the reminder is a preview of
- * the F1.09 rule (10% of the month), not the fee itself (research R-14).
+ * the rule in migration 0042 (a fixed CHF 20 reminder fee), not the fee itself.
  */
 
 export const ACADEMY_TIME_ZONE = 'Europe/Zurich';
 export const REMINDER_DAY = 20;
 export const REMINDER_HOUR = 8;
-export const FEE_RATE = 0.1;
+/** Fixed reminder fee for an unpaid month, agreed in the Terms (migration 0042). */
+export const REMINDER_FEE = 20;
 
 export interface ZurichParts {
   year: number;
@@ -81,9 +82,9 @@ export function classifyForReminder(
   return 'skip';
 }
 
-/** 10% of the month amount, rounded to 0.05 CHF (Swiss cash rounding). */
-export function feePreview(amount: number): number {
-  return Math.round(amount * FEE_RATE * 20) / 20;
+/** The reminder fee added if the month is still unpaid: fixed, whatever the amount. */
+export function feePreview(_amount: number): number {
+  return REMINDER_FEE;
 }
 
 /**
@@ -209,13 +210,13 @@ export function reminderEmailHtml(opts: {
   const dueDe = `1. ${nextMonthDe}`;
   return `<p>${helloEn}</p>
 <p>Our records show that your membership invoice${nr} for <strong>${month}</strong> (<strong>${amount}</strong>) is still open.</p>
-<p>Please pay it before <strong>${dueEn}</strong>. If it is still unpaid on ${dueEn}, a fee of 10% (<strong>${fee}</strong>) is added and your place for ${nextMonth} is not renewed.</p>
+<p>Please pay it before <strong>${dueEn}</strong>. If it is still unpaid on ${dueEn}, a reminder fee of <strong>${fee}</strong> is added, as set out in our Terms and Conditions. Your membership continues as usual.</p>
 <p>The invoice is attached again as a PDF. Please pay by bank transfer using the Swiss QR code on the last page. If you have already paid in the last few days, please ignore this message.</p>
 <p>Thank you,<br/>AGC Padel Academy</p>
 <hr />
 <p>${helloDe}</p>
 <p>Ihre Mitgliedschaftsrechnung${nr} für <strong>${monthDe}</strong> (<strong>${amount}</strong>) ist bei uns noch offen.</p>
-<p>Bitte bezahlen Sie sie vor dem <strong>${dueDe}</strong>. Ist sie am ${dueDe} noch offen, wird eine Gebühr von 10% (<strong>${fee}</strong>) erhoben und Ihr Platz für ${nextMonthDe} wird nicht verlängert.</p>
+<p>Bitte bezahlen Sie sie vor dem <strong>${dueDe}</strong>. Ist sie am ${dueDe} noch offen, wird gemäss unseren AGB eine Mahngebühr von <strong>${fee}</strong> erhoben. Ihre Mitgliedschaft läuft normal weiter.</p>
 <p>Die Rechnung ist nochmals als PDF angehängt. Bitte überweisen Sie den Betrag mit dem Swiss-QR-Code auf der letzten Seite. Falls Sie in den letzten Tagen bereits bezahlt haben, betrachten Sie diese Nachricht bitte als gegenstandslos.</p>
 <p>Vielen Dank,<br/>AGC Padel Academy</p>`;
 }

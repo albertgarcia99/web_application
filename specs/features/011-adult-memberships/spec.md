@@ -18,6 +18,10 @@
 
 ## Clarifications
 
+### Session 2026-12-27 (supersedes the "10% fee" below)
+
+- Q: What is charged when a month stays unpaid? → A: Owner asked for "lo más legal posible" under Swiss law. Each monthly invoice is due by the last day of its month; the reminder on the 20th is free; if still unpaid on the 1st of the next month the client is in default (art. 102 CO) and a **fixed reminder fee of CHF 20** is added once per unpaid invoice, as agreed in the Terms. The Terms also state the statutory **5 % default interest a year** (art. 104 CO), which the Academy may claim but the system does not bill automatically, and that unpaid amounts may be recovered through debt collection (Betreibung). The membership keeps running (0035). Implemented by migration `0042_membership_fixed_reminder_fee.sql`, the reminder email, the fee invoice label, and the website and terms texts in five languages. Reason: a reminder or percentage surcharge is valid only when agreed beforehand and a court may reduce an excessive one (art. 163 CO); a small fixed fee (CHF 20–30 is common practice) is easier to defend than 10 % of a CHF 240–490 month. Non-membership invoices (kids semesters, camps, single lessons) still carry the 10 % rule and are not changed here.
+
 ### Session 2026-12-18 (supersedes the "20th of the month" cutoff below)
 
 - Q: How much notice does a client need to cancel? → A: **One full month** (owner decision). Whatever the day of month M, the membership ends on the last day of month M+1, and month M+1 is still charged. Example: cancelling on any day of December ends it on 31 January; cancelling on 1 January ends it on 28 February. Implemented by migration `0041_membership_one_month_notice.sql`; website and terms texts updated in all five languages. Earlier mentions of the 20th cutoff in this folder describe the old rule.

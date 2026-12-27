@@ -76,7 +76,7 @@ export const TERMS = {
             ol: [
               'A membership gives a fixed place in a weekly group and renews automatically every month.',
               'The invoice for each month is issued **on the 1st of that month**.',
-              '**Non-payment:** if the invoice is still unpaid on the 1st of the following month, a **10% surcharge** on that month’s price is added. The membership continues and the following months are invoiced as usual until it is cancelled. The Academy may suspend the membership until it is paid.',
+              '**Non-payment:** each monthly invoice must be paid **by the last day of that month**. On the 20th you receive a free reminder. If the invoice is still unpaid on the 1st of the following month, you are in default and a **reminder fee of CHF 20** is added (once per unpaid invoice). The Academy may also charge the statutory **default interest of 5% a year** (art. 104 of the Swiss Code of Obligations) from that date. The membership continues and the following months are invoiced as usual until it is cancelled. The Academy may suspend the membership until it is paid and may recover unpaid amounts through debt collection proceedings.',
               {
                 text: '**Cancelling:** you can cancel from your profile or by telling the Academy.',
                 items: [
@@ -278,7 +278,7 @@ export const TERMS = {
             ol: [
               'La membresía da una plaza fija en un grupo semanal y se renueva sola cada mes.',
               '**El día 1 de cada mes** se emite la factura de ese mes.',
-              '**Impago:** si la factura sigue sin pagar el día 1 del mes siguiente, se cobra un **recargo del 10 %** del precio de ese mes. La membresía sigue y los meses siguientes se facturan igual hasta que se cancele. La Academia puede suspender la membresía hasta que se pague.',
+              '**Impago:** cada factura mensual se paga **hasta el último día de ese mes**. El día 20 recibes un recordatorio gratuito. Si la factura sigue sin pagar el día 1 del mes siguiente, quedas en mora y se cobra un **gasto de recordatorio de 20 CHF** (una sola vez por factura impagada). Desde esa fecha, la Academia también puede cobrar el **interés de demora legal del 5 % anual** (art. 104 del Código de Obligaciones suizo). La membresía sigue y los meses siguientes se facturan igual hasta que se cancele. La Academia puede suspender la membresía hasta que se pague y reclamar lo impagado por la vía de cobro oficial (Betreibung).',
               {
                 text: '**Baja:** puedes darte de baja desde tu perfil o avisando a la Academia.',
                 items: [
@@ -480,7 +480,7 @@ export const TERMS = {
             ol: [
               'Die Mitgliedschaft gibt einen festen Platz in einer wöchentlichen Gruppe und verlängert sich jeden Monat automatisch.',
               'Die Rechnung für jeden Monat wird **am 1. des Monats** ausgestellt.',
-              '**Nichtzahlung:** Ist die Rechnung am 1. des Folgemonats noch offen, wird ein **Zuschlag von 10 %** des Monatspreises verrechnet. Die Mitgliedschaft läuft weiter, und die folgenden Monate werden wie gewohnt verrechnet, bis sie gekündigt wird. Die Academy kann die Mitgliedschaft bis zur Zahlung sperren.',
+              '**Nichtzahlung:** Jede Monatsrechnung ist **bis zum letzten Tag des betreffenden Monats** zu bezahlen. Am 20. erhalten Sie eine kostenlose Zahlungserinnerung. Ist die Rechnung am 1. des Folgemonats noch offen, befinden Sie sich in Verzug, und es wird eine **Mahngebühr von CHF 20** verrechnet (einmal pro offene Rechnung). Ab diesem Datum kann die Academy zudem den gesetzlichen **Verzugszins von 5 % pro Jahr** (Art. 104 OR) verlangen. Die Mitgliedschaft läuft weiter, und die folgenden Monate werden wie gewohnt verrechnet, bis sie gekündigt wird. Die Academy kann die Mitgliedschaft bis zur Zahlung sperren und offene Beträge auf dem Betreibungsweg einfordern.',
               {
                 text: '**Kündigung:** Sie können im Profil oder bei der Academy kündigen.',
                 items: [
@@ -682,7 +682,7 @@ export const TERMS = {
             ol: [
               'L’abonnement donne une place fixe dans un groupe hebdomadaire et se renouvelle automatiquement chaque mois.',
               'La facture de chaque mois est émise **le 1er de ce mois**.',
-              '**Non-paiement :** si la facture n’est toujours pas payée le 1er du mois suivant, une **majoration de 10 %** du prix de ce mois s’ajoute. L’abonnement continue et les mois suivants sont facturés normalement jusqu’à sa résiliation. L’Académie peut suspendre l’abonnement jusqu’au paiement.',
+              '**Non-paiement :** chaque facture mensuelle se paie **au plus tard le dernier jour de ce mois**. Le 20, vous recevez un rappel gratuit. Si la facture n’est toujours pas payée le 1er du mois suivant, vous êtes en demeure et des **frais de rappel de CHF 20** s’ajoutent (une seule fois par facture impayée). À partir de cette date, l’Académie peut aussi demander l’**intérêt moratoire légal de 5 % par an** (art. 104 du Code des obligations). L’abonnement continue et les mois suivants sont facturés normalement jusqu’à sa résiliation. L’Académie peut suspendre l’abonnement jusqu’au paiement et recouvrer les montants impayés par voie de poursuite.',
               {
                 text: '**Résiliation :** vous pouvez résilier depuis votre profil ou en prévenant l’Académie.',
                 items: [
@@ -884,7 +884,7 @@ export const TERMS = {
             ol: [
               'L’abbonamento dà un posto fisso in un gruppo settimanale e si rinnova automaticamente ogni mese.',
               'La fattura di ogni mese viene emessa **il 1° di quel mese**.',
-              '**Mancato pagamento:** se la fattura non è ancora pagata il 1° del mese successivo, si aggiunge un **supplemento del 10 %** del prezzo di quel mese. L’abbonamento continua e i mesi successivi vengono fatturati normalmente fino alla disdetta. L’Accademia può sospendere l’abbonamento fino al pagamento.',
+              '**Mancato pagamento:** ogni fattura mensile si paga **entro l’ultimo giorno di quel mese**. Il 20 ricevi un promemoria gratuito. Se la fattura non è ancora pagata il 1° del mese successivo, sei in mora e si aggiungono **spese di sollecito di CHF 20** (una sola volta per fattura non pagata). Da quella data l’Accademia può anche chiedere l’**interesse di mora legale del 5 % annuo** (art. 104 del Codice delle obbligazioni). L’abbonamento continua e i mesi successivi vengono fatturati normalmente fino alla disdetta. L’Accademia può sospendere l’abbonamento fino al pagamento e recuperare gli importi non pagati tramite esecuzione.',
               {
                 text: '**Disdetta:** puoi disdire dal tuo profilo o avvisando l’Accademia.',
                 items: [

@@ -76,11 +76,9 @@ Deno.test('cancel-fee claims and other months are never reminded', () => {
   assertEquals(classifyForReminder({ claimKind: 'month', periodKey: '2026-11', intentStatus: 'invoiced' }, PERIOD), 'skip');
 });
 
-Deno.test('fee preview is 10% rounded to 0.05 CHF', () => {
-  assertEquals(feePreview(200), 20);
-  assertEquals(feePreview(185), 18.5);
-  assertEquals(feePreview(123.4), 12.35);
-  assertEquals(feePreview(99.9), 10);
+Deno.test('fee preview is the fixed CHF 20 reminder fee', () => {
+  assertEquals(feePreview(240), 20);
+  assertEquals(feePreview(490), 20);
 });
 
 Deno.test('invoice email only for issued claims created after the cutoff', () => {
@@ -146,7 +144,9 @@ Deno.test('reminder email names month, amount, invoice number, the fee in CHF an
   assertStringIncludes(html, 'December 2026');
   assertStringIncludes(html, '185.00 CHF');
   assertStringIncludes(html, 'RE-1001');
-  assertStringIncludes(html, '18.50 CHF');
+  assertStringIncludes(html, '20.00 CHF');
+  assertStringIncludes(html, 'Mahngebühr');
+  assert(!html.includes('not renewed'));
   assertStringIncludes(html, '1 January 2027');
   assertStringIncludes(html, 'January 2027');
   assertStringIncludes(html, 'Hallo Anna,');

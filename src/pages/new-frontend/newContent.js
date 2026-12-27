@@ -154,7 +154,7 @@ const EN = {
         bullets: [
           'A membership gives you a **fixed place in a weekly group**.',
           'You receive an **invoice on the 1st of every month**. Pay it by bank transfer using the QR code on the invoice.',
-          "If the invoice is still unpaid on the 1st of the next month, a **fee of 10%** of that month's price is added. The membership continues and the next month is invoiced as usual until it is cancelled.",
+          'Pay it **by the end of that month**. On the 20th you get a free reminder. If it is still unpaid on the 1st of the next month, a **reminder fee of CHF 20** is added. The membership continues and the next month is invoiced as usual until it is cancelled.',
           '**Leaving:** cancelling needs **one full month’s notice**. The month after you cancel is still charged and your place lasts until it ends. For example, if you cancel in December, January is still charged and February is not.',
           '**Holidays:** Aargau public holidays and academy holidays are **not charged**. They are taken off that month’s invoice.',
         ],
@@ -333,7 +333,7 @@ const ES = {
         bullets: [
           'La membresía te da una **plaza fija en un grupo semanal**.',
           'Recibes una **factura el día 1 de cada mes**. Se paga por transferencia con el código QR de la factura.',
-          'Si la factura sigue sin pagar el día 1 del mes siguiente, se añade un **recargo del 10 %** del precio de ese mes. La membresía sigue y el mes siguiente se factura igual hasta que se cancele.',
+          'Págala **antes de que acabe ese mes**. El día 20 recibes un recordatorio gratuito. Si sigue sin pagar el día 1 del mes siguiente, se añade un **gasto de recordatorio de 20 CHF**. La membresía sigue y el mes siguiente se factura igual hasta que se cancele.',
           '**Darse de baja:** hay que avisar con **un mes completo de antelación**. El mes siguiente a la baja se cobra y tu plaza dura hasta que termine. Por ejemplo, si te das de baja en diciembre, enero se cobra y febrero ya no.',
           '**Festivos:** los festivos de Argovia y las vacaciones de la academia **no se cobran**. Se descuentan de la factura de ese mes.',
         ],
@@ -512,7 +512,7 @@ const DE = {
         bullets: [
           'Eine Mitgliedschaft gibt Ihnen einen **festen Platz in einer wöchentlichen Gruppe**.',
           'Sie erhalten **am 1. jedes Monats eine Rechnung**. Bezahlen Sie sie per Banküberweisung mit dem QR-Code auf der Rechnung.',
-          'Ist die Rechnung am 1. des Folgemonats noch offen, wird eine **Gebühr von 10 %** des Monatspreises verrechnet. Die Mitgliedschaft läuft weiter, und der nächste Monat wird wie gewohnt verrechnet, bis sie gekündigt wird.',
+          'Bezahlen Sie sie **bis Ende des Monats**. Am 20. erhalten Sie eine kostenlose Erinnerung. Ist sie am 1. des Folgemonats noch offen, wird eine **Mahngebühr von CHF 20** verrechnet. Die Mitgliedschaft läuft weiter, und der nächste Monat wird wie gewohnt verrechnet, bis sie gekündigt wird.',
           '**Kündigung:** Es gilt eine Kündigungsfrist von **einem ganzen Monat**. Der Monat nach der Kündigung wird noch verrechnet, und Ihr Platz bleibt bis zu dessen Ende. Beispiel: Kündigen Sie im Dezember, wird der Januar noch verrechnet, der Februar nicht mehr.',
           '**Feiertage:** Aargauer Feiertage und Ferientage der Academy werden **nicht verrechnet**. Sie werden von der Rechnung des Monats abgezogen.',
         ],
@@ -691,7 +691,7 @@ const FR = {
         bullets: [
           'L’abonnement vous donne une **place fixe dans un groupe hebdomadaire**.',
           'Vous recevez une **facture le 1er de chaque mois**. Payez-la par virement bancaire avec le code QR de la facture.',
-          'Si la facture n’est toujours pas payée le 1er du mois suivant, des **frais de 10 %** du prix de ce mois s’ajoutent. L’abonnement continue et le mois suivant est facturé normalement jusqu’à sa résiliation.',
+          'Payez-la **avant la fin du mois**. Le 20, vous recevez un rappel gratuit. Si elle n’est toujours pas payée le 1er du mois suivant, des **frais de rappel de CHF 20** s’ajoutent. L’abonnement continue et le mois suivant est facturé normalement jusqu’à sa résiliation.',
           '**Résiliation :** le préavis est d’**un mois complet**. Le mois qui suit la résiliation est encore facturé et votre place dure jusqu’à sa fin. Par exemple, si vous résiliez en décembre, janvier est encore facturé et février ne l’est plus.',
           '**Jours fériés :** les jours fériés d’Argovie et les vacances de l’académie **ne sont pas facturés**. Ils sont déduits de la facture du mois.',
         ],
@@ -870,7 +870,7 @@ const IT = {
         bullets: [
           'L’abbonamento ti dà un **posto fisso in un gruppo settimanale**.',
           'Ricevi una **fattura il 1° di ogni mese**. Pagala con bonifico bancario usando il codice QR della fattura.',
-          'Se la fattura non è ancora pagata il 1° del mese successivo, si aggiunge una **penale del 10 %** del prezzo di quel mese. L’abbonamento continua e il mese successivo viene fatturato normalmente fino alla disdetta.',
+          'Pagala **entro la fine del mese**. Il 20 ricevi un promemoria gratuito. Se non è ancora pagata il 1° del mese successivo, si aggiungono **spese di sollecito di CHF 20**. L’abbonamento continua e il mese successivo viene fatturato normalmente fino alla disdetta.',
           '**Disdetta:** il preavviso è di **un mese intero**. Il mese successivo alla disdetta viene comunque fatturato e il tuo posto dura fino alla sua fine. Per esempio, se disdici a dicembre, gennaio viene fatturato e febbraio no.',
           '**Festivi:** i giorni festivi dell’Argovia e le vacanze dell’accademia **non si pagano**. Vengono tolti dalla fattura del mese.',
         ],

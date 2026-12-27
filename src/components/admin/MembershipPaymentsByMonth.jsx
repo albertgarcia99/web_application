@@ -122,7 +122,7 @@ const MembershipPaymentsByMonth = () => {
                   <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                     <span>
                       {r.label}
-                      {r.kind === 'fee' ? <span className="ml-2 text-xs text-gray-400">{tx('10% late surcharge')}</span> : null}
+                      {r.kind === 'fee' ? <span className="ml-2 text-xs text-gray-400">{tx('Reminder fee')}</span> : null}
                     </span>
                     <span className="flex items-center gap-3">
                       <span className="text-gray-300">{chf(r.amount)}</span>
