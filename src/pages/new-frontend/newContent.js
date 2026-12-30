@@ -157,6 +157,7 @@ const EN = {
           'Pay it **by the end of that month**. On the 20th you get a free reminder. If it is still unpaid on the 1st of the next month, a **reminder fee of CHF 20** is added. The membership continues and the next month is invoiced as usual until it is cancelled.',
           '**Leaving:** cancelling needs **one full month’s notice**. The month after you cancel is still charged and your place lasts until it ends. For example, if you cancel in December, January is still charged and February is not.',
           '**Holidays:** Aargau public holidays and academy holidays are **not charged**. They are taken off that month’s invoice.',
+          '**Memberships for 1, 2 or 3 people:** one fixed monthly price for **4 sessions a month**. The price is the same whether the month has 4 or 5 weeks. A holiday is only taken off the invoice if fewer than 4 sessions are left that month.',
         ],
       },
       {
@@ -336,6 +337,7 @@ const ES = {
           'Págala **antes de que acabe ese mes**. El día 20 recibes un recordatorio gratuito. Si sigue sin pagar el día 1 del mes siguiente, se añade un **gasto de recordatorio de 20 CHF**. La membresía sigue y el mes siguiente se factura igual hasta que se cancele.',
           '**Darse de baja:** hay que avisar con **un mes completo de antelación**. El mes siguiente a la baja se cobra y tu plaza dura hasta que termine. Por ejemplo, si te das de baja en diciembre, enero se cobra y febrero ya no.',
           '**Festivos:** los festivos de Argovia y las vacaciones de la academia **no se cobran**. Se descuentan de la factura de ese mes.',
+          '**Membresías de 1, 2 o 3 personas:** un precio fijo al mes por **4 entrenos al mes**. El precio es el mismo tenga el mes 4 o 5 semanas. Un festivo solo se descuenta de la factura si ese mes quedan menos de 4 entrenos.',
         ],
       },
       {
@@ -515,6 +517,7 @@ const DE = {
           'Bezahlen Sie sie **bis Ende des Monats**. Am 20. erhalten Sie eine kostenlose Erinnerung. Ist sie am 1. des Folgemonats noch offen, wird eine **Mahngebühr von CHF 20** verrechnet. Die Mitgliedschaft läuft weiter, und der nächste Monat wird wie gewohnt verrechnet, bis sie gekündigt wird.',
           '**Kündigung:** Es gilt eine Kündigungsfrist von **einem ganzen Monat**. Der Monat nach der Kündigung wird noch verrechnet, und Ihr Platz bleibt bis zu dessen Ende. Beispiel: Kündigen Sie im Dezember, wird der Januar noch verrechnet, der Februar nicht mehr.',
           '**Feiertage:** Aargauer Feiertage und Ferientage der Academy werden **nicht verrechnet**. Sie werden von der Rechnung des Monats abgezogen.',
+          '**Mitgliedschaften für 1, 2 oder 3 Personen:** ein fixer Monatspreis für **4 Trainings pro Monat**. Der Preis ist gleich, ob der Monat 4 oder 5 Wochen hat. Ein Feiertag wird nur abgezogen, wenn in diesem Monat weniger als 4 Trainings übrig bleiben.',
         ],
       },
       {
@@ -694,6 +697,7 @@ const FR = {
           'Payez-la **avant la fin du mois**. Le 20, vous recevez un rappel gratuit. Si elle n’est toujours pas payée le 1er du mois suivant, des **frais de rappel de CHF 20** s’ajoutent. L’abonnement continue et le mois suivant est facturé normalement jusqu’à sa résiliation.',
           '**Résiliation :** le préavis est d’**un mois complet**. Le mois qui suit la résiliation est encore facturé et votre place dure jusqu’à sa fin. Par exemple, si vous résiliez en décembre, janvier est encore facturé et février ne l’est plus.',
           '**Jours fériés :** les jours fériés d’Argovie et les vacances de l’académie **ne sont pas facturés**. Ils sont déduits de la facture du mois.',
+          '**Abonnements pour 1, 2 ou 3 personnes :** un prix mensuel fixe pour **4 entraînements par mois**. Le prix est le même que le mois compte 4 ou 5 semaines. Un jour férié n’est déduit que s’il reste moins de 4 entraînements ce mois-là.',
         ],
       },
       {
@@ -873,6 +877,7 @@ const IT = {
           'Pagala **entro la fine del mese**. Il 20 ricevi un promemoria gratuito. Se non è ancora pagata il 1° del mese successivo, si aggiungono **spese di sollecito di CHF 20**. L’abbonamento continua e il mese successivo viene fatturato normalmente fino alla disdetta.',
           '**Disdetta:** il preavviso è di **un mese intero**. Il mese successivo alla disdetta viene comunque fatturato e il tuo posto dura fino alla sua fine. Per esempio, se disdici a dicembre, gennaio viene fatturato e febbraio no.',
           '**Festivi:** i giorni festivi dell’Argovia e le vacanze dell’accademia **non si pagano**. Vengono tolti dalla fattura del mese.',
+          '**Abbonamenti per 1, 2 o 3 persone:** un prezzo mensile fisso per **4 allenamenti al mese**. Il prezzo è lo stesso se il mese ha 4 o 5 settimane. Un giorno festivo viene tolto dalla fattura solo se quel mese restano meno di 4 allenamenti.',
         ],
       },
       {

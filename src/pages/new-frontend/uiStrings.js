@@ -507,6 +507,8 @@ export const UI_STRINGS = {
   '1 group/week': ['1 grupo/semana', '1 Gruppe/Woche', '1 groupe/semaine', '1 gruppo/settimana'],
   '2 lessons/month': ['2 clases/mes', '2 Lektionen/Monat', '2 cours/mois', '2 lezioni/mese'],
   '1 lesson/week (Price/person)': ['1 clase/semana (precio por persona)', '1 Lektion/Woche (Preis pro Person)', '1 cours/semaine (prix par personne)', '1 lezione/settimana (prezzo a persona)'],
+  '4 lessons/month': ['4 entrenos/mes', '4 Trainings/Monat', '4 entraînements/mois', '4 allenamenti/mese'],
+  '4 lessons/month (Price/person)': ['4 entrenos/mes (precio por persona)', '4 Trainings/Monat (Preis pro Person)', '4 entraînements/mois (prix par personne)', '4 allenamenti/mese (prezzo a persona)'],
   '1 lesson/week': ['1 clase/semana', '1 Lektion/Woche', '1 cours/semaine', '1 lezione/settimana'],
   'Group of 4': ['Grupo de 4', 'Gruppe zu 4', 'Groupe de 4', 'Gruppo da 4'],
   'Group of 4 (Weekend)': ['Grupo de 4 (fin de semana)', 'Gruppe zu 4 (Wochenende)', 'Groupe de 4 (week-end)', 'Gruppo da 4 (weekend)'],
