@@ -1,0 +1,302 @@
+# Feature Specification: Trips to La Ràpita (bookable training weeks)
+
+**Feature Branch**: `sdd/019-trips`
+
+**Created**: 2026-12-31
+
+**Status**: Draft, waiting for owner approval
+
+**Input**: Decision of the product owner in conversation, 2026-12-31 (no GitHub issue; none of the issues in `AGCPadelAcademy/web_application` covers trips). The owner wants the trips to La Ràpita (Ebro Delta, Spain) to be booked on the website: fixed weeks with limited places, plus a request for other dates for closed groups.
+
+> **Forward spec (delta).** Invoicing, the QR bank-transfer slip, Bexio and automatic payment matching stay as in [`007-bexio-integration`](../007-bexio-integration/spec.md). Client identity stays as in [`009-client-management`](../009-client-management/spec.md). Saved children, and the closest existing pattern (dates, capacity, registration, invoice), come from [`010-padel-camps`](../010-padel-camps/spec.md). Admin access stays as in [`008-roles-and-permissions`](../008-roles-and-permissions/spec.md). This spec supersedes `FEAT-TRP-001` (trips are marketing only) for the new website. Pages live only under `/new`.
+
+---
+
+## Clarifications
+
+### Session 2026-12-31 (owner decisions)
+
+- Q: Fixed weeks or free dates? → A: **Fixed weeks**, plus a request for other dates for closed groups that the academy accepts or refuses.
+- Q: "Viatges d'estany"? → A: This year's trips, meaning all of 2027.
+- Q: Which weeks? → A: Spring, the second week of summer, the last week of summer, and autumn. Not Sportferien 2027, which is too close. An extra week in between was left to our advice: none in the first year. The admin can add one at any time.
+- Q: Saturday to Saturday? → A: **No, too long. Tuesday to Saturday.**
+- Q: Training days? → A: **Wednesday, Thursday and Friday**, 2 h in the morning and 1.5 h of match play in the afternoon (10.5 h). Tuesday is arrival, Saturday is departure.
+- Q: Places? → A: **Maximum 16, minimum 8.**
+- Q: Who books the hotel? → A: **Each client.** The academy sells only the training.
+- Q: Can children travel alone? → A: **No.** Only with a responsible adult.
+- Q: Price? → A: **CHF 490 per person**, training only. It replaces CHF 890 with hotel, the single-room supplement and the family price.
+- Q: When is it paid? → A: Nothing at registration. **When 8 people are registered the trip is confirmed and the full invoice is issued.**
+- Q: When is a trip without the minimum cancelled? → A: **4 weeks before the start** (not 6). The week is then free, for example for a kids camp.
+- Q: Payment term? → A: 30 days, but **never later than 7 days before the trip starts**.
+- Q: Cancellations? → A: **Keep the current rule** (no cancellation and no refund, except illness with a medical certificate, full amount). Added: if the academy cancels, everything paid is refunded; a participant who cannot travel may pass the place to someone else.
+- Q: Family discount? → A: **Removed.**
+- Q: Which club? → A: **Not settled.** Candidate: Complex Esportiu Bahiamar, La Ràpita. The club is entered per trip.
+
+### Trips for 2027
+
+| Trip | Arrival (Tue) | Training (Wed–Fri) | Departure (Sat) | Decision date (28 days before) |
+|---|---|---|---|---|
+| Spring | 20 April | 21–23 April | 24 April | 23 March |
+| Summer 1 | 13 July | 14–16 July | 17 July | 15 June |
+| Summer 2 | 3 August | 4–6 August | 7 August | 6 July |
+| Autumn | 12 October | 13–15 October | 16 October | 14 September |
+
+All four fall inside the [Villmergen school holidays](https://www.schule-villmergen.ch/_docn/517639/260526_Ferienplan_der_Schule_Villmergen.pdf) (read 2026-12-31). These are initial data entered by the admin, not fixed rules.
+
+---
+
+## Legal context (not legal advice)
+
+Checked against the Swiss [Package Travel Act, SR 944.3](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1993/3152_3152_3152/20210820/de/html/fedlex-data-admin-ch-eli-cc-1993-3152_3152_3152-20210820-de-html-9.html) (version of 20 August 2021).
+
+- A package combines at least two of transport, accommodation and another substantial tourist service, arranged in advance, at one total price, for more than 24 hours or including a night (Art. 1). Invoicing the parts separately does not avoid the law (Art. 1 para. 2). It applies to whoever organises packages "not only occasionally" (Art. 2).
+- The offer published today (hotel and training for CHF 890) looks like a package. That would bring written information and contract duties (Art. 4–6), limits on price increases (Art. 7), refund rights if the organiser changes or cancels (Art. 8–11), liability for the hotel (Art. 14–16), and a duty to secure clients' money against insolvency (Art. 18).
+- With the owner's decision, the academy sells one service, the training, and each client arranges transport and hotel. **Our reading is that this is probably not a package**, as long as the academy does not sell, book, collect money for, or price the hotel or transport (FR-005).
+- > **Assumption:** this reading must be confirmed by the owner's adviser **before the first payment is taken**. If the adviser disagrees, this spec returns to the owner before launch.
+- As good practice in any case, the spec adopts a stated minimum and decision date, a full refund if the academy cancels, transfer of the place, and an emergency contact.
+
+---
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 — The admin publishes a trip (Priority: P1)
+
+The admin creates a trip with its dates, club, schedule, price, maximum and minimum places, decision date and practical information, and publishes it. It appears on the Trips page without any code change.
+
+**Why this priority**: Without published trips there is nothing to book.
+
+**Independent Test**: Create the autumn trip, publish it and see it on the Trips page; unpublish it and see it disappear.
+
+**Acceptance Scenarios**:
+
+1. **Given** a new trip, **When** the admin enters the start date, **Then** 16 places, a minimum of 8, CHF 490 and a decision date 28 days before are proposed and can be changed.
+2. **Given** a trip without a club, **When** the admin tries to publish it, **Then** it is refused with an explanation.
+3. **Given** a trip with registrations, **When** the admin changes the price, **Then** existing registrations keep the price they accepted.
+4. **Given** a person who is not an admin, **When** they try to create or change a trip, **Then** it is refused.
+
+---
+
+### User Story 2 — A visitor finds a trip and understands what is included (Priority: P1)
+
+A visitor sees the upcoming trips with dates, training days, price, places left and state. The page says clearly that flight, hotel and car are not included, and advises **not to buy them until the trip is confirmed**.
+
+**Why this priority**: The page published today offers a hotel at a price that no longer applies.
+
+**Independent Test**: Open the Trips page in each of the five languages and check that no text mentions CHF 890, CHF 845, CHF 350 or an included hotel.
+
+**Acceptance Scenarios**:
+
+1. **Given** published trips, **When** a visitor opens the page, **Then** each shows its dates, training schedule, price, places left, minimum, decision date and one state: *Open*, *Confirmed*, *Full*, *Closed* or *Cancelled*.
+2. **Given** a trip not yet confirmed, **When** a visitor reads it, **Then** they see how many registrations are missing and the advice to wait before buying flight and hotel.
+3. **Given** no published trips, **When** a visitor opens the page, **Then** they see general information and the request for other dates.
+
+---
+
+### User Story 3 — A client registers one or more people (Priority: P1)
+
+A signed-in client chooses a trip, adds the participants (themselves, saved children or other adults), accepts the terms and registers. Nothing is paid yet.
+
+**Why this priority**: This is the core of the request.
+
+**Independent Test**: Register one adult and one child on an open trip; check that two places are taken, the total is CHF 980 and no invoice exists.
+
+**Acceptance Scenarios**:
+
+1. **Given** an open trip with places, **When** a client registers two participants, **Then** one registration is saved with two places and a total of CHF 980, and the client receives an email saying that nothing is due yet and when the decision will be made.
+2. **Given** a participant who will be under 18 on the first day, **When** no accompanying adult is named, **Then** the registration is refused.
+3. **Given** one place left, **When** two clients try to take it at the same time, **Then** only one gets it.
+4. **Given** three places left, **When** a client registers four people, **Then** the whole registration is refused and the places left are shown.
+5. **Given** a repeated submission, **When** it arrives, **Then** no second registration is created.
+6. **Given** a visitor who is not signed in, **When** they press Register, **Then** they sign in or sign up and return to the same trip.
+
+---
+
+### User Story 4 — The trip is confirmed and invoiced (Priority: P1)
+
+When the eighth participant is registered, the trip becomes *Confirmed*. Every client receives an email saying that they can now book flight and hotel, with their full invoice.
+
+**Why this priority**: It is how the academy is paid, and when clients can safely buy their travel.
+
+**Independent Test**: Bring a trip from 7 to 8 participants; check that each registration gets exactly one invoice and one email.
+
+**Acceptance Scenarios**:
+
+1. **Given** 7 participants, **When** the eighth is registered, **Then** the trip is confirmed and each registration gets one invoice for its full total.
+2. **Given** a trip confirmed 28 days before the start, **When** the invoice is issued, **Then** it is due 7 days before the start, not after 30 days.
+3. **Given** a trip confirmed 90 days before the start, **When** the invoice is issued, **Then** it is due in 30 days.
+4. **Given** a confirmed trip with places left, **When** a new client registers, **Then** their invoice is issued at once.
+5. **Given** a confirmed trip, **When** a participant drops out and fewer than 8 remain, **Then** the trip stays confirmed.
+6. **Given** fewer than 8 participants, **When** the admin decides to run the trip anyway, **Then** they can confirm it by hand.
+7. **Given** an invoice is paid by bank transfer, **When** the payment is matched, **Then** the registration shows as paid to the client and the admin.
+
+---
+
+### User Story 5 — A trip that misses the minimum is cancelled (Priority: P1)
+
+If the trip has not been confirmed by the end of the decision date, it is cancelled and everyone is told. No money has to be returned because none was charged.
+
+**Why this priority**: Clients need certainty in time, and the owner wants the week back.
+
+**Independent Test**: Take a trip with 5 participants past its decision date; check the cancellation, one email per client and no invoices.
+
+**Acceptance Scenarios**:
+
+1. **Given** 5 participants 7 days before the decision date, **When** that day arrives, **Then** the admin gets a notice with the number missing.
+2. **Given** an unconfirmed trip, **When** the decision date ends, **Then** it is cancelled, each client gets one email in their language, and no invoice exists.
+3. **Given** a confirmed trip, **When** the academy has to cancel it, **Then** clients are told, unpaid invoices are cancelled, and the admin sees who paid and how much must be refunded in full.
+
+---
+
+### User Story 6 — The admin manages participants (Priority: P2)
+
+The admin sees who is registered, their level, contact details, minors with their accompanying adult and payment state, and can export the list.
+
+**Why this priority**: Needed to prepare groups, courts and coaches.
+
+**Independent Test**: Open a trip with paid and unpaid registrations, tell them apart and export the list.
+
+**Acceptance Scenarios**:
+
+1. **Given** a trip with registrations, **When** the admin opens it, **Then** they see participants, places taken and left, and paid or unpaid.
+2. **Given** a participant who cannot travel, **When** the admin replaces them with another person who meets the conditions, **Then** the place, price and invoice stay the same.
+3. **Given** a medical certificate, **When** the admin cancels a participant for that reason, **Then** the place is released and the amount to refund is that participant's full price.
+4. **Given** a client, **When** they try to see another client's registration, **Then** it is refused.
+
+---
+
+### User Story 7 — A closed group asks for other dates (Priority: P2)
+
+A group sends its preferred dates, number of people, level and a message. It is a request, not a booking. If the academy agrees, the admin creates a private trip and sends the group its link.
+
+**Why this priority**: Covers groups that cannot come on the fixed weeks, without opening the calendar to everyone.
+
+**Independent Test**: Send a request, see it in Admin, create a private trip, and check that it is not on the public page but opens with its link.
+
+**Acceptance Scenarios**:
+
+1. **Given** the Trips page, **When** someone sends a request with contact details, dates and group size, **Then** the admin is told and the person sees that it is not yet a booking.
+2. **Given** a request, **When** the admin accepts or declines it, **Then** its state is saved and the person is told by email.
+3. **Given** a private trip, **When** a group member opens its link, **Then** they can register like on any other trip.
+
+---
+
+### Edge Cases
+
+- The client leaves **before** the trip is confirmed: they can withdraw on the website at no cost, because the academy has not committed either. From confirmation, the no-cancellation rule applies.
+- The last participants of a trip withdraw on the decision date: the count at the end of that day in Swiss time decides.
+- The client's billing details are incomplete: they are asked to complete them before registering.
+- An invoice cannot be issued at once: the registration stays valid, the admin sees the problem and a retry does not create a second invoice.
+- An invoice is unpaid when the trip starts: the admin sees it highlighted. The place is not removed automatically.
+- The admin lowers the maximum below the people already registered: nobody is removed and the trip shows as full.
+- The admin wants to change the dates or club after registrations exist: clients are told, and those who do not accept can withdraw with a full refund.
+- A minor turns 18 before the trip: age on the first day counts.
+- An accompanying adult who does not train takes no place and pays nothing.
+- The trip is over: it no longer appears on the public page and its registrations stay in the history.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+#### Trips
+
+- **FR-001**: Admins MUST be able to create, edit, publish, unpublish and cancel trips without a code change. A trip with registrations MUST NOT be deleted.
+- **FR-002**: A trip MUST have a name, arrival and departure dates, training days and schedule, club, price per person, maximum and minimum places, decision date, registration closing date, practical information and an emergency contact. It MUST NOT be published without a club and an emergency contact.
+- **FR-003**: New trips MUST propose 16 places, a minimum of 8, CHF 490, a decision date 28 days before arrival and a closing date 14 days before arrival. All can be changed, within the limits of FR-004. The closing date MUST NOT be later than 8 days before arrival, so that every invoice can be paid on time (FR-018).
+- **FR-004**: After the first registration, the decision date MUST NOT be moved later and the minimum MUST NOT be raised, because clients accepted those conditions.
+- **FR-005**: The academy MUST NOT sell, book, collect money for, or show a combined price with accommodation or transport. The page MAY name nearby hotels as information only.
+
+#### Public page
+
+- **FR-006**: The Trips page MUST show published, non-private trips with the information and states of User Story 2, in the five languages of the new website.
+- **FR-007**: The current texts about the included hotel, CHF 890, the single-room supplement and the family price MUST be replaced in the five languages when this feature is launched.
+- **FR-008**: The page and the registration MUST state that flight, hotel and car are not included and should not be bought until the trip is confirmed.
+
+#### Registration
+
+- **FR-009**: Only signed-in, active clients with complete billing details MUST be able to register.
+- **FR-010**: One registration MUST allow several participants: the client, their saved children and other adults. For each it MUST record name, date of birth, padel level and health information relevant to training. Only the client who registered and admins may see it.
+- **FR-011**: Every participant who is under 18 on the first day MUST have a named responsible adult, with a phone number, who stays for the whole trip.
+- **FR-012**: Places MUST be counted per training participant and MUST never exceed the maximum, even with simultaneous registrations. A registration is accepted whole or not at all.
+- **FR-013**: The same person MUST NOT be registered twice on the same trip, and a repeated submission MUST NOT create a second registration.
+- **FR-014**: The terms MUST be accepted at registration, and the accepted version, date, price, minimum and decision date MUST be stored with it.
+- **FR-015**: Before confirmation a client MUST be able to withdraw their registration at no cost. After confirmation the website MUST NOT offer cancellation and MUST direct the client to the academy.
+
+#### Confirmation, payment and cancellation
+
+- **FR-016**: A trip MUST be confirmed automatically when its participants reach the minimum. Admins MUST be able to confirm it earlier by hand. A confirmed trip MUST NOT return to unconfirmed.
+- **FR-017**: On confirmation, each registration MUST get exactly one invoice for its full total, through the existing invoicing. Registrations made after confirmation MUST be invoiced at once.
+- **FR-018**: The due date MUST be 30 days after issue or 7 days before arrival, whichever comes first.
+- **FR-019**: After the due date the CHF 20 reminder fee of the terms applies, once per invoice. Payment MUST be recognised only through the existing payment matching.
+- **FR-020**: A trip not confirmed by the end of its decision date (Swiss time) MUST be cancelled automatically, without creating invoices. The admin MUST be warned 7 days before.
+- **FR-021**: If the academy cancels a confirmed trip, unpaid invoices MUST be cancelled and the admin MUST see the full amount to refund to each client. The refund itself is made by the academy outside the website and marked as done.
+- **FR-022**: Admins MUST be able to replace a participant without changing the price or invoice, and to cancel a participant for illness with a medical certificate, with a full refund of that person's price. Medical certificates MUST NOT be stored on the website.
+
+#### Messages, admin and requests
+
+- **FR-023**: Clients MUST get one email, in their language, for: registration received, trip confirmed (with invoice and practical information), trip cancelled, important change, and withdrawal. A retry MUST NOT send it twice.
+- **FR-024**: Clients MUST see their trips and invoices in their account.
+- **FR-025**: Admins MUST be able to see and export the participants of a trip with contact details, responsible adult, level and payment state. Health information MUST NOT be in the export.
+- **FR-026**: Anyone MUST be able to request other dates. A request MUST NOT reserve places or create an invoice. Admins MUST be able to see, accept and decline requests.
+- **FR-027**: Admins MUST be able to mark a trip as private: not listed, reachable only with its link, and otherwise equal to other trips.
+- **FR-028**: All permissions MUST be enforced on the server, not only by hiding buttons.
+
+#### Terms
+
+- **FR-029**: The trips section of the terms, in the five languages, MUST be updated at launch to state: training only; hotel, flight and car arranged by each participant; minimum and decision date; payment term; no cancellation or refund from confirmation except with a medical certificate; full refund of the amounts paid if the academy cancels; transfer of the place; minors only with a responsible adult. The general sections on payment terms and refunds MUST be made consistent with it.
+
+### Key Entities
+
+- **Trip**: a dated training stay with club, schedule, price, places, minimum, decision date and state (draft, open, confirmed, cancelled, finished). It may be private.
+- **Trip registration**: what one client books on one trip, with one or more participants, the accepted conditions, a total and at most one invoice.
+- **Trip participant**: a person who trains and takes one place. If a minor, linked to a responsible adult.
+- **Date request**: a group's wish for other dates, with contact, dates, size, message and state.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: An admin can publish a trip in under 5 minutes without technical help.
+- **SC-002**: A client with a complete profile can register two people in under 5 minutes on a phone.
+- **SC-003**: No trip ever has more participants than its maximum.
+- **SC-004**: 100% of registrations on a confirmed trip have exactly one invoice, and 0 registrations on an unconfirmed trip have one.
+- **SC-005**: 100% of invoices are due at least 7 days before arrival.
+- **SC-006**: Every client on a trip that misses the minimum is told no later than the day after the decision date.
+- **SC-007**: At launch, no page in any of the five languages offers a hotel, CHF 890, CHF 845 or CHF 350 for trips.
+
+## Assumptions
+
+- CHF 490 is the owner's figure. Court rental, coach travel and coach accommodation costs are not known yet, so the margin has not been checked.
+- Children and adults pay the same price, as today.
+- "Registered" for the minimum means a place taken, paid or not.
+- The 14-day registration closing date is our proposal. It leaves at least 7 days to pay.
+- Free withdrawal before confirmation is our reading of the owner's rule. It is pointed out to the owner for approval.
+- Email, client accounts, saved children, invoices and payment matching already exist and are reused.
+- The owner reserves the courts and coaches outside the website.
+
+## Before launch (owner)
+
+- Close the club for each date and confirm that 4 courts are available.
+- Confirm the legal reading and the new terms with an adviser.
+- Check whether the academy's liability insurance covers coaching in Spain, including minors.
+- Check whether anyone has already been promised a trip at the old price with hotel.
+
+These do not change the scope of this spec, but the first two block taking payments.
+
+## Out of Scope
+
+- Selling or booking hotels, flights or cars.
+- Children travelling without a responsible adult.
+- Deposits, instalments, card payments, and family or member discounts.
+- A waiting list. A full trip points to the other trips and to the request for other dates.
+- Automatic bank refunds.
+- Turning a cancelled trip into a kids camp automatically. The admin creates the camp with the existing tool.
+- Sportferien 2027.
+
+## Baseline coverage
+
+| ID | Effect |
+|---|---|
+| `FEAT-TRP-001` | Superseded on the new website: trips become bookable |
+| `FEAT-LGL-001`, `FEAT-LGL-002` | Extended: updated trips terms and acceptance at registration |
+| `XR-001`, `XR-005` | Preserved: CHF, bank transfer, no Stripe |
+| Camps, lessons, memberships, clothing | Unchanged |
