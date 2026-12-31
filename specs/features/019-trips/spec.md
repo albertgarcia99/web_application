@@ -30,7 +30,7 @@
 - Q: Payment term? → A: 30 days, but **never later than 7 days before the trip starts**.
 - Q: Cancellations? → A: **Keep the current rule** (no cancellation and no refund, except illness with a medical certificate, full amount). Added: if the academy cancels, everything paid is refunded; a participant who cannot travel may pass the place to someone else.
 - Q: Family discount? → A: **Removed.**
-- Q: Which club? → A: **Not settled.** Candidate: Complex Esportiu Bahiamar, La Ràpita. The club is entered per trip.
+- Q: Which club? → A: Not settled in this round; answered in the fourth round.
 
 ### Session 2026-12-31 (second round: travel help for clients)
 
@@ -45,6 +45,12 @@
 - Q: People who do not play? → A: They may come and arrange everything themselves. How to handle them was left to us: they are noted as **companions** of a participant, take no place, pay nothing and do not count towards the minimum of 8. Nobody can register only as a companion.
 - Q: Schedule? → A: It starts on Wednesday morning. Training in the mornings, matches in the afternoons.
 - Q: Level? → A: Each participant enters their **Playtomic level** at registration, so that groups can be made by level.
+
+### Session 2026-12-31 (fourth round: times and clubs)
+
+- Q: Training times? → A: **9:30–11:30** on every trip.
+- Q: Match times? → A: **17:00–18:30**, and in summer **19:00–20:30** because of the heat.
+- Q: Which club? → A: A small group of 8 trains at **Club Tennis i Pàdel Serramar**; a larger group trains at **Complex Esportiu Bahiamar**.
 
 ### Trips for 2027
 
@@ -84,9 +90,11 @@ The admin creates a trip with its dates, club, schedule, price, maximum and mini
 **Acceptance Scenarios**:
 
 1. **Given** a new trip, **When** the admin enters the start date, **Then** 16 places, a minimum of 8, CHF 490 and a decision date 28 days before are proposed and can be changed.
-2. **Given** a trip without a club, **When** the admin tries to publish it, **Then** it is refused with an explanation.
+2. **Given** a trip without its two clubs, **When** the admin tries to publish it, **Then** it is refused with an explanation.
 3. **Given** a trip with registrations, **When** the admin changes the price, **Then** existing registrations keep the price they accepted.
 4. **Given** a person who is not an admin, **When** they try to create or change a trip, **Then** it is refused.
+5. **Given** a new trip that starts in July, **When** the admin enters the date, **Then** training 9:30–11:30 and matches 19:00–20:30 are proposed; for April, matches are proposed at 17:00–18:30.
+6. **Given** a trip whose registration has closed, **When** it has 8 participants, **Then** the small-group club is proposed; with 9, the larger-group club.
 
 ---
 
@@ -238,7 +246,7 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - An invoice cannot be issued at once: the registration stays valid, the admin sees the problem and a retry does not create a second invoice.
 - An invoice is unpaid when the trip starts: the admin sees it highlighted. The place is not removed automatically.
 - The admin lowers the maximum below the people already registered: nobody is removed and the trip shows as full.
-- The admin wants to change the dates or club after registrations exist: clients are told, and those who do not accept can withdraw with a full refund.
+- The admin wants to change the dates, or to use a club other than the two announced, after registrations exist: clients are told, and those who do not accept can withdraw with a full refund.
 - A minor turns 18 before the trip: age on the first day counts.
 - An accompanying adult who does not train is a companion: no place, no charge.
 - Two participants give the same phone number: it appears once in the WhatsApp list.
@@ -252,8 +260,10 @@ A group sends its preferred dates, number of people, level and a message. It is 
 #### Trips
 
 - **FR-001**: Admins MUST be able to create, edit, publish, unpublish and cancel trips without a code change. A trip with registrations MUST NOT be deleted.
-- **FR-002**: A trip MUST have a name, arrival and departure dates, training days and schedule, club, price per person, maximum and minimum places, decision date, registration closing date, practical information, an emergency contact and, optionally, a covered club for bad weather. It MUST NOT be published without a club and an emergency contact.
+- **FR-002**: A trip MUST have a name, arrival and departure dates, training days and schedule, club for a small group, club for a larger group (it may be the same one), price per person, maximum and minimum places, decision date, registration closing date, practical information, an emergency contact and, optionally, a covered club for bad weather. It MUST NOT be published without both clubs and an emergency contact.
 - **FR-003**: New trips MUST propose 16 places, a minimum of 8, CHF 490, a decision date 28 days before arrival and a closing date 14 days before arrival. All can be changed, within the limits of FR-004. The closing date MUST NOT be later than 8 days before arrival, so that every invoice can be paid on time (FR-018).
+- **FR-040**: A trip with up to 8 participants uses the small-group club and one with 9 or more uses the larger-group club. The limit of 8 MUST be editable per trip. Companions do not count. The page and the registration MUST name both clubs and explain this rule before anyone registers. When registration closes, the website MUST propose the club from the number of participants, the admin confirms it, and every client is told by email. Later withdrawals do not change it automatically. A choice between the two announced clubs is not a change that gives a right to withdraw.
+- **FR-041**: New trips MUST propose training 9:30–11:30 and matches 17:00–18:30, or 19:00–20:30 for trips that start from June to September. All times can be changed per trip.
 - **FR-004**: After the first registration, the decision date MUST NOT be moved later and the minimum MUST NOT be raised, because clients accepted those conditions.
 - **FR-005**: The academy MUST NOT sell, book, collect money for, or show a combined price with accommodation or transport. The page MAY link to hotels, airlines and car rental companies as information only (FR-030 to FR-032).
 
@@ -270,7 +280,7 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - **FR-032**: The section MUST say that the client flies to Barcelona and back, that travel and cancellation insurance is recommended, that a car is needed (one per group, or one's own when travelling alone), that the drive takes about 2 hours, and that they should arrive on Tuesday and leave on Saturday.
 
 - **FR-033**: The page MUST answer the practical questions of a client: start and end times, how groups are made by level, what to bring, what happens in bad weather, whether one can come alone, and how companions work.
-- **FR-034**: The times of each session MUST be shown per trip. The first session is on Wednesday morning; training is in the morning and matches in the afternoon.
+- **FR-034**: The times of each session MUST be shown per trip. The first session is on Wednesday morning; training is in the morning and matches in the afternoon, or in the evening in summer.
 
 #### Registration
 
@@ -295,13 +305,13 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - **FR-021**: If the academy cancels a confirmed trip, unpaid invoices MUST be cancelled and the admin MUST see the full amount to refund to each client. The refund itself is made by the academy outside the website and marked as done.
 - **FR-022**: Admins MUST be able to replace a participant without changing the price or invoice, and to cancel a participant for illness with a medical certificate, with a full refund of that person's price. Medical certificates MUST NOT be stored on the website.
 
-- **FR-038**: If bad weather prevents a session at the main club, the academy moves it to the covered club or to another time, without changing the price. Clients drive there themselves. If a session cannot be given at all, the part of the price for those hours MUST be refunded.
+- **FR-038**: If bad weather prevents a session at the club of the trip, the academy moves it to the covered club or to another time, without changing the price. Clients drive there themselves. If a session cannot be given at all, the part of the price for those hours MUST be refunded.
 
 #### Messages, admin and requests
 
 - **FR-039**: When a trip is confirmed and its invoices have been issued, the academy MUST receive one email with all agreed phone numbers together, in international format and without repeats. Later registrations MUST produce a notice with the new numbers. Admin MUST show the current list with a copy button. The website does not create the WhatsApp group.
 
-- **FR-023**: Clients MUST get one email, in their language, for: registration received, trip confirmed (with invoice and practical information), trip cancelled, important change, and withdrawal. A retry MUST NOT send it twice.
+- **FR-023**: Clients MUST get one email, in their language, for: registration received, trip confirmed (with invoice and practical information), final club (FR-040), trip cancelled, important change, and withdrawal. A retry MUST NOT send it twice.
 - **FR-024**: Clients MUST see their trips and invoices in their account.
 - **FR-025**: Admins MUST be able to see and export the participants of a trip with contact details, responsible adult, level and payment state. Health information MUST NOT be in the export.
 - **FR-026**: Anyone MUST be able to request other dates. A request MUST NOT reserve places or create an invoice. Admins MUST be able to see, accept and decline requests.
@@ -314,7 +324,7 @@ A group sends its preferred dates, number of people, level and a message. It is 
 
 ### Key Entities
 
-- **Trip**: a dated training stay with club, schedule, price, places, minimum, decision date and state (draft, open, confirmed, cancelled, finished). It may be private.
+- **Trip**: a dated training stay with its two possible clubs and the final one, schedule, price, places, minimum, decision date and state (draft, open, confirmed, cancelled, finished). It may be private.
 - **Trip registration**: what one client books on one trip, with one or more participants, the accepted conditions, a total and at most one invoice.
 - **Trip participant**: a person who trains and takes one place, with a level and a phone number. If a minor, linked to a responsible adult.
 - **Companion**: a person who travels with a participant and does not train.
@@ -338,7 +348,10 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - CHF 490 is the owner's figure. Court rental, coach travel and coach accommodation costs are not known yet, so the margin has not been checked.
 - Children and adults pay the same price, as today.
 - "Registered" for the minimum means a place taken, paid or not.
-- Proposed times, to be agreed with the club: training 10:00–12:00, matches 17:00–18:30. The last match ends on Friday afternoon.
+- The times are the owner's and must still be agreed with the clubs. The last match ends on Friday at 18:30, or 20:30 in summer.
+- "Summer" for the proposed times means June to September. This is our reading; the two summer trips of 2027 are in July and August.
+- The owner said "a small group of 8" and "more people". We read this as up to 8 and from 9. The club is decided when registration closes, because a confirmed trip can still grow from 8 to 16.
+- Clubs, from a directory listing (padeldir.com) and not yet contacted: Serramar, Av. Mar 7, Alcanar, two outdoor courts, enough for 8 people at 4 per court; Bahiamar, four courts, enough for 16.
 - Participants bring their own racket and shoes; balls are included.
 - Covered clubs, from directory listings and not yet contacted: AG Pàdel, Carrer Amsterdam 1, Amposta (four covered doubles courts and one single) and Padel Colors, Polígon Pla de l'Estació 1, Roquetes, next to Tortosa (seven covered courts).
 - The partial refund for sessions that cannot be given is our proposal and an exception to "never partial refunds". It is pointed out to the owner for approval.
@@ -365,13 +378,13 @@ A group sends its preferred dates, number of people, level and a message. It is 
 
 ## Before launch (owner)
 
-- Close the club for each date and confirm that 4 courts are available.
+- Agree both clubs for each date and time: 2 courts at Serramar and 4 at Bahiamar. Ask until when courts can be released free of charge, because the final club is known only 14 days before arrival. In summer, confirm that the courts have lights until 20:30.
 - Agree with AG Pàdel or Padel Colors on covered courts for bad weather, with their price and notice.
 - Confirm the legal reading and the new terms with an adviser.
 - Check whether the academy's liability insurance covers coaching in Spain, including minors.
 - Check whether anyone has already been promised a trip at the old price with hotel.
 
-These do not change the scope of this spec, but the club for each date and the legal confirmation must be settled before taking payments.
+These do not change the scope of this spec, but the courts at both clubs and the legal confirmation must be settled before taking payments.
 
 ## Out of Scope
 
