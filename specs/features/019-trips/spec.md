@@ -32,6 +32,11 @@
 - Q: Family discount? → A: **Removed.**
 - Q: Which club? → A: **Not settled.** Candidate: Complex Esportiu Bahiamar, La Ràpita. The club is entered per trip.
 
+### Session 2026-12-31 (second round: travel help for clients)
+
+- Q: How do clients arrange the hotel, flight and car? → A: The academy sells only the training. The website shows **links** so that clients book for themselves: hotels (Miami Mar, Juanito Platja and some cheaper ones), airlines for Zurich–Barcelona and Basel–Barcelona, and four or five car rental companies at Barcelona airport or a comparison site.
+- Q: How does everyone get to La Ràpita? → A: Fly to Barcelona and back on their own, then rent a car. Each group shares one; a person travelling alone rents their own.
+
 ### Trips for 2027
 
 | Trip | Arrival (Tue) | Training (Wed–Fri) | Departure (Sat) | Decision date (28 days before) |
@@ -89,6 +94,22 @@ A visitor sees the upcoming trips with dates, training days, price, places left 
 1. **Given** published trips, **When** a visitor opens the page, **Then** each shows its dates, training schedule, price, places left, minimum, decision date and one state: *Open*, *Confirmed*, *Full*, *Closed* or *Cancelled*.
 2. **Given** a trip not yet confirmed, **When** a visitor reads it, **Then** they see how many registrations are missing and the advice to wait before buying flight and hotel.
 3. **Given** no published trips, **When** a visitor opens the page, **Then** they see general information and the request for other dates.
+
+---
+
+### User Story 2b — A client plans the journey (Priority: P2)
+
+A "How to get there" section explains the journey in order: wait for the confirmation, fly from Zurich or Basel to Barcelona, rent a car at the airport, drive to La Ràpita, and stay in one of the suggested hotels or anywhere else. Each step has links to the companies' own websites.
+
+**Why this priority**: Without a hotel included, clients need to know how to arrange everything themselves.
+
+**Independent Test**: Open the section in each language, follow every link, and check that it opens the right company in a new tab.
+
+**Acceptance Scenarios**:
+
+1. **Given** the Trips page, **When** a client opens the section, **Then** they see hotels, airlines and car rental, each with links, and a notice that they book and pay directly with those companies.
+2. **Given** a hotel closes or a better one appears, **When** the admin edits the list, **Then** the page changes without a code change.
+3. **Given** a trip not yet confirmed, **When** a client reads the section, **Then** the advice to wait before booking stands above the links.
 
 ---
 
@@ -203,13 +224,19 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - **FR-002**: A trip MUST have a name, arrival and departure dates, training days and schedule, club, price per person, maximum and minimum places, decision date, registration closing date, practical information and an emergency contact. It MUST NOT be published without a club and an emergency contact.
 - **FR-003**: New trips MUST propose 16 places, a minimum of 8, CHF 490, a decision date 28 days before arrival and a closing date 14 days before arrival. All can be changed, within the limits of FR-004. The closing date MUST NOT be later than 8 days before arrival, so that every invoice can be paid on time (FR-018).
 - **FR-004**: After the first registration, the decision date MUST NOT be moved later and the minimum MUST NOT be raised, because clients accepted those conditions.
-- **FR-005**: The academy MUST NOT sell, book, collect money for, or show a combined price with accommodation or transport. The page MAY name nearby hotels as information only.
+- **FR-005**: The academy MUST NOT sell, book, collect money for, or show a combined price with accommodation or transport. The page MAY link to hotels, airlines and car rental companies as information only (FR-030 to FR-032).
 
 #### Public page
 
 - **FR-006**: The Trips page MUST show published, non-private trips with the information and states of User Story 2, in the five languages of the new website.
 - **FR-007**: The current texts about the included hotel, CHF 890, the single-room supplement and the family price MUST be replaced in the five languages when this feature is launched.
 - **FR-008**: The page and the registration MUST state that flight, hotel and car are not included and should not be bought until the trip is confirmed.
+
+#### Travel help
+
+- **FR-030**: The Trips page MUST show a "How to get there" section, in the five languages, with links grouped as hotels, flights, and car rental. Admins MUST be able to add, edit, order and hide links without a code change.
+- **FR-031**: The section MUST say that these are suggestions, that the client books and pays directly with each company under its conditions, and that the academy is not a party to those bookings. The academy MUST NOT receive commission, reserve rooms, or show hotel, flight or car prices next to the training price.
+- **FR-032**: The section MUST say that the client flies to Barcelona and back, that a car is needed (one per group, or one's own when travelling alone), that the drive takes about 2 hours, and that they should arrive on Tuesday and leave on Saturday.
 
 #### Registration
 
@@ -249,6 +276,7 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - **Trip**: a dated training stay with club, schedule, price, places, minimum, decision date and state (draft, open, confirmed, cancelled, finished). It may be private.
 - **Trip registration**: what one client books on one trip, with one or more participants, the accepted conditions, a total and at most one invoice.
 - **Trip participant**: a person who trains and takes one place. If a minor, linked to a responsible adult.
+- **Travel link**: a suggested hotel, airline, car rental company or comparison site, with name, web address, group, order and visibility.
 - **Date request**: a group's wish for other dates, with contact, dates, size, message and state.
 
 ## Success Criteria *(mandatory)*
@@ -273,6 +301,21 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - Email, client accounts, saved children, invoices and payment matching already exist and are reused.
 - The owner reserves the courts and coaches outside the website.
 
+### Initial travel links (checked 2026-12-31; recheck before launch)
+
+| Group | Suggestion | Website |
+|---|---|---|
+| Hotel | Miami Mar | https://hotelmiamimar.com |
+| Hotel | Juanito Platja | https://juanitoplatja.com |
+| Hotel, alternative | Can Batiste | https://canbatiste.com |
+| Hotel, cheaper | Hostal Agustí | https://www.hostalagusti.com |
+| Flight from Zurich | SWISS, Vueling | https://www.swiss.com · https://www.vueling.com |
+| Flight from Basel | easyJet, Vueling | https://www.easyjet.com · https://www.vueling.com |
+| Car | Sixt, Europcar, Hertz, Avis, Enterprise | https://www.sixt.com · https://www.europcar.com · https://www.hertz.com · https://www.avis.com · https://www.enterprise.ch |
+| Car comparison | billiger-mietwagen.ch | https://www.billiger-mietwagen.ch |
+
+> **Assumption:** direct flights come from flight listing pages, not from published 2027 timetables. Hostal Agustí is suggested as the cheaper option because it is a guest house; prices for the trip dates have not been compared. Both must be checked before launch.
+
 ## Before launch (owner)
 
 - Close the club for each date and confirm that 4 courts are available.
@@ -284,7 +327,7 @@ These do not change the scope of this spec, but the first two block taking payme
 
 ## Out of Scope
 
-- Selling or booking hotels, flights or cars.
+- Selling or booking hotels, flights or cars. Only links are shown.
 - Children travelling without a responsible adult.
 - Deposits, instalments, card payments, and family or member discounts.
 - A waiting list. A full trip points to the other trips and to the request for other dates.
