@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-31
 
-**Status**: Draft, waiting for owner approval
+**Status**: Approved by the owner in chat on 2026-12-31
 
 **Input**: Decision of the product owner in conversation, 2026-12-31 (no GitHub issue; none of the issues in `AGCPadelAcademy/web_application` covers trips). The owner wants the trips to La Ràpita (Ebro Delta, Spain) to be booked on the website: fixed weeks with limited places, plus a request for other dates for closed groups.
 
