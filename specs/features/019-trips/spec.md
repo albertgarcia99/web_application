@@ -37,6 +37,15 @@
 - Q: How do clients arrange the hotel, flight and car? → A: The academy sells only the training. The website shows **links** so that clients book for themselves: hotels (Miami Mar, Juanito Platja and some cheaper ones), airlines for Zurich–Barcelona and Basel–Barcelona, and four or five car rental companies at Barcelona airport or a comparison site.
 - Q: How does everyone get to La Ràpita? → A: Fly to Barcelona and back on their own, then rent a car. Each group shares one; a person travelling alone rents their own.
 
+### Session 2026-12-31 (third round: what a client would miss)
+
+- Q: Who books hotel, flight, car and insurance? → A: The client, always. The website makes it easy with links, now including travel insurance.
+- Q: WhatsApp group? → A: Yes. Phone numbers are collected at registration. **When the trip is confirmed and the invoices go out, the owner receives one list with all the numbers together**, ready to create the group by hand.
+- Q: Rain or strong wind? → A: Train on **covered courts at another club**. Candidates: AG Pàdel in Amposta and Padel Colors near Tortosa. The owner will agree this with the clubs.
+- Q: People who do not play? → A: They may come and arrange everything themselves. How to handle them was left to us: they are noted as **companions** of a participant, take no place, pay nothing and do not count towards the minimum of 8. Nobody can register only as a companion.
+- Q: Schedule? → A: It starts on Wednesday morning. Training in the mornings, matches in the afternoons.
+- Q: Level? → A: Each participant enters their **Playtomic level** at registration, so that groups can be made by level.
+
 ### Trips for 2027
 
 | Trip | Arrival (Tue) | Training (Wed–Fri) | Departure (Sat) | Decision date (28 days before) |
@@ -126,9 +135,12 @@ A signed-in client chooses a trip, adds the participants (themselves, saved chil
 1. **Given** an open trip with places, **When** a client registers two participants, **Then** one registration is saved with two places and a total of CHF 980, and the client receives an email saying that nothing is due yet and when the decision will be made.
 2. **Given** a participant who will be under 18 on the first day, **When** no accompanying adult is named, **Then** the registration is refused.
 3. **Given** one place left, **When** two clients try to take it at the same time, **Then** only one gets it.
-4. **Given** three places left, **When** a client registers four people, **Then** the whole registration is refused and the places left are shown.
+4. **Given** three places left, **When** a client registers four participants, **Then** the whole registration is refused and the places left are shown.
 5. **Given** a repeated submission, **When** it arrives, **Then** no second registration is created.
-6. **Given** a visitor who is not signed in, **When** they press Register, **Then** they sign in or sign up and return to the same trip.
+6. **Given** a participant, **When** the client registers them, **Then** a Playtomic level is required, or the answer "not on Playtomic" with beginner, intermediate or advanced.
+7. **Given** a partner who does not play, **When** the client adds them as a companion, **Then** the total and the places left do not change.
+8. **Given** a registration with companions only, **When** it is sent, **Then** it is refused.
+9. **Given** a visitor who is not signed in, **When** they press Register, **Then** they sign in or sign up and return to the same trip.
 
 ---
 
@@ -149,6 +161,23 @@ When the eighth participant is registered, the trip becomes *Confirmed*. Every c
 5. **Given** a confirmed trip, **When** a participant drops out and fewer than 8 remain, **Then** the trip stays confirmed.
 6. **Given** fewer than 8 participants, **When** the admin decides to run the trip anyway, **Then** they can confirm it by hand.
 7. **Given** an invoice is paid by bank transfer, **When** the payment is matched, **Then** the registration shows as paid to the client and the admin.
+
+---
+
+### User Story 4b — The owner gets the WhatsApp list (Priority: P2)
+
+When a trip is confirmed and its invoices are issued, the academy receives one email with the phone numbers of everyone who agreed to join the group, one after another, ready to copy. The same list, always up to date, is in Admin with a copy button.
+
+**Why this priority**: It saves collecting numbers one by one, and lets participants meet and share cars.
+
+**Independent Test**: Confirm a trip where one of eight participants did not agree to the group; check that the list has seven numbers in international format.
+
+**Acceptance Scenarios**:
+
+1. **Given** a trip that becomes confirmed, **When** the invoices have been issued, **Then** the academy gets one email with the numbers together, followed by names and numbers.
+2. **Given** a person who did not agree to join the group, **When** the list is made, **Then** their number is not in it.
+3. **Given** a registration after confirmation, **When** it is saved, **Then** the academy is told the new numbers to add.
+4. **Given** a minor, **When** the list is made, **Then** the responsible adult's number is used.
 
 ---
 
@@ -211,7 +240,9 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - The admin lowers the maximum below the people already registered: nobody is removed and the trip shows as full.
 - The admin wants to change the dates or club after registrations exist: clients are told, and those who do not accept can withdraw with a full refund.
 - A minor turns 18 before the trip: age on the first day counts.
-- An accompanying adult who does not train takes no place and pays nothing.
+- An accompanying adult who does not train is a companion: no place, no charge.
+- Two participants give the same phone number: it appears once in the WhatsApp list.
+- Rain or strong wind: the session moves to the covered club or to another time. If the academy cannot give a session in any way, the part of the price for those hours is refunded.
 - The trip is over: it no longer appears on the public page and its registrations stay in the history.
 
 ## Requirements *(mandatory)*
@@ -221,7 +252,7 @@ A group sends its preferred dates, number of people, level and a message. It is 
 #### Trips
 
 - **FR-001**: Admins MUST be able to create, edit, publish, unpublish and cancel trips without a code change. A trip with registrations MUST NOT be deleted.
-- **FR-002**: A trip MUST have a name, arrival and departure dates, training days and schedule, club, price per person, maximum and minimum places, decision date, registration closing date, practical information and an emergency contact. It MUST NOT be published without a club and an emergency contact.
+- **FR-002**: A trip MUST have a name, arrival and departure dates, training days and schedule, club, price per person, maximum and minimum places, decision date, registration closing date, practical information, an emergency contact and, optionally, a covered club for bad weather. It MUST NOT be published without a club and an emergency contact.
 - **FR-003**: New trips MUST propose 16 places, a minimum of 8, CHF 490, a decision date 28 days before arrival and a closing date 14 days before arrival. All can be changed, within the limits of FR-004. The closing date MUST NOT be later than 8 days before arrival, so that every invoice can be paid on time (FR-018).
 - **FR-004**: After the first registration, the decision date MUST NOT be moved later and the minimum MUST NOT be raised, because clients accepted those conditions.
 - **FR-005**: The academy MUST NOT sell, book, collect money for, or show a combined price with accommodation or transport. The page MAY link to hotels, airlines and car rental companies as information only (FR-030 to FR-032).
@@ -234,14 +265,20 @@ A group sends its preferred dates, number of people, level and a message. It is 
 
 #### Travel help
 
-- **FR-030**: The Trips page MUST show a "How to get there" section, in the five languages, with links grouped as hotels, flights, and car rental. Admins MUST be able to add, edit, order and hide links without a code change.
+- **FR-030**: The Trips page MUST show a "How to get there" section, in the five languages, with links grouped as hotels, flights, car rental and travel insurance. Admins MUST be able to add, edit, order and hide links without a code change.
 - **FR-031**: The section MUST say that these are suggestions, that the client books and pays directly with each company under its conditions, and that the academy is not a party to those bookings. The academy MUST NOT receive commission, reserve rooms, or show hotel, flight or car prices next to the training price.
-- **FR-032**: The section MUST say that the client flies to Barcelona and back, that a car is needed (one per group, or one's own when travelling alone), that the drive takes about 2 hours, and that they should arrive on Tuesday and leave on Saturday.
+- **FR-032**: The section MUST say that the client flies to Barcelona and back, that travel and cancellation insurance is recommended, that a car is needed (one per group, or one's own when travelling alone), that the drive takes about 2 hours, and that they should arrive on Tuesday and leave on Saturday.
+
+- **FR-033**: The page MUST answer the practical questions of a client: start and end times, how groups are made by level, what to bring, what happens in bad weather, whether one can come alone, and how companions work.
+- **FR-034**: The times of each session MUST be shown per trip. The first session is on Wednesday morning; training is in the morning and matches in the afternoon.
 
 #### Registration
 
 - **FR-009**: Only signed-in, active clients with complete billing details MUST be able to register.
-- **FR-010**: One registration MUST allow several participants: the client, their saved children and other adults. For each it MUST record name, date of birth, padel level and health information relevant to training. Only the client who registered and admins may see it.
+- **FR-010**: One registration MUST allow several participants: the client, their saved children and other adults. For each it MUST record name, date of birth, phone number (the responsible adult's for minors), padel level (FR-035) and health information relevant to training. Only the client who registered and admins may see it.
+- **FR-035**: The level MUST be the participant's Playtomic level, from 0 to 7 with decimals. A person who is not on Playtomic MUST be able to choose beginner, intermediate or advanced instead. The admin's participant list MUST be sortable by level. The academy makes the groups; the website does not.
+- **FR-036**: A registration MAY include companions who do not train, with name only. They MUST NOT take a place, count towards the minimum or be charged, and MUST come with at least one participant. If they are the responsible adult of a minor, FR-011 also applies.
+- **FR-037**: The registration MUST ask separately whether each phone number may be shared in the trip's WhatsApp group. It MUST NOT be a condition for registering, and MUST say that the other members will see the number.
 - **FR-011**: Every participant who is under 18 on the first day MUST have a named responsible adult, with a phone number, who stays for the whole trip.
 - **FR-012**: Places MUST be counted per training participant and MUST never exceed the maximum, even with simultaneous registrations. A registration is accepted whole or not at all.
 - **FR-013**: The same person MUST NOT be registered twice on the same trip, and a repeated submission MUST NOT create a second registration.
@@ -258,7 +295,11 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - **FR-021**: If the academy cancels a confirmed trip, unpaid invoices MUST be cancelled and the admin MUST see the full amount to refund to each client. The refund itself is made by the academy outside the website and marked as done.
 - **FR-022**: Admins MUST be able to replace a participant without changing the price or invoice, and to cancel a participant for illness with a medical certificate, with a full refund of that person's price. Medical certificates MUST NOT be stored on the website.
 
+- **FR-038**: If bad weather prevents a session at the main club, the academy moves it to the covered club or to another time, without changing the price. Clients drive there themselves. If a session cannot be given at all, the part of the price for those hours MUST be refunded.
+
 #### Messages, admin and requests
+
+- **FR-039**: When a trip is confirmed and its invoices have been issued, the academy MUST receive one email with all agreed phone numbers together, in international format and without repeats. Later registrations MUST produce a notice with the new numbers. Admin MUST show the current list with a copy button. The website does not create the WhatsApp group.
 
 - **FR-023**: Clients MUST get one email, in their language, for: registration received, trip confirmed (with invoice and practical information), trip cancelled, important change, and withdrawal. A retry MUST NOT send it twice.
 - **FR-024**: Clients MUST see their trips and invoices in their account.
@@ -269,13 +310,14 @@ A group sends its preferred dates, number of people, level and a message. It is 
 
 #### Terms
 
-- **FR-029**: The trips section of the terms, in the five languages, MUST be updated at launch to state: training only; hotel, flight and car arranged by each participant; minimum and decision date; payment term; no cancellation or refund from confirmation except with a medical certificate; full refund of the amounts paid if the academy cancels; transfer of the place; minors only with a responsible adult. The general sections on payment terms and refunds MUST be made consistent with it.
+- **FR-029**: The trips section of the terms, in the five languages, MUST be updated at launch to state: training only; hotel, flight and car arranged by each participant; minimum and decision date; payment term; no cancellation or refund from confirmation except with a medical certificate; what happens in bad weather; full refund of the amounts paid if the academy cancels; transfer of the place; minors only with a responsible adult. The general sections on payment terms and refunds MUST be made consistent with it.
 
 ### Key Entities
 
 - **Trip**: a dated training stay with club, schedule, price, places, minimum, decision date and state (draft, open, confirmed, cancelled, finished). It may be private.
 - **Trip registration**: what one client books on one trip, with one or more participants, the accepted conditions, a total and at most one invoice.
-- **Trip participant**: a person who trains and takes one place. If a minor, linked to a responsible adult.
+- **Trip participant**: a person who trains and takes one place, with a level and a phone number. If a minor, linked to a responsible adult.
+- **Companion**: a person who travels with a participant and does not train.
 - **Travel link**: a suggested hotel, airline, car rental company or comparison site, with name, web address, group, order and visibility.
 - **Date request**: a group's wish for other dates, with contact, dates, size, message and state.
 
@@ -296,6 +338,10 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - CHF 490 is the owner's figure. Court rental, coach travel and coach accommodation costs are not known yet, so the margin has not been checked.
 - Children and adults pay the same price, as today.
 - "Registered" for the minimum means a place taken, paid or not.
+- Proposed times, to be agreed with the club: training 10:00–12:00, matches 17:00–18:30. The last match ends on Friday afternoon.
+- Participants bring their own racket and shoes; balls are included.
+- Covered clubs, from directory listings and not yet contacted: AG Pàdel, Carrer Amsterdam 1, Amposta (four covered doubles courts and one single) and Padel Colors, Polígon Pla de l'Estació 1, Roquetes, next to Tortosa (seven covered courts).
+- The partial refund for sessions that cannot be given is our proposal and an exception to "never partial refunds". It is pointed out to the owner for approval.
 - The 14-day registration closing date is our proposal. It leaves at least 7 days to pay.
 - Free withdrawal before confirmation is our reading of the owner's rule. It is pointed out to the owner for approval.
 - Email, client accounts, saved children, invoices and payment matching already exist and are reused.
@@ -313,23 +359,26 @@ A group sends its preferred dates, number of people, level and a message. It is 
 | Flight from Basel | easyJet, Vueling | https://www.easyjet.com · https://www.vueling.com |
 | Car | Sixt, Europcar, Hertz, Avis, Enterprise | https://www.sixt.com · https://www.europcar.com · https://www.hertz.com · https://www.avis.com · https://www.enterprise.ch |
 | Car comparison | billiger-mietwagen.ch | https://www.billiger-mietwagen.ch |
+| Travel insurance | TCS, ERV, Allianz Travel | https://www.tcs.ch · https://www.erv.ch · https://www.allianz-travel.ch |
 
 > **Assumption:** direct flights come from flight listing pages, not from published 2027 timetables. Hostal Agustí is suggested as the cheaper option because it is a guest house; prices for the trip dates have not been compared. Both must be checked before launch.
 
 ## Before launch (owner)
 
 - Close the club for each date and confirm that 4 courts are available.
+- Agree with AG Pàdel or Padel Colors on covered courts for bad weather, with their price and notice.
 - Confirm the legal reading and the new terms with an adviser.
 - Check whether the academy's liability insurance covers coaching in Spain, including minors.
 - Check whether anyone has already been promised a trip at the old price with hotel.
 
-These do not change the scope of this spec, but the first two block taking payments.
+These do not change the scope of this spec, but the club for each date and the legal confirmation must be settled before taking payments.
 
 ## Out of Scope
 
 - Selling or booking hotels, flights or cars. Only links are shown.
 - Children travelling without a responsible adult.
 - Deposits, instalments, card payments, and family or member discounts.
+- Creating the WhatsApp group automatically, or making the level groups automatically.
 - A waiting list. A full trip points to the other trips and to the request for other dates.
 - Automatic bank refunds.
 - Turning a cancelled trip into a kids camp automatically. The admin creates the camp with the existing tool.
