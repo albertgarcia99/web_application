@@ -175,7 +175,7 @@ BEGIN
   PERFORM public.trip_finish_work(ra, 'settled');
   ASSERT NOT EXISTS (SELECT 1 FROM public.trip_claim_work(50) w WHERE w.registration_id = ra), 'settled once';
   ASSERT pg_temp.try(format('SELECT public.trip_admin_cancel(%L)', t.id)) = 'trip_cancelled', 'cancelled once';
-  ASSERT NOT EXISTS (SELECT 1 FROM public.trip_claim_work(50) w WHERE w.registration_id = (j->>'id')::uuid), 'no invoice on a cancelled trip';
+  ASSERT NOT EXISTS (SELECT 1 FROM public.trip_claim_work(50) w WHERE w.registration_id = (j->>'id')::uuid AND w.action <> 'settle'), 'no invoice on a cancelled trip';
 
   -- Paid registration of two, one medical cancellation: refund of one price.
   t := pg_temp.new_trip(60, '{"min_places": 2}');

@@ -254,6 +254,16 @@ async function markClothingBillPaid(documentId: string, _now: Date): Promise<boo
   return marked;
 }
 
+/** Feature 019: saves what Bexio received for a trip invoice, and a refund when one is due. */
+async function recordTripReceived(documentId: string, received: number, status: string): Promise<void> {
+  const refund = await createKidsDb(SUPABASE_URL, SERVICE_ROLE_KEY).rpc("trip_record_received", {
+    p_document_id: documentId,
+    p_received: received,
+    p_status: status,
+  });
+  log({ event: "trip_received", documentId, refund });
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
@@ -303,6 +313,7 @@ Deno.serve(async (req: Request) => {
           log,
         }, op.clothing_bill_id!);
       },
+      recordTripReceived,
       loadMembershipIntent,
       applyMembershipDecision: (input) => applyMembershipDecision({
         ...input,

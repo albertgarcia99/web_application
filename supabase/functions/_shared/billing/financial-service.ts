@@ -72,6 +72,7 @@ export interface BillingDocumentRow {
   membership_period_intent_id?: string | null;
   kids_enrolment_id?: string | null;
   clothing_bill_id?: string | null;
+  trip_registration_id?: string | null;
   provider: string;
   external_id: string;
   document_nr: string | null;

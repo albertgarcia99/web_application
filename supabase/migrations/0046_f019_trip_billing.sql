@@ -174,12 +174,17 @@ BEGIN
     WHERE (r.worker_lease_until IS NULL OR r.worker_lease_until < now())
       AND (r.next_work_at IS NULL OR r.next_work_at <= now())
       AND (
-        (r.cancelled_at IS NOT NULL AND r.settled_at IS NULL AND num_nonnulls(r.invoice_document_id, r.fee_document_id) > 0)
+        -- Also without a saved document: Bexio may hold an invoice that could not
+        -- be recorded before the cancellation. The worker looks it up by reference.
+        (r.cancelled_at IS NOT NULL AND r.settled_at IS NULL
+          AND (num_nonnulls(r.invoice_document_id, r.fee_document_id) > 0 OR t.confirmed_at IS NOT NULL))
         OR (r.cancelled_at IS NULL AND r.invoice_stale AND r.invoice_document_id IS NOT NULL)
         OR (r.cancelled_at IS NULL AND r.invoice_document_id IS NULL AND r.total_amount > 0
             AND t.confirmed_at IS NOT NULL AND t.cancelled_at IS NULL)
         OR (r.cancelled_at IS NULL AND r.fee_document_id IS NULL AND t.cancelled_at IS NULL
             AND d.status IN ('issued', 'partially_paid')
+            -- The Admin is settling this one by hand.
+            AND r.invoice_error IS DISTINCT FROM 'partly_paid'
             -- Three days of margin: transfers take time to show in Bexio (R-06).
             AND public.trips_today() >= r.invoice_due_date + 3)
       )
