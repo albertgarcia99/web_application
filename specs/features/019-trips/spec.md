@@ -41,7 +41,7 @@
 
 - Q: Who books hotel, flight, car and insurance? → A: The client, always. The website makes it easy with links, now including travel insurance.
 - Q: WhatsApp group? → A: Yes. Phone numbers are collected at registration. **When the trip is confirmed and the invoices go out, the owner receives one list with all the numbers together**, ready to create the group by hand.
-- Q: Rain or strong wind? → A: Train on **covered courts at another club**. Candidates: AG Pàdel in Amposta and Padel Colors near Tortosa. The owner will agree this with the clubs.
+- Q: Rain or strong wind? → A: Train on **covered courts at another club**. The club was chosen in the fourth round.
 - Q: People who do not play? → A: They may come and arrange everything themselves. How to handle them was left to us: they are noted as **companions** of a participant, take no place, pay nothing and do not count towards the minimum of 8. Nobody can register only as a companion.
 - Q: Schedule? → A: It starts on Wednesday morning. Training in the mornings, matches in the afternoons.
 - Q: Level? → A: Each participant enters their **Playtomic level** at registration, so that groups can be made by level.
@@ -50,7 +50,8 @@
 
 - Q: Training times? → A: **9:30–11:30** on every trip.
 - Q: Match times? → A: **17:00–18:30**, and in summer **19:00–20:30** because of the heat.
-- Q: Which club? → A: A small group of 8 trains at **Club Tennis i Pàdel Serramar**; a larger group trains at **Complex Esportiu Bahiamar**.
+- Q: Which club? → A: A small group of 8 trains at **Club Tennis i Pàdel Serramar**; a larger group trains at **Complex Esportiu Bahiamar**, which has 7 courts according to the owner.
+- Q: Covered club for rain or wind? → A: **Padel Colors**, near Tortosa, because it has more courts. AG Pàdel in Amposta is no longer considered.
 
 ### Trips for 2027
 
@@ -351,9 +352,9 @@ A group sends its preferred dates, number of people, level and a message. It is 
 - The times are the owner's and must still be agreed with the clubs. The last match ends on Friday at 18:30, or 20:30 in summer.
 - "Summer" for the proposed times means June to September. This is our reading; the two summer trips of 2027 are in July and August.
 - The owner said "a small group of 8" and "more people". We read this as up to 8 and from 9. The club is decided when registration closes, because a confirmed trip can still grow from 8 to 16.
-- Clubs, from a directory listing (padeldir.com) and not yet contacted: Serramar, Av. Mar 7, Alcanar, two outdoor courts, enough for 8 people at 4 per court; Bahiamar, four courts, enough for 16.
+- Clubs, from a directory listing (padeldir.com) and not yet contacted: Serramar, Av. Mar 7, Alcanar, two outdoor courts, enough for 8 people at 4 per court; Bahiamar, seven courts according to the owner (the directory says four), of which a group of 16 needs four.
 - Participants bring their own racket and shoes; balls are included.
-- Covered clubs, from directory listings and not yet contacted: AG Pàdel, Carrer Amsterdam 1, Amposta (four covered doubles courts and one single) and Padel Colors, Polígon Pla de l'Estació 1, Roquetes, next to Tortosa (seven covered courts).
+- Covered club, chosen by the owner; details from a directory listing and not yet agreed with the club: Padel Colors, Polígon Pla de l'Estació 1, Roquetes, next to Tortosa (seven covered courts).
 - The partial refund for sessions that cannot be given is our proposal and an exception to "never partial refunds". It is pointed out to the owner for approval.
 - The 14-day registration closing date is our proposal. It leaves at least 7 days to pay.
 - Free withdrawal before confirmation is our reading of the owner's rule. It is pointed out to the owner for approval.
@@ -379,7 +380,7 @@ A group sends its preferred dates, number of people, level and a message. It is 
 ## Before launch (owner)
 
 - Agree both clubs for each date and time: 2 courts at Serramar and 4 at Bahiamar. Ask until when courts can be released free of charge, because the final club is known only 14 days before arrival. In summer, confirm that the courts have lights until 20:30.
-- Agree with AG Pàdel or Padel Colors on covered courts for bad weather, with their price and notice.
+- Agree with Padel Colors on covered courts (4 for 16 people) for bad weather, with their price and notice.
 - Confirm the legal reading and the new terms with an adviser.
 - Check whether the academy's liability insurance covers coaching in Spain, including minors.
 - Check whether anyone has already been promised a trip at the old price with hotel.
