@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
 import TripCard from '@/components/trips/TripCard';
@@ -15,6 +15,12 @@ const NewTripDetailPage = () => {
   const [trip, setTrip] = useState(null);
   const [state, setState] = useState('loading');
   const [registered, setRegistered] = useState(false);
+  const doneRef = useRef(null);
+
+  // The long form disappears: bring the answer into view, above all on phones.
+  useEffect(() => {
+    if (registered) doneRef.current?.scrollIntoView({ block: 'center' });
+  }, [registered]);
 
   const load = useCallback(async () => {
     try {
@@ -52,7 +58,7 @@ const NewTripDetailPage = () => {
         <Link to="/new/trips" className="nf-back">{tx('All trips')}</Link>
         <TripCard trip={trip} />
         {registered && (
-          <article className="nf-card nf-info nf-trip-included" role="status">
+          <article className="nf-card nf-info nf-trip-included" role="status" ref={doneRef}>
             <h3>{tx('Registration received')}</h3>
             <p>
               {tx(trip.is_confirmed
