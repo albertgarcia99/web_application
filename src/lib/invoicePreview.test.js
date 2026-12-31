@@ -68,6 +68,18 @@ describe('loadInvoicePreviewBlob', () => {
     );
   });
 
+  it('fetches a trip invoice by its document and names the file', async () => {
+    fetch.mockResolvedValue({ ok: true, blob: () => Promise.resolve(new Blob(['%PDF'])) });
+
+    await loadInvoicePreviewBlob({ tripDocumentId: 'doc-1' });
+
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/functions/v1/billing-invoice-document'),
+      expect.objectContaining({ body: JSON.stringify({ trip_document_id: 'doc-1' }) }),
+    );
+    expect(invoicePreviewDownloadName({ tripDocumentId: 'doc-1' })).toBe('Invoice_trip_doc-1.pdf');
+  });
+
   it('surfaces a pending state when no source is available', async () => {
     await expect(loadInvoicePreviewBlob({})).rejects.toThrow('Invoice is not available yet.');
   });

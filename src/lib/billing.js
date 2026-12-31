@@ -115,6 +115,14 @@ export async function fetchClothingInvoicePdfBlob(billId) {
   return URL.createObjectURL(blob);
 }
 
+// Trip invoice or its reminder fee (spec 019).
+export async function fetchTripInvoicePdfBlob(documentId) {
+  const res = await requestInvoiceDocument({ trip_document_id: documentId });
+  if (!res.ok) await throwInvoiceDocumentError(res);
+  const blob = await res.blob();
+  return URL.createObjectURL(blob);
+}
+
 // Membership-period invoice. Posts only membership_period_intent_id.
 // qr_pay_hidden may arrive as JSON or as the x-qr-pay-hidden header on a PDF.
 export async function fetchMembershipPeriodDocument(intentId) {

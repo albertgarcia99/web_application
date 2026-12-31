@@ -74,7 +74,7 @@ Paid or unpaid comes from the linked `billing_documents.status`. A client may ma
 
 ## `trip_messages`
 
-`id`, `trip_id`, `registration_id`, `request_id`, `kind`, `audience` (`client`, `academy`, `requester`), `payload jsonb`, `dedupe_key` (unique), `status` (`pending`, `sending`, `sent`, `failed`), `attempts`, `next_attempt_at`, `lease_until`, `last_error`, `sent_at`.
+`id`, `trip_id`, `registration_id`, `request_id`, `kind`, `audience` (`client`, `academy`, `requester`), `payload jsonb`, `dedupe_key` (unique), `status` (`pending`, `sending`, `sent`, `failed`, `skipped`), `attempts`, `next_attempt_at`, `lease_until`, `last_error`, `sent_at`.
 
 | Kind | To | When |
 |---|---|---|

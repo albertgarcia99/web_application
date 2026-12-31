@@ -1,5 +1,7 @@
 // Terms & Conditions of CAG Padel Academy GmbH, in the five site languages.
 // Approved by the academy on 7 December 2026 (draft v2).
+// Trips (sections 3, 4, 10 and 11) rewritten on 31 December 2026, feature 019;
+// the adviser must confirm them before the first trip payment.
 // Each section holds blocks: { lines } (one address-style paragraph),
 // { p } (a paragraph), { ul } or { ol } (lists; an item may be { text, items }).
 // Text between ** is shown in bold.
@@ -50,7 +52,7 @@ export const TERMS = {
               '**Adult memberships:** a fixed place in a weekly group, paid monthly.',
               '**Private lessons and single lessons:** paid per session.',
               '**Junior Academy (kids):** a semester programme, paid once per semester.',
-              '**Holiday camps** and **trips**.',
+              '**Holiday camps** and **trips** (training only).',
             ],
           },
           { p: 'Lessons are given in English, German or Spanish at Padel & Sports Villmergen (Durisolstrasse 3, Villmergen). Every booking depends on available places and on confirmation by the Academy. The Academy places each player in a group by level and, for kids, also by age.' },
@@ -64,7 +66,7 @@ export const TERMS = {
               'All prices are in Swiss francs (CHF).',
               'Everything is paid **by invoice from CAG Padel Academy GmbH**, by **bank transfer** using the QR code on the invoice. The Academy does not take card payments or use online payment platforms.',
               'The invoice is sent by email when the booking or registration is confirmed.',
-              'Invoices other than memberships (single lessons, kids semesters, camps, trips and clothing) must be paid **within 30 days** of the invoice date. Payment reminders before that date are free. If an invoice is still unpaid after 30 days, you are in default and a **reminder fee of CHF 20** is added (once per unpaid invoice). From that date the Academy may also charge the statutory **default interest of 5% a year** (art. 104 of the Swiss Code of Obligations) and may recover unpaid amounts through debt collection proceedings.',
+              'Invoices other than memberships (single lessons, kids semesters, camps, trips and clothing) must be paid **within 30 days** of the invoice date. **Trip** invoices are due within 30 days or **7 days before arrival, whichever comes first**. Payment reminders before that date are free. If an invoice is still unpaid after its due date, you are in default and a **reminder fee of CHF 20** is added (once per unpaid invoice). From that date the Academy may also charge the statutory **default interest of 5% a year** (art. 104 of the Swiss Code of Obligations) and may recover unpaid amounts through debt collection proceedings.',
             ],
           },
         ],
@@ -146,8 +148,14 @@ export const TERMS = {
         blocks: [
           {
             ol: [
-              'The trip price includes **all training sessions and the hotel with breakfast**. **Flight and rental car are not included**: each participant books and pays for them. The dates and price of each trip are given at registration.',
-              '**Once registered, a trip cannot be cancelled and is not refunded.** Only in exceptional cases, such as an illness with a medical certificate, the Academy may refund the **full amount**. There are never partial refunds.',
+              'The price of a trip covers **only the training sessions and match play**. **Hotel, flight, car, meals and insurance are not included**: each participant chooses, books and pays for them directly with the companies concerned. The links on the website are only suggestions; the Academy is not a party to those bookings.',
+              'Each trip has a **minimum number of participants** and a **decision date**, shown at registration. Registering takes a place but **nothing is due yet**. If the minimum is not reached by the end of the decision date, the trip is cancelled and nobody pays. **Do not book your travel until the Academy has confirmed the trip.**',
+              '**Before the confirmation** you can withdraw on the website free of charge. On confirmation the Academy sends the invoice for the full amount. It is due within 30 days or 7 days before arrival, whichever comes first.',
+              '**From the confirmation, a registration cannot be cancelled and is not refunded.** Only in the case of an illness or injury with a **medical certificate** does the Academy refund the full price of that person.',
+              'A participant who cannot travel may **give the place to another person** who meets the conditions, at no extra cost. The Academy must be told before the trip.',
+              'If **the Academy cancels** a trip, it refunds **everything paid to the Academy**. If it changes the dates, or uses a club that was not announced, you may withdraw within the period it tells you and get a full refund.',
+              'Depending on the number of participants, the training takes place at one of the two clubs announced for the trip. In **bad weather** the Academy moves the session to a covered club nearby or to another time; participants travel there themselves. If a session cannot be given at all, the part of the price for those hours is refunded.',
+              '**Minors** may only take part with a named responsible adult who stays for the whole trip.',
             ],
           },
         ],
@@ -155,7 +163,7 @@ export const TERMS = {
       {
         title: '11. Refunds',
         blocks: [
-          { p: 'Except as stated in these terms (exceptional cases with a medical certificate for camps and trips), **no money is refunded**. Make-ups cannot be exchanged for money.' },
+          { p: 'Money is refunded only in the cases stated in these terms: exceptional cases with a medical certificate for camps and trips, trips cancelled or substantially changed by the Academy, and trip sessions that could not be given. In all other cases **no money is refunded**. Make-ups cannot be exchanged for money.' },
         ],
       },
       {
@@ -253,7 +261,7 @@ export const TERMS = {
               '**Membresías de adultos:** plaza fija en un grupo semanal, con pago mensual.',
               '**Clases privadas y clases sueltas:** pago por sesión.',
               '**Junior Academy (niños):** programa por semestre, con pago único por semestre.',
-              '**Campus de vacaciones** y **viajes**.',
+              '**Campus de vacaciones** y **viajes** (solo los entrenos).',
             ],
           },
           { p: 'Las clases se dan en inglés, alemán o español, en Padel & Sports Villmergen (Durisolstrasse 3, Villmergen). Toda reserva depende de que haya plaza y de la confirmación de la Academia. La Academia asigna el grupo según el nivel y, en niños, también según la edad.' },
@@ -267,7 +275,7 @@ export const TERMS = {
               'Todos los precios están en francos suizos (CHF).',
               'Todo se paga **por factura de CAG Padel Academy GmbH**, por **transferencia bancaria** con el código QR de la factura. La Academia no cobra con tarjeta ni con plataformas de pago online.',
               'La factura se envía por email al confirmar la reserva o la inscripción.',
-              'Las facturas que no son de membresía (clases sueltas, semestre de niños, campus, viajes y ropa) se pagan en un **plazo de 30 días** desde la fecha de la factura. Los recordatorios de pago antes de esa fecha son gratuitos. Si pasados 30 días sigue sin pagar, quedas en mora y se cobra un **gasto de recordatorio de 20 CHF** (una sola vez por factura impagada). Desde esa fecha, la Academia también puede cobrar el **interés de demora legal del 5 % anual** (art. 104 del Código de Obligaciones suizo) y reclamar lo impagado por la vía de cobro oficial (Betreibung).',
+              'Las facturas que no son de membresía (clases sueltas, semestre de niños, campus, viajes y ropa) se pagan en un **plazo de 30 días** desde la fecha de la factura. Las facturas de **viajes** vencen a los 30 días o **7 días antes de la llegada, lo que ocurra primero**. Los recordatorios de pago antes de esa fecha son gratuitos. Si pasado el vencimiento sigue sin pagar, quedas en mora y se cobra un **gasto de recordatorio de 20 CHF** (una sola vez por factura impagada). Desde esa fecha, la Academia también puede cobrar el **interés de demora legal del 5 % anual** (art. 104 del Código de Obligaciones suizo) y reclamar lo impagado por la vía de cobro oficial (Betreibung).',
             ],
           },
         ],
@@ -349,8 +357,14 @@ export const TERMS = {
         blocks: [
           {
             ol: [
-              'El precio del viaje incluye **todos los entrenos y el hotel con desayuno**. **El vuelo y el coche de alquiler no están incluidos**: cada participante los reserva y los paga. Las fechas y el precio de cada viaje se indican al inscribirse.',
-              '**Una vez hecha la inscripción, el viaje no se puede cancelar y el dinero no se devuelve.** Solo en casos excepcionales, como una enfermedad con certificado médico, la Academia puede devolver el **importe completo**. Nunca hay devoluciones parciales.',
+              'El precio de un viaje incluye **solo los entrenos y los partidos**. **El hotel, el vuelo, el coche, las comidas y el seguro no están incluidos**: cada participante los elige, los reserva y los paga directamente a las empresas correspondientes. Los enlaces de la web son solo sugerencias; la Academia no es parte de esas reservas.',
+              'Cada viaje tiene un **mínimo de participantes** y una **fecha de decisión**, que se indican al inscribirse. La inscripción ocupa una plaza, pero **todavía no hay que pagar nada**. Si al terminar la fecha de decisión no se ha llegado al mínimo, el viaje se cancela y nadie paga. **No reserves tu viaje hasta que la Academia lo haya confirmado.**',
+              '**Antes de la confirmación** puedes darte de baja en la web sin coste. Al confirmar el viaje, la Academia envía la factura por el importe completo. Vence a los 30 días o 7 días antes de la llegada, lo que ocurra primero.',
+              '**Desde la confirmación, la inscripción no se puede cancelar y el dinero no se devuelve.** Solo en caso de enfermedad o lesión con **certificado médico**, la Academia devuelve el precio completo de esa persona.',
+              'Un participante que no pueda viajar puede **ceder la plaza a otra persona** que cumpla las condiciones, sin coste adicional. Hay que avisar a la Academia antes del viaje.',
+              'Si **la Academia cancela** un viaje, devuelve **todo lo pagado a la Academia**. Si cambia las fechas, o usa un club que no se había anunciado, puedes darte de baja en el plazo que te indique, con devolución completa.',
+              'Según el número de participantes, los entrenos se hacen en uno de los dos clubes anunciados para el viaje. Con **mal tiempo**, la Academia traslada la sesión a un club cubierto cercano o a otra hora; cada participante va por su cuenta. Si una sesión no se puede hacer de ninguna manera, se devuelve la parte del precio de esas horas.',
+              'Los **menores** solo pueden participar con un adulto responsable, indicado por su nombre, que se quede todo el viaje.',
             ],
           },
         ],
@@ -358,7 +372,7 @@ export const TERMS = {
       {
         title: '11. Devoluciones',
         blocks: [
-          { p: 'Salvo lo que dicen estas condiciones (casos excepcionales con certificado médico en campus y viajes), **no se devuelve dinero**. Las recuperaciones no se pueden cambiar por dinero.' },
+          { p: 'Solo se devuelve dinero en los casos que indican estas condiciones: casos excepcionales con certificado médico en campus y viajes, viajes cancelados o cambiados de forma importante por la Academia, y sesiones de un viaje que no se hayan podido dar. En los demás casos **no se devuelve dinero**. Las recuperaciones no se pueden cambiar por dinero.' },
         ],
       },
       {
@@ -456,7 +470,7 @@ export const TERMS = {
               '**Mitgliedschaften für Erwachsene:** fester Platz in einer wöchentlichen Gruppe, monatlich bezahlt.',
               '**Privatlektionen und Einzellektionen:** Bezahlung pro Lektion.',
               '**Junior Academy (Kinder):** Semesterprogramm, einmal pro Semester bezahlt.',
-              '**Ferien-Camps** und **Reisen**.',
+              '**Ferien-Camps** und **Reisen** (nur Training).',
             ],
           },
           { p: 'Der Unterricht findet auf Englisch, Deutsch oder Spanisch bei Padel & Sports Villmergen (Durisolstrasse 3, Villmergen) statt. Jede Buchung hängt von freien Plätzen und der Bestätigung durch die Academy ab. Die Academy teilt die Gruppen nach Niveau und bei Kindern auch nach Alter ein.' },
@@ -470,7 +484,7 @@ export const TERMS = {
               'Alle Preise sind in Schweizer Franken (CHF).',
               'Alles wird **per Rechnung der CAG Padel Academy GmbH** bezahlt, per **Banküberweisung** mit dem QR-Code auf der Rechnung. Die Academy nimmt keine Kartenzahlungen an und nutzt keine Online-Zahlungsplattformen.',
               'Die Rechnung wird bei Bestätigung der Buchung oder Anmeldung per E-Mail verschickt.',
-              'Rechnungen ausser Mitgliedschaften (Einzellektionen, Kindersemester, Camps, Reisen und Bekleidung) sind **innert 30 Tagen** ab Rechnungsdatum zu bezahlen. Zahlungserinnerungen vor Ablauf der Frist sind kostenlos. Ist eine Rechnung nach 30 Tagen noch offen, befinden Sie sich in Verzug, und es wird eine **Mahngebühr von CHF 20** verrechnet (einmal pro offene Rechnung). Ab diesem Datum kann die Academy zudem den gesetzlichen **Verzugszins von 5 % pro Jahr** (Art. 104 OR) verlangen und offene Beträge auf dem Betreibungsweg einfordern.',
+              'Rechnungen ausser Mitgliedschaften (Einzellektionen, Kindersemester, Camps, Reisen und Bekleidung) sind **innert 30 Tagen** ab Rechnungsdatum zu bezahlen. Rechnungen für **Reisen** sind innert 30 Tagen oder **7 Tage vor der Anreise fällig, je nachdem, was früher ist**. Zahlungserinnerungen vor Ablauf der Frist sind kostenlos. Ist eine Rechnung nach Ablauf der Frist noch offen, befinden Sie sich in Verzug, und es wird eine **Mahngebühr von CHF 20** verrechnet (einmal pro offene Rechnung). Ab diesem Datum kann die Academy zudem den gesetzlichen **Verzugszins von 5 % pro Jahr** (Art. 104 OR) verlangen und offene Beträge auf dem Betreibungsweg einfordern.',
             ],
           },
         ],
@@ -552,8 +566,14 @@ export const TERMS = {
         blocks: [
           {
             ol: [
-              'Der Reisepreis umfasst **alle Trainings und das Hotel mit Frühstück**. **Flug und Mietauto sind nicht inbegriffen**: Alle buchen und bezahlen sie selbst. Daten und Preis jeder Reise werden bei der Anmeldung angegeben.',
-              '**Nach der Anmeldung kann eine Reise nicht storniert werden und wird nicht zurückerstattet.** Nur in Ausnahmefällen, etwa bei Krankheit mit Arztzeugnis, kann die Academy den **ganzen Betrag** zurückerstatten. Teilrückerstattungen gibt es nie.',
+              'Der Preis einer Reise umfasst **nur die Trainings und das Matchspiel**. **Hotel, Flug, Auto, Essen und Versicherung sind nicht inbegriffen**: Alle wählen, buchen und bezahlen sie direkt bei den jeweiligen Anbietern. Die Links auf der Website sind nur Vorschläge; die Academy ist nicht Partei dieser Buchungen.',
+              'Jede Reise hat eine **Mindestzahl an Teilnehmenden** und ein **Entscheidungsdatum**; beides wird bei der Anmeldung angegeben. Die Anmeldung belegt einen Platz, **es ist aber noch nichts zu bezahlen**. Wird die Mindestzahl bis zum Ende des Entscheidungsdatums nicht erreicht, wird die Reise abgesagt und niemand bezahlt. **Buchen Sie Ihre Anreise erst, wenn die Academy die Reise bestätigt hat.**',
+              '**Vor der Bestätigung** können Sie sich auf der Website kostenlos abmelden. Mit der Bestätigung verschickt die Academy die Rechnung über den ganzen Betrag. Sie ist innert 30 Tagen oder 7 Tage vor der Anreise fällig, je nachdem, was früher ist.',
+              '**Ab der Bestätigung kann eine Anmeldung nicht storniert werden und wird nicht zurückerstattet.** Nur bei Krankheit oder Verletzung mit **Arztzeugnis** erstattet die Academy den ganzen Preis dieser Person zurück.',
+              'Wer nicht reisen kann, darf den **Platz an eine andere Person weitergeben**, welche die Bedingungen erfüllt, ohne Zusatzkosten. Die Academy muss vor der Reise informiert werden.',
+              'Sagt **die Academy** eine Reise ab, erstattet sie **alles zurück, was der Academy bezahlt wurde**. Ändert sie die Daten oder nutzt sie einen nicht angekündigten Club, können Sie innerhalb der mitgeteilten Frist zurücktreten und erhalten den ganzen Betrag zurück.',
+              'Je nach Zahl der Teilnehmenden findet das Training in einem der beiden für die Reise angekündigten Clubs statt. Bei **schlechtem Wetter** verlegt die Academy die Einheit in einen gedeckten Club in der Nähe oder auf eine andere Zeit; die Teilnehmenden reisen selbst dorthin. Kann eine Einheit gar nicht stattfinden, wird der Preisanteil für diese Stunden zurückerstattet.',
+              '**Minderjährige** dürfen nur mit einer namentlich genannten verantwortlichen erwachsenen Person teilnehmen, die während der ganzen Reise dabei ist.',
             ],
           },
         ],
@@ -561,7 +581,7 @@ export const TERMS = {
       {
         title: '11. Rückerstattungen',
         blocks: [
-          { p: 'Ausser in den in diesen Bedingungen genannten Fällen (Ausnahmefälle mit Arztzeugnis bei Camps und Reisen) wird **kein Geld zurückerstattet**. Nachholen kann nicht in Geld umgetauscht werden.' },
+          { p: 'Geld wird nur in den in diesen Bedingungen genannten Fällen zurückerstattet: Ausnahmefälle mit Arztzeugnis bei Camps und Reisen, von der Academy abgesagte oder wesentlich geänderte Reisen sowie Einheiten einer Reise, die nicht stattfinden konnten. In allen anderen Fällen wird **kein Geld zurückerstattet**. Nachholen kann nicht in Geld umgetauscht werden.' },
         ],
       },
       {
@@ -659,7 +679,7 @@ export const TERMS = {
               '**Abonnements adultes :** une place fixe dans un groupe hebdomadaire, payée chaque mois.',
               '**Cours privés et cours à l’unité :** paiement par séance.',
               '**Junior Academy (enfants) :** programme semestriel, payé une fois par semestre.',
-              '**Camps de vacances** et **voyages**.',
+              '**Camps de vacances** et **voyages** (entraînements uniquement).',
             ],
           },
           { p: 'Les cours sont donnés en anglais, en allemand ou en espagnol, à Padel & Sports Villmergen (Durisolstrasse 3, Villmergen). Chaque réservation dépend des places disponibles et de la confirmation de l’Académie. L’Académie attribue le groupe selon le niveau et, pour les enfants, aussi selon l’âge.' },
@@ -673,7 +693,7 @@ export const TERMS = {
               'Tous les prix sont en francs suisses (CHF).',
               'Tout se paie **sur facture de CAG Padel Academy GmbH**, par **virement bancaire** avec le code QR de la facture. L’Académie n’accepte pas les cartes et n’utilise pas de plateforme de paiement en ligne.',
               'La facture est envoyée par e-mail à la confirmation de la réservation ou de l’inscription.',
-              'Les factures autres que les abonnements (cours à l’unité, semestres enfants, camps, voyages et vêtements) se paient **dans les 30 jours** suivant la date de facture. Les rappels de paiement avant l’échéance sont gratuits. Si une facture n’est toujours pas payée après 30 jours, vous êtes en demeure et des **frais de rappel de CHF 20** s’ajoutent (une seule fois par facture impayée). À partir de cette date, l’Académie peut aussi demander l’**intérêt moratoire légal de 5 % par an** (art. 104 du Code des obligations) et recouvrer les montants impayés par voie de poursuite.',
+              'Les factures autres que les abonnements (cours à l’unité, semestres enfants, camps, voyages et vêtements) se paient **dans les 30 jours** suivant la date de facture. Les factures de **voyages** sont payables dans les 30 jours ou **7 jours avant l’arrivée, selon la première de ces dates**. Les rappels de paiement avant l’échéance sont gratuits. Si une facture n’est toujours pas payée après l’échéance, vous êtes en demeure et des **frais de rappel de CHF 20** s’ajoutent (une seule fois par facture impayée). À partir de cette date, l’Académie peut aussi demander l’**intérêt moratoire légal de 5 % par an** (art. 104 du Code des obligations) et recouvrer les montants impayés par voie de poursuite.',
             ],
           },
         ],
@@ -755,8 +775,14 @@ export const TERMS = {
         blocks: [
           {
             ol: [
-              'Le prix du voyage comprend **tous les entraînements et l’hôtel avec petit-déjeuner**. **Le vol et la voiture de location ne sont pas inclus** : chaque participant les réserve et les paie. Les dates et le prix de chaque voyage sont indiqués à l’inscription.',
-              '**Une fois l’inscription faite, le voyage ne peut pas être annulé et n’est pas remboursé.** Seulement dans des cas exceptionnels, comme une maladie avec certificat médical, l’Académie peut rembourser le **montant total**. Il n’y a jamais de remboursement partiel.',
+              'Le prix d’un voyage comprend **uniquement les entraînements et les matchs**. **L’hôtel, le vol, la voiture, les repas et l’assurance ne sont pas inclus** : chaque participant les choisit, les réserve et les paie directement auprès des entreprises concernées. Les liens du site ne sont que des suggestions ; l’Académie n’est pas partie à ces réservations.',
+              'Chaque voyage a un **nombre minimum de participants** et une **date de décision**, indiqués à l’inscription. L’inscription occupe une place, mais **rien n’est encore à payer**. Si le minimum n’est pas atteint à la fin de la date de décision, le voyage est annulé et personne ne paie. **Ne réservez pas votre voyage avant que l’Académie l’ait confirmé.**',
+              '**Avant la confirmation**, vous pouvez vous désinscrire sur le site sans frais. À la confirmation, l’Académie envoie la facture du montant total. Elle est payable dans les 30 jours ou 7 jours avant l’arrivée, selon la première de ces dates.',
+              '**Dès la confirmation, l’inscription ne peut pas être annulée et n’est pas remboursée.** Seulement en cas de maladie ou de blessure avec **certificat médical**, l’Académie rembourse le prix total de cette personne.',
+              'Un participant qui ne peut pas voyager peut **céder sa place à une autre personne** qui remplit les conditions, sans frais supplémentaires. L’Académie doit en être informée avant le voyage.',
+              'Si **l’Académie annule** un voyage, elle rembourse **tout ce qui a été payé à l’Académie**. Si elle change les dates, ou utilise un club qui n’avait pas été annoncé, vous pouvez vous désinscrire dans le délai indiqué et être remboursé intégralement.',
+              'Selon le nombre de participants, les entraînements ont lieu dans l’un des deux clubs annoncés pour le voyage. En cas de **mauvais temps**, l’Académie déplace la séance dans un club couvert proche ou à un autre moment ; les participants s’y rendent eux-mêmes. Si une séance ne peut pas du tout avoir lieu, la part du prix de ces heures est remboursée.',
+              'Les **mineurs** ne peuvent participer qu’avec un adulte responsable, désigné par son nom, qui reste pendant tout le voyage.',
             ],
           },
         ],
@@ -764,7 +790,7 @@ export const TERMS = {
       {
         title: '11. Remboursements',
         blocks: [
-          { p: 'Sauf dans les cas prévus par ces conditions (cas exceptionnels avec certificat médical pour les camps et les voyages), **aucun argent n’est remboursé**. Les rattrapages ne peuvent pas être échangés contre de l’argent.' },
+          { p: 'L’argent n’est remboursé que dans les cas prévus par ces conditions : cas exceptionnels avec certificat médical pour les camps et les voyages, voyages annulés ou modifiés de façon importante par l’Académie, et séances d’un voyage qui n’ont pas pu avoir lieu. Dans tous les autres cas, **aucun argent n’est remboursé**. Les rattrapages ne peuvent pas être échangés contre de l’argent.' },
         ],
       },
       {
@@ -862,7 +888,7 @@ export const TERMS = {
               '**Abbonamenti adulti:** un posto fisso in un gruppo settimanale, pagato ogni mese.',
               '**Lezioni private e lezioni singole:** pagamento per lezione.',
               '**Junior Academy (bambini):** programma semestrale, pagato una volta per semestre.',
-              '**Campi di vacanza** e **viaggi**.',
+              '**Campi di vacanza** e **viaggi** (solo gli allenamenti).',
             ],
           },
           { p: 'Le lezioni si tengono in inglese, tedesco o spagnolo presso Padel & Sports Villmergen (Durisolstrasse 3, Villmergen). Ogni prenotazione dipende dai posti disponibili e dalla conferma dell’Accademia. L’Accademia assegna il gruppo in base al livello e, per i bambini, anche all’età.' },
@@ -876,7 +902,7 @@ export const TERMS = {
               'Tutti i prezzi sono in franchi svizzeri (CHF).',
               'Tutto si paga **con fattura di CAG Padel Academy GmbH**, tramite **bonifico bancario** con il codice QR della fattura. L’Accademia non accetta carte e non usa piattaforme di pagamento online.',
               'La fattura viene inviata per email alla conferma della prenotazione o dell’iscrizione.',
-              'Le fatture diverse dagli abbonamenti (lezioni singole, semestri bambini, campi, viaggi e abbigliamento) si pagano **entro 30 giorni** dalla data della fattura. I promemoria di pagamento prima della scadenza sono gratuiti. Se dopo 30 giorni una fattura non è ancora pagata, sei in mora e si aggiungono **spese di sollecito di CHF 20** (una sola volta per fattura non pagata). Da quella data l’Accademia può anche chiedere l’**interesse di mora legale del 5 % annuo** (art. 104 del Codice delle obbligazioni) e recuperare gli importi non pagati tramite esecuzione.',
+              'Le fatture diverse dagli abbonamenti (lezioni singole, semestri bambini, campi, viaggi e abbigliamento) si pagano **entro 30 giorni** dalla data della fattura. Le fatture dei **viaggi** scadono dopo 30 giorni o **7 giorni prima dell’arrivo, a seconda di quale data viene prima**. I promemoria di pagamento prima della scadenza sono gratuiti. Se dopo la scadenza una fattura non è ancora pagata, sei in mora e si aggiungono **spese di sollecito di CHF 20** (una sola volta per fattura non pagata). Da quella data l’Accademia può anche chiedere l’**interesse di mora legale del 5 % annuo** (art. 104 del Codice delle obbligazioni) e recuperare gli importi non pagati tramite esecuzione.',
             ],
           },
         ],
@@ -958,8 +984,14 @@ export const TERMS = {
         blocks: [
           {
             ol: [
-              'Il prezzo del viaggio comprende **tutti gli allenamenti e l’hotel con colazione**. **Volo e auto a noleggio non sono inclusi**: ogni partecipante li prenota e li paga. Le date e il prezzo di ogni viaggio sono indicati all’iscrizione.',
-              '**Una volta fatta l’iscrizione, il viaggio non si può annullare e non viene rimborsato.** Solo in casi eccezionali, come una malattia con certificato medico, l’Accademia può rimborsare l’**importo totale**. Non ci sono mai rimborsi parziali.',
+              'Il prezzo di un viaggio comprende **solo gli allenamenti e le partite**. **Hotel, volo, auto, pasti e assicurazione non sono inclusi**: ogni partecipante li sceglie, li prenota e li paga direttamente alle aziende interessate. I link sul sito sono solo suggerimenti; l’Accademia non è parte di queste prenotazioni.',
+              'Ogni viaggio ha un **numero minimo di partecipanti** e una **data di decisione**, indicati all’iscrizione. L’iscrizione occupa un posto, ma **non c’è ancora nulla da pagare**. Se entro la fine della data di decisione il minimo non è raggiunto, il viaggio viene annullato e nessuno paga. **Non prenotare il tuo viaggio finché l’Accademia non lo ha confermato.**',
+              '**Prima della conferma** puoi ritirarti sul sito senza costi. Alla conferma l’Accademia invia la fattura dell’importo totale. Scade dopo 30 giorni o 7 giorni prima dell’arrivo, a seconda di quale data viene prima.',
+              '**Dalla conferma l’iscrizione non si può annullare e non viene rimborsata.** Solo in caso di malattia o infortunio con **certificato medico** l’Accademia rimborsa il prezzo intero di quella persona.',
+              'Un partecipante che non può viaggiare può **cedere il posto a un’altra persona** che soddisfa le condizioni, senza costi aggiuntivi. L’Accademia va avvisata prima del viaggio.',
+              'Se **l’Accademia annulla** un viaggio, rimborsa **tutto ciò che le è stato pagato**. Se cambia le date, o usa un club che non era stato annunciato, puoi ritirarti entro il termine indicato e ricevere il rimborso completo.',
+              'A seconda del numero di partecipanti, gli allenamenti si svolgono in uno dei due club annunciati per il viaggio. In caso di **maltempo** l’Accademia sposta la sessione in un club coperto vicino o a un altro orario; i partecipanti ci vanno per conto proprio. Se una sessione non si può proprio fare, si rimborsa la parte del prezzo di quelle ore.',
+              'I **minorenni** possono partecipare solo con un adulto responsabile, indicato per nome, che resta per tutto il viaggio.',
             ],
           },
         ],
@@ -967,7 +999,7 @@ export const TERMS = {
       {
         title: '11. Rimborsi',
         blocks: [
-          { p: 'Salvo quanto previsto da queste condizioni (casi eccezionali con certificato medico per campi e viaggi), **non si rimborsa denaro**. I recuperi non si possono cambiare in denaro.' },
+          { p: 'Il denaro si rimborsa solo nei casi previsti da queste condizioni: casi eccezionali con certificato medico per campi e viaggi, viaggi annullati o modificati in modo importante dall’Accademia, e sessioni di un viaggio che non si sono potute tenere. In tutti gli altri casi **non si rimborsa denaro**. I recuperi non si possono cambiare in denaro.' },
         ],
       },
       {

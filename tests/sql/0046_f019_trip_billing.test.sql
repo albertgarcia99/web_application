@@ -82,6 +82,15 @@ BEGIN
   ra := (public.trip_register(t.slug, gen_random_uuid(), pg_temp.people('A', 2, true), '[]', 'ES', 'v1')->>'id')::uuid;
   ASSERT NOT EXISTS (SELECT 1 FROM public.trip_claim_work(50) w WHERE w.registration_id = ra), 'no invoice before confirmation';
   ASSERT pg_temp.try(format('SELECT public.trip_admin_confirm(%L)', t.id)) = 'forbidden', 'client cannot confirm';
+  -- Every Admin function, with empty arguments, refuses a client before anything else.
+  n := 0;
+  FOR m IN SELECT p.proname, p.pronargs FROM pg_proc p JOIN pg_namespace s ON s.oid = p.pronamespace
+           WHERE s.nspname = 'public' AND p.proname LIKE 'trip_admin_%' AND has_function_privilege('authenticated', p.oid, 'EXECUTE') LOOP
+    ASSERT pg_temp.try(format('SELECT public.%I(%s)', m.proname, array_to_string(array_fill('NULL'::text, ARRAY[m.pronargs::integer]), ', '))) = 'forbidden',
+      m.proname || ' must refuse a client';
+    n := n + 1;
+  END LOOP;
+  ASSERT n = 18, 'all Admin functions checked';
   PERFORM pg_temp.as_user(adm);
   PERFORM public.trip_admin_confirm(t.id);
   ASSERT (SELECT confirmed_by = adm FROM public.trips WHERE id = t.id), 'confirmed by hand with fewer people';

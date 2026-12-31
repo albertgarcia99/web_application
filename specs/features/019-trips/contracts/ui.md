@@ -43,4 +43,4 @@ Cancelling, confirming with fewer people, and important changes ask for confirma
 
 ## Terms
 
-Sections 4, 10 and 11 of `newTerms.js`, in five languages, with a new `TRIPS_TERMS_VERSION`.
+Sections 3, 4, 10 and 11 of `newTerms.js`, in five languages, with a new `TRIPS_TERMS_VERSION`.

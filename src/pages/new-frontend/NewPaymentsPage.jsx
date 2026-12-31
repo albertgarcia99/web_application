@@ -14,6 +14,7 @@ import {
   paymentInvoiceState,
 } from '@/lib/payments';
 import { STATE_LABELS, fetchMyClothingOrders, formatChf } from '@/lib/clothing';
+import MyTrips from '@/components/trips/MyTrips';
 import MembershipCollectionSection from '@/components/payments/MembershipCollectionSection.jsx';
 import NewMasthead from './NewMasthead';
 import NewDialog from './NewDialog';
@@ -163,6 +164,7 @@ const NewPaymentsPage = () => {
       <NewMasthead title={tx('My Payments')} lead={tx('Invoices for lessons and camp registrations. Pay with the QR slip.')} />
       <section className="nf-page nf-skin">
         <MembershipCollectionSection />
+        <MyTrips onInvoice={(documentId) => setPreview({ tripDocumentId: documentId })} />
         {loading && <p className="nf-lead">{tx('Loading payments…')}</p>}
         {!loading && items.length === 0 && clothingBills.length === 0 && <p className="nf-lead">{tx('You have not made any bookings or camp registrations yet.')}</p>}
         <div className="nf-stack">
@@ -205,6 +207,7 @@ const NewPaymentsPage = () => {
         bookingId={preview?.bookingId}
         campRegistrationId={preview?.campRegistrationId}
         clothingBillId={preview?.clothingBillId}
+        tripDocumentId={preview?.tripDocumentId}
         invoiceUrl={preview?.invoiceUrl}
         onClose={() => setPreview(null)}
       />

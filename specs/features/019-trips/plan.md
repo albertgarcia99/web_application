@@ -38,17 +38,17 @@ Checked again after the design: no violations.
 
 ### RLS and Edge Function checklist
 
-- [ ] Client A cannot read or change client B's registration, people, refunds or invoice.
-- [ ] `anon` and `authenticated` cannot write to any new table directly.
-- [ ] Public RPCs return no personal data, and never list a private trip or open it by slug.
-- [ ] Every `trip_admin_*` refuses a client; worker RPCs are not executable by `anon` or `authenticated`.
-- [ ] `trip_register` ignores any price sent and refuses another parent's child.
-- [ ] Two registrations for the last place: only one is accepted.
-- [ ] The same submission twice: one registration.
-- [ ] Two simultaneous `trip-run` calls: one invoice and one email.
-- [ ] `trip-run` answers 401 without the secret.
-- [ ] `billing-invoice-document` refuses another client's trip invoice.
-- [ ] Existing documents of lessons, camps, memberships, Kids and clothing still satisfy the extended check and policy.
+- [X] Client A cannot read or change client B's registration, people, refunds or invoice.
+- [X] `anon` and `authenticated` cannot write to any new table directly.
+- [X] Public RPCs return no personal data, and never list a private trip or open it by slug.
+- [X] Every `trip_admin_*` refuses a client; worker RPCs are not executable by `anon` or `authenticated`.
+- [X] `trip_register` ignores any price sent and refuses another parent's child.
+- [X] Two registrations for the last place: only one is accepted.
+- [X] The same submission twice: one registration.
+- [X] Two simultaneous `trip-run` calls: one invoice and one email.
+- [X] `trip-run` answers 401 without the secret.
+- [X] `billing-invoice-document` refuses another client's trip invoice. (By reading; no automated test.)
+- [X] Existing documents of lessons, camps, memberships, Kids and clothing still satisfy the extended check and policy.
 
 ## Project Structure
 
