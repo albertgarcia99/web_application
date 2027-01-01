@@ -108,7 +108,7 @@
 - [X] T046 Apply `0001`–`0046` again on an empty local Postgres and run `tests/sql/0045_f019_trips.test.sql` and `tests/sql/0046_f019_trip_billing.test.sql`
 - [X] T047 Run `npm run lint`, `npm test`, `npm run build` and all Deno tests of `supabase/functions/`
 - [X] T048 Go through the RLS checklist of `specs/features/019-trips/plan.md` and every FR of `spec.md`; mark what is proven by a test and correct what is missing
-- [ ] T049 Give the owner the result and ask whether to push the branch and open the pull request in `origin`
+- [X] T049 Give the owner the result and ask whether to push the branch and open the pull request in `origin`
 
 ### Results (2026-12-31, on the computer only)
 
@@ -117,7 +117,7 @@
 - `0001`-`0046` apply on an empty local Postgres 15 stand-in, and all assertions of `0045` and `0046` are true. The stand-in is not the real Supabase.
 - Last place, 6 clients at the same time: 1 registration, 5 `not_enough_places`. Three workers at the same time: one took the invoice work.
 - Travel links: all 16 addresses answer. Hostal Agusti, SWISS, Vueling, Sixt and Allianz Travel block automatic checks (403), so a person should open them once.
-- Not tested automatically: that `billing-invoice-document` refuses another client's trip invoice (the function has no tests; checked by reading), and the screens in a browser (preview, T055).
+- Not tested automatically: that `billing-invoice-document` refuses another client's trip invoice (the function has no tests; checked by reading). The screens were checked in a browser at phone and desktop size with invented data; not on a real phone, nor with the real database (T055).
 
 ## Phase 13: Production (each task needs its own yes from the owner)
 
