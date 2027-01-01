@@ -10,7 +10,8 @@
  *    ProviderUnavailableError (caller enqueues into billing_operations).
  *  - Other 4xx → ProviderClientError, never retried (FR-006c).
  *  - Logs: method, path, status, correlation id only — never tokens, headers,
- *    or bodies (FR-032/FR-034).
+ *    or bodies (FR-032/FR-034). For a 5xx, also Bexio's own error code and its
+ *    short message with addresses and long numbers masked, so the cause is known.
  */
 
 import {
@@ -49,6 +50,26 @@ const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(r
 function log(event: Record<string, unknown>): void {
   // Sanitized by construction: callers pass only method/path/status/correlation.
   console.log(JSON.stringify({ component: 'bexio-client', ...event }));
+}
+
+/** Error code and short message of a Bexio error body; masked, never the body. */
+export function bexioErrorSummary(text: string): { errorCode: string | null; message: string | null } {
+  try {
+    const parsed = JSON.parse(text) as { error_code?: unknown; message?: unknown } | null;
+    const code = parsed?.error_code;
+    const message = parsed?.message;
+    return {
+      errorCode: typeof code === 'number' || typeof code === 'string' ? String(code).slice(0, 40) : null,
+      message: typeof message === 'string'
+        ? message
+          .replace(/[^\s@<>"']+@[^\s@<>"']+/g, '[address]')
+          .replace(/\d{7,}/g, '[number]')
+          .slice(0, 300)
+        : null,
+    };
+  } catch {
+    return { errorCode: null, message: null };
+  }
 }
 
 export class BexioClient {
@@ -180,6 +201,18 @@ export class BexioClient {
       }
 
       if (res.status === 429 || res.status >= 500) {
+        if (res.status >= 500) {
+          const text = await res.text().catch(() => '');
+          log({
+            event: 'server_error',
+            method,
+            path,
+            status: res.status,
+            attempt,
+            ...bexioErrorSummary(text),
+            correlationId: options.correlationId,
+          });
+        }
         if (attempt === this.maxAttempts) {
           throw new ProviderUnavailableError(`bexio ${res.status} after ${attempt} attempts`);
         }
