@@ -122,7 +122,7 @@
 ## Phase 13: Production (each task needs its own yes from the owner)
 
 - [X] T050 Check `supabase migration list`, explain and apply `supabase/migrations/0045_f019_trips.sql`; run its assertions (applied 2027-01-01 with the owner's yes as version 20270101153000; the 6 static checks are true in production, read-only; the behaviour block was not run there because it edits two real profiles before rolling back: it passed on local Postgres)
-- [ ] T051 Explain and apply `supabase/migrations/0046_f019_trip_billing.sql`; run its assertions
+- [X] T051 Explain and apply `supabase/migrations/0046_f019_trip_billing.sql`; run its assertions (applied 2027-01-01 with the owner's yes as version 20270101170000; the 6 static checks are true in production, read-only, and the 182 billing documents are unchanged; the behaviour block was not run there, for the same reason as T050)
 - [ ] T052 Explain and deploy `supabase/functions/bexio-reconcile/`; check its next run
 - [ ] T053 Explain and deploy `supabase/functions/billing-invoice-document/`; check that an existing invoice still opens
 - [ ] T054 Explain and deploy `supabase/functions/trip-run/` with `--no-verify-jwt`; check 401 without the secret and one scheduled run without work
