@@ -123,8 +123,8 @@
 
 - [X] T050 Check `supabase migration list`, explain and apply `supabase/migrations/0045_f019_trips.sql`; run its assertions (applied 2027-01-01 with the owner's yes as version 20270101153000; the 6 static checks are true in production, read-only; the behaviour block was not run there because it edits two real profiles before rolling back: it passed on local Postgres)
 - [X] T051 Explain and apply `supabase/migrations/0046_f019_trip_billing.sql`; run its assertions (applied 2027-01-01 with the owner's yes as version 20270101170000; the 6 static checks are true in production, read-only, and the 182 billing documents are unchanged; the behaviour block was not run there, for the same reason as T050)
-- [ ] T052 Explain and deploy `supabase/functions/bexio-reconcile/`; check its next run
-- [ ] T053 Explain and deploy `supabase/functions/billing-invoice-document/`; check that an existing invoice still opens
+- [ ] T052 Explain and deploy `supabase/functions/bexio-reconcile/`; check its next run (deployed 2027-01-01 from this branch with the owner's yes; answers 401 without the secret and the live source equals the branch; its next scheduled run, 18:00 UTC, still has to be checked)
+- [ ] T053 Explain and deploy `supabase/functions/billing-invoice-document/`; check that an existing invoice still opens (deployed 2027-01-01 from this branch with the owner's yes; answers 401 without a session and the live source equals the branch; the owner still has to open an existing invoice)
 - [ ] T054 Explain and deploy `supabase/functions/trip-run/` with `--no-verify-jwt`; check 401 without the secret and one scheduled run without work
 - [ ] T055 The owner follows `specs/features/019-trips/quickstart.md` in the Vercel preview with the private test trip, and cancels it at the end
 - [ ] T056 The owner decides on the merge to `main`, and publishes each trip only after the clubs and the adviser have confirmed
