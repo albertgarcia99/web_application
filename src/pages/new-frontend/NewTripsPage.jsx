@@ -1,5 +1,10 @@
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import DateRequestForm from '@/components/trips/DateRequestForm';
+import TravelHelp from '@/components/trips/TravelHelp';
+import TripCard from '@/components/trips/TripCard';
+import { fetchTrips } from '@/lib/trips';
+import { RichText } from './NewInfoSection';
 import NewMasthead from './NewMasthead';
 import { useNewLanguage, useTx } from './newLanguage';
 
@@ -12,6 +17,13 @@ const PHOTOS = [
 const NewTripsPage = () => {
   const { t } = useNewLanguage();
   const tx = useTx();
+  const [trips, setTrips] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    fetchTrips().then((rows) => setTrips(rows || [])).catch(() => setFailed(true));
+  }, []);
+
   return (
     <>
       <Helmet>
@@ -34,17 +46,37 @@ const NewTripsPage = () => {
           ))}
         </div>
 
+        {failed && <p className="nf-error nf-trip-included" role="alert">{tx('The trips could not be loaded. Please try again later.')}</p>}
+        {!failed && !trips && <p className="nf-lead nf-trip-included">{tx('Loading trips…')}</p>}
+        {trips?.length === 0 && <p className="nf-lead nf-trip-included">{t.trips.none}</p>}
+        {trips?.length > 0 && (
+          <div className="nf-info-grid">
+            {trips.map((trip) => <TripCard key={trip.key} trip={trip} to={`/new/trips/${trip.key}`} />)}
+          </div>
+        )}
+
         <article className="nf-card nf-info nf-trip-included">
           <h3>{t.trips.includedTitle}</h3>
-          <p>{t.trips.included}</p>
+          <p><RichText text={t.trips.included} /></p>
         </article>
+        <article className="nf-card nf-info nf-trip-included">
+          <h3>{t.trips.waitTitle}</h3>
+          <p><RichText text={t.trips.wait} /></p>
+        </article>
+
+        <TravelHelp />
 
         <article className="nf-card nf-info nf-trip-included">
-          <h3>{t.trips.familyTitle}</h3>
-          <p>{t.trips.family}</p>
+          <h3>{t.trips.faqTitle}</h3>
+          {t.trips.faq.map((item) => (
+            <details key={item.question} className="nf-trip-faq">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
         </article>
 
-        <Link to="/new/contact" className="nf-pill">{t.trips.cta}</Link>
+        <DateRequestForm />
       </section>
     </>
   );

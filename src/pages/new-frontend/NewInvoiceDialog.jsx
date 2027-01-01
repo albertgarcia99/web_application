@@ -3,7 +3,7 @@ import { invoicePreviewDownloadName, loadInvoicePreviewBlob } from '@/lib/invoic
 import NewDialog from './NewDialog';
 import { useTx } from './newLanguage';
 
-const NewInvoiceDialog = ({ open, onClose, bookingId = null, campRegistrationId = null, clothingBillId = null, invoiceUrl = null }) => {
+const NewInvoiceDialog = ({ open, onClose, bookingId = null, campRegistrationId = null, clothingBillId = null, tripDocumentId = null, invoiceUrl = null }) => {
   const tx = useTx();
   const [previewUrl, setPreviewUrl] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -28,7 +28,7 @@ const NewInvoiceDialog = ({ open, onClose, bookingId = null, campRegistrationId 
     setPreviewUrl(null);
     (async () => {
       try {
-        const loaded = await loadInvoicePreviewBlob({ invoiceUrl, bookingId, campRegistrationId, clothingBillId });
+        const loaded = await loadInvoicePreviewBlob({ invoiceUrl, bookingId, campRegistrationId, clothingBillId, tripDocumentId });
         if (cancelled) {
           if (loaded.ownedBlob) URL.revokeObjectURL(loaded.previewUrl);
           return;
@@ -45,7 +45,7 @@ const NewInvoiceDialog = ({ open, onClose, bookingId = null, campRegistrationId 
     return () => {
       cancelled = true;
     };
-  }, [open, invoiceUrl, bookingId, campRegistrationId, clothingBillId]);
+  }, [open, invoiceUrl, bookingId, campRegistrationId, clothingBillId, tripDocumentId]);
 
   const download = async () => {
     if (!previewUrl) return;
@@ -55,7 +55,7 @@ const NewInvoiceDialog = ({ open, onClose, bookingId = null, campRegistrationId 
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = invoicePreviewDownloadName({ bookingId, campRegistrationId, clothingBillId });
+      link.download = invoicePreviewDownloadName({ bookingId, campRegistrationId, clothingBillId, tripDocumentId });
       document.body.appendChild(link);
       link.click();
       link.remove();

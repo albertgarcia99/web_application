@@ -818,3 +818,68 @@ html.nf-overlay body::-webkit-scrollbar {
 .nf-clothing-summary { white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.55; color: #1a1d17; background: #ffffff; border: 1px solid #b9c4ae; border-radius: 14px; padding: 16px; max-height: 420px; overflow: auto; opacity: 1; text-shadow: none; }
 .nf-clothing-clients { list-style: none; padding: 0; display: grid; gap: 6px; }
 .nf-clothing-price-input { width: 90px; border: 1px solid var(--nf-line); border-radius: 10px; padding: 6px 8px; margin-right: 6px; }
+
+/* Trips (spec 019) */
+.nf-trip-card { min-width: 0; }
+.nf-trip-data { margin: 0; display: grid; gap: 8px; }
+.nf-trip-data > div { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr); gap: 12px; border-top: 1px solid var(--nf-line); padding-top: 8px; }
+.nf-trip-data dt { font-size: 13px; font-weight: 700; }
+.nf-trip-data dd { margin: 0; color: var(--nf-muted); line-height: 1.45; overflow-wrap: anywhere; }
+.nf-trip-text { white-space: pre-line; }
+.nf-info .nf-trip-steps { margin: 0; padding-left: 22px; list-style: decimal; display: grid; gap: 8px; color: var(--nf-muted); line-height: 1.55; }
+.nf-trip-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; }
+.nf-info .nf-trip-links ul { list-style: none; padding: 0; margin-top: 8px; }
+.nf-trip-links a { font-weight: 700; color: var(--nf-forest); text-decoration: underline; }
+.nf-trip-links small { display: block; }
+.nf-trip-faq { border-top: 1px solid var(--nf-line); padding: 12px 0; }
+.nf-trip-faq summary { cursor: pointer; font-weight: 700; }
+.nf-trip-faq p { margin-top: 8px; }
+.nf-trip-fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.nf-form .nf-trip-fields label { display: grid; gap: 6px; align-content: start; }
+.nf-trip-fieldset { display: grid; gap: 12px; margin: 0; min-width: 0; }
+.nf-trip-fieldset legend { font-weight: 800; padding: 0 6px; }
+.nf-trip-error { display: block; font-size: 13px; }
+.nf-form .nf-check input,
+.nf-check input { flex: none; width: 18px; }
+.nf-trip-person { display: grid; gap: 12px; border-top: 1px solid var(--nf-line); padding-top: 18px; }
+.nf-trip-person h4 { margin: 0; font-size: 18px; }
+.nf-trip-person-head { justify-content: space-between; }
+.nf-trip-companion input { flex: 1 1 200px; width: auto; }
+.nf-info .nf-pill.nf-trip-add { margin-top: 0; padding: 10px 16px; }
+.nf-trip-trap { position: absolute; left: -9999px; height: 1px; overflow: hidden; }
+.nf-trip-detail { display: grid; gap: 0; }
+.nf-trip-mine { margin-bottom: 28px; }
+.nf-trip-admin .nf-table td { vertical-align: top; }
+.nf-trip-pre { white-space: pre-wrap; background: #fff; border: 1px solid var(--nf-line); border-radius: 14px; padding: 14px; }
+.nf-trip-included.nf-form > label:not(.nf-check),
+.nf-trip-included .nf-form > label:not(.nf-check) { display: grid; gap: 6px; }
+.nf-trip-included.nf-form > .nf-pill,
+.nf-trip-included .nf-form > .nf-pill,
+.nf-trip-admin .nf-form > .nf-pill { justify-content: center; }
+@media (max-width: 580px) {
+  .nf-trip-photos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .nf-trip-photos img { flex: none; width: 82%; scroll-snap-align: center; }
+}
+.nf-trip-person h4 { font-weight: 800; }
+.nf-trip-person ul { list-style: disc; }
+.nf-trip-included .nf-check,
+.nf-trip-person .nf-check,
+.nf-trip-admin .nf-check { line-height: 1.4; }
+.nf-trip-fieldset legend { float: left; width: 100%; padding: 0; }
+.nf-form .nf-trip-person textarea { min-height: 84px; }
+/* Phones zoom into fields with smaller letters. */
+.nf-trip-included input,
+.nf-trip-included select,
+.nf-trip-included textarea { font-size: 16px; font-weight: 500; }
+.nf-trip-admin,
+.nf-trip-admin .nf-stack,
+.nf-trip-mine { grid-template-columns: minmax(0, 1fr); }
+.nf-trip-admin .nf-table { min-width: 680px; }
+.nf-trip-admin .nf-card { overflow-wrap: anywhere; }
+.nf-trip-admin .nf-table td { overflow-wrap: normal; }
+.nf-trip-admin .nf-row .nf-pill { margin-top: 8px; }
+.nf-trip-admin input,
+.nf-trip-admin select,
+.nf-trip-admin textarea { font-size: 16px; font-weight: 500; }
+/* The dark "active" colour is for the tab buttons, not for the panel below them. */
+.nf-skin [role="tabpanel"][data-state="active"]:has(.nf-trip-admin) { background: transparent; color: var(--nf-ink); }

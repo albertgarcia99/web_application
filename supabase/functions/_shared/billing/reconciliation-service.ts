@@ -48,6 +48,7 @@ export interface ReconcileEventRow {
   camp_registration_id?: string | null;
   kids_enrolment_id?: string | null;
   clothing_bill_id?: string | null;
+  trip_registration_id?: string | null;
   billing_document_id?: string | null;
   details: Record<string, unknown>;
 }
@@ -86,6 +87,8 @@ export interface ReconcileDeps {
   markClothingBillPaid?: (documentId: string, now: Date) => Promise<boolean>;
   /** Feature 017: retry a pending clothing_invoice_issue operation (issue + email). */
   retryClothingOperation?: (op: BillingOperationRow) => Promise<void>;
+  /** Feature 019: what Bexio received for a trip invoice; the database records a refund when one is due. */
+  recordTripReceived?: (documentId: string, received: number, status: ExternalInvoiceStatus) => Promise<void>;
   loadMembershipIntent?: (intentId: string) => Promise<{
     status: string;
     chargeIntentId: string | null;
@@ -163,6 +166,35 @@ async function reconcileDocument(
     total: invoice.total,
     last_synced_at: now.toISOString(),
   };
+
+  if (doc.trip_registration_id) {
+    await deps.repo.updateDocument(
+      doc.id!,
+      invoice.status === 'unknown' ? { last_synced_at: now.toISOString() } : syncedPatch,
+    );
+    // Also for a cancelled registration whose client paid late: that is a refund.
+    if (invoice.received > 0 && deps.recordTripReceived) {
+      await deps.recordTripReceived(doc.id!, invoice.received, invoice.status);
+    }
+    if (invoice.status === 'paid' && previousStatus !== 'paid') {
+      counts.confirmed += 1;
+      await deps.repo.insertEvent({
+        event_type: 'trip.payment.reconciled',
+        trip_registration_id: doc.trip_registration_id,
+        billing_document_id: doc.id ?? null,
+        details: { document_nr: invoice.documentNr, received: invoice.received },
+      });
+    } else if (invoice.status === 'cancelled' && previousStatus !== 'cancelled') {
+      counts.discrepancies += 1;
+      await deps.repo.insertEvent({
+        event_type: 'reconciliation.discrepancy',
+        trip_registration_id: doc.trip_registration_id,
+        billing_document_id: doc.id ?? null,
+        details: { kind: invoice.received > 0 ? 'payment_on_cancelled' : 'invoice_cancelled', received: invoice.received },
+      });
+    }
+    return;
+  }
 
   if (doc.clothing_bill_id) {
     await deps.repo.updateDocument(
@@ -609,12 +641,12 @@ export function createPostgrestReconcileRepo(
     listOpenDocuments: () =>
       select<BillingDocumentRow>(
         'billing_documents',
-        'or=(status.in.(issued,partially_paid),and(membership_period_intent_id.not.is.null,status.eq.paid))&select=id,booking_id,camp_registration_id,membership_period_intent_id,kids_enrolment_id,clothing_bill_id,provider,external_id,document_nr,api_reference,status,total,currency',
+        'or=(status.in.(issued,partially_paid),and(membership_period_intent_id.not.is.null,status.eq.paid))&select=id,booking_id,camp_registration_id,membership_period_intent_id,kids_enrolment_id,clothing_bill_id,trip_registration_id,provider,external_id,document_nr,api_reference,status,total,currency',
       ),
     getDocument: async (id) => {
       const rows = await select<BillingDocumentRow>(
         'billing_documents',
-        `id=eq.${id}&select=id,booking_id,camp_registration_id,membership_period_intent_id,kids_enrolment_id,clothing_bill_id,provider,external_id,document_nr,api_reference,status,total,currency`,
+        `id=eq.${id}&select=id,booking_id,camp_registration_id,membership_period_intent_id,kids_enrolment_id,clothing_bill_id,trip_registration_id,provider,external_id,document_nr,api_reference,status,total,currency`,
       );
       return rows[0] ?? null;
     },
