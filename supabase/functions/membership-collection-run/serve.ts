@@ -85,6 +85,10 @@ export function serveCollectionRun(): void {
         accessCacheName: 'bexio_access_token_cache',
         readSecret,
         writeSecret,
+        // One attempt: a retry waits up to a minute, so one rejected invoice
+        // used up the whole run and the rest were never tried. The hourly run
+        // is the retry.
+        maxAttempts: 1,
       });
       await issueInvoiceForMembershipPeriod({
         provider: new BexioAdapter(client, config),

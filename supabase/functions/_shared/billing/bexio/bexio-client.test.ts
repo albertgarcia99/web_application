@@ -9,7 +9,7 @@ import {
   assertRejects,
   assertStringIncludes,
 } from 'https://deno.land/std@0.224.0/assert/mod.ts';
-import { BexioClient } from './bexio-client.ts';
+import { BexioClient, bexioErrorSummary } from './bexio-client.ts';
 import { ProviderAuthError, ProviderUnavailableError } from '../accounting-provider.ts';
 
 interface MockVault {
@@ -175,4 +175,43 @@ Deno.test('missing refresh token raises ProviderAuthError (not connected)', asyn
   });
 
   await assertRejects(() => client.request('GET', '/3.0/users/me'), ProviderAuthError);
+});
+
+Deno.test('a 5xx logs the Bexio error code and a masked message, never the body', async () => {
+  const vault = makeVault({
+    bexio_access_token_cache: JSON.stringify({ access_token: 'secret-token', expires_at: 1_000_000 + 3_600_000 }),
+  });
+  let calls = 0;
+  const client = new BexioClient({
+    ...BASE_DEPS,
+    ...vault,
+    maxAttempts: 1,
+    fetchFn: () => {
+      calls += 1;
+      return Promise.resolve(jsonResponse(500, {
+        error_code: 500,
+        message: 'no tax period for client@example.com 41791234567',
+        contact: 'Private Person',
+      }));
+    },
+  });
+  const lines: string[] = [];
+  const original = console.log;
+  console.log = (line: string) => lines.push(line);
+  try {
+    await assertRejects(() => client.request('POST', '/2.0/kb_invoice', { body: {} }), ProviderUnavailableError);
+  } finally {
+    console.log = original;
+  }
+  assertEquals(calls, 1);
+  const output = lines.join('\n');
+  assertStringIncludes(output, 'no tax period for [address] [number]');
+  for (const hidden of ['client@example.com', '41791234567', 'Private Person', 'secret-token']) {
+    assert(!output.includes(hidden));
+  }
+});
+
+Deno.test('a 5xx without a JSON body gives an empty summary', () => {
+  assertEquals(bexioErrorSummary('<html>error</html>'), { errorCode: null, message: null });
+  assertEquals(bexioErrorSummary('null'), { errorCode: null, message: null });
 });
